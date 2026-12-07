@@ -14,8 +14,17 @@ import type {
   WorkspaceSelection,
 } from "./navigation.mjs";
 import Poe1TreeWorkspace from "../poe1/components/Poe1TreeWorkspace";
+import PatchNotesWorkspace from "../patchNotes/PatchNotesWorkspace";
 
 function SectionIcon({ section }: { section: WorkspaceSectionId }) {
+  if (section === "patch-notes") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z" />
+        <path d="M14 3.5V8.5h5M8.5 12.5h7M8.5 16h5" />
+      </svg>
+    );
+  }
   if (section === "atlas-tree") {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -232,14 +241,27 @@ export default function Workspace() {
           </section>
           <section
             className="workspace-view__atlas"
-            hidden={isSkillTree}
-            aria-hidden={isSkillTree}
+            hidden={activeSection !== "atlas-tree"}
+            aria-hidden={activeSection !== "atlas-tree"}
             aria-labelledby="atlas-tree-heading"
           >
             <AtlasComingSoon
               game={game}
               onReturn={() => chooseSection("skill-tree")}
             />
+          </section>
+          <section
+            className="workspace-view__tree"
+            hidden={activeSection !== "patch-notes"}
+            aria-hidden={activeSection !== "patch-notes"}
+            aria-label="Patch Notes"
+          >
+            {activeSection === "patch-notes" && (
+              <PatchNotesWorkspace
+                game={game}
+                onSwitchToPoe2={() => chooseGame("poe2")}
+              />
+            )}
           </section>
         </main>
       </div>

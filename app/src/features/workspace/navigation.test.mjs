@@ -9,11 +9,12 @@ import {
   WORKSPACE_SECTIONS,
 } from "./navigation.mjs";
 
-test("workspace navigation exposes the skill and atlas tree destinations", () => {
+test("workspace navigation exposes skill tree, patch notes, and atlas destinations (hiding character)", () => {
   assert.deepEqual(
     WORKSPACE_SECTIONS.map(({ id, label }) => ({ id, label })),
     [
       { id: "skill-tree", label: "Skill Tree" },
+      { id: "patch-notes", label: "Patch Notes" },
       { id: "atlas-tree", label: "Atlas Tree" },
     ],
   );

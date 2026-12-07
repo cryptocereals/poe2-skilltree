@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cross-platform replacement for prepare-data.sh
-import { existsSync, mkdirSync, writeFileSync } from "fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "fs";
 import { execSync } from "child_process";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -25,6 +25,11 @@ copyAssets(join(root, "assets"), join(pub, "assets"), {
 
 prepareTreeVersions({ root, publicDirectory: pub });
 preparePoe1Tree({ root, publicDirectory: pub });
+
+const patchNotesSource = join(root, "data", "patch-notes");
+if (existsSync(patchNotesSource)) {
+    cpSync(patchNotesSource, join(pub, "data", "patch-notes"), { recursive: true });
+}
 
 // Fetch poe2db autocomplete if not already present
 const podbPath = join(pub, "data", "poe2db.json");

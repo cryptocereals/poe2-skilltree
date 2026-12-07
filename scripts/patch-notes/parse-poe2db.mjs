@@ -1,0 +1,232 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { classifyPatchNote } from "../../app/src/features/patchNotes/classify.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, "..", "..");
+
+function decodeEntities(value) {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&#39;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+}
+
+function stripTags(html) {
+  return decodeEntities(html.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+}
+
+function slugify(label) {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function parseSegmentsAndDiffs(innerHtml) {
+  // Remove nested <ul> blocks before parsing the primary bullet text
+  const mainHtml = innerHtml.replace(/<ul\b[\s\S]*$/i, "");
+  const tokenRegex = /<span\s+class="(new|was)"[^>]*>([\s\S]*?)<\/span>/gi;
+  const segments = [];
+  const diffs = [];
+
+  let cursor = 0;
+  let match;
+  let pendingNew = null;
+
+  while ((match = tokenRegex.exec(mainHtml)) !== null) {
+    if (match.index > cursor) {
+      const text = stripTags(mainHtml.slice(cursor, match.index));
+      if (text) segments.push({ type: "text", text });
+    }
+    const kind = match[1].toLowerCase();
+    const text = stripTags(match[2]);
+    if (text) {
+      segments.push({ type: kind, text });
+      if (kind === "new") {
+        const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 120), match.index));
+        pendingNew = { next: text, context: beforeText };
+      } else if (kind === "was") {
+        const prev = text.replace(/^was\s+/i, "").trim();
+        const contextText = stripTags(
+          mainHtml.slice(Math.max(0, match.index - 140), Math.min(mainHtml.length, match.index + 60)),
+        );
+        if (pendingNew) {
+          diffs.push({ next: pendingNew.next, prev, context: contextText });
+          pendingNew = null;
+        } else {
+          // Try extracting the new value immediately preceding "was"
+          const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 180), match.index));
+          const numMatch = beforeText.match(/(-?\d+(?:\.\d+)?(?:\s*[–—-]\s*-?\d+(?:\.\d+)?)?%?)(?!.*\d)/);
+          diffs.push({
+            next: numMatch ? numMatch[1] : beforeText.slice(-30),
+            prev,
+            context: contextText,
+          });
+        }
+      }
+    }
+    cursor = match.index + match[0].length;
+  }
+
+  if (cursor < mainHtml.length) {
+    const tail = stripTags(mainHtml.slice(cursor));
+    if (tail) segments.push({ type: "text", text: tail });
+  }
+
+  // Extract subject prefix (e.g. "Skill Name: ...")
+  const plainText = segments.map((s) => s.text).join(" ").replace(/\s+([.,;:!?)])/g, "$1").replace(/\(\s+/g, "(").trim();
+  const subjectMatch = plainText.match(/^([A-Z][A-Za-z0-9'’\- ]{1,48}):\s+/);
+  const subject = subjectMatch ? subjectMatch[1].trim() : null;
+
+  return { segments, diffs, text: plainText, subject };
+}
+
+function extractTopLevelListItems(ulContent) {
+  const items = [];
+  let depth = 0;
+  let itemStart = -1;
+  const tagRegex = /<\/?(?:li|ul)\b[^>]*>/gi;
+  let match;
+
+  while ((match = tagRegex.exec(ulContent)) !== null) {
+    const tag = match[0].toLowerCase();
+    if (tag.startsWith("<li")) {
+      if (depth === 0) itemStart = match.index + match[0].length;
+      depth += 1;
+    } else if (tag.startsWith("</li")) {
+      depth -= 1;
+      if (depth === 0 && itemStart >= 0) {
+        items.push(ulContent.slice(itemStart, match.index));
+        itemStart = -1;
+      }
+    }
+  }
+  return items;
+}
+
+function parseBulletItem(liHtml, categoryId, groupTitle, idPrefix) {
+  const { segments, diffs, text, subject } = parseSegmentsAndDiffs(liHtml);
+  const nestedMatch = liHtml.match(/<ul\b[^>]*>([\s\S]*)<\/ul>/i);
+  const children = [];
+  if (nestedMatch) {
+    const childLis = extractTopLevelListItems(nestedMatch[1]);
+    childLis.forEach((childHtml, idx) => {
+      const child = parseBulletItem(childHtml, categoryId, groupTitle, `${idPrefix}-${idx + 1}`);
+      if (child.text) children.push(child);
+    });
+  }
+
+  const impact = classifyPatchNote({ text, diffs, categoryId });
+  return {
+    id: idPrefix,
+    text,
+    subject,
+    group: groupTitle || null,
+    impact,
+    segments,
+    diffs: diffs.map(({ next, prev }) => ({ next, prev })),
+    children,
+  };
+}
+
+export function parsePoe2dbPatchNotes(html, sourceUrl = "https://poe2db.tw/Version_1.0.0") {
+  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const title = h1Match ? stripTags(h1Match[1]) : "1.0.0 Content Update";
+  const h1Idx = h1Match ? h1Match.index : 0;
+  const footerIdx = html.indexOf("<footer", h1Idx);
+  const articleHtml = html.slice(h1Idx, footerIdx > 0 ? footerIdx : undefined);
+
+  const rawSections = articleHtml.split(/(?=<h2\b)/i);
+  const categories = [];
+  let entryCounter = 0;
+
+  for (const sectionHtml of rawSections) {
+    const h2Match = sectionHtml.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+    if (!h2Match) continue;
+    let name = stripTags(h2Match[1]);
+    if (name === "Contents") continue;
+    if (name === title) name = "Campaign & Full Release";
+
+    const categoryId = slugify(name);
+    const items = [];
+
+    // Split by h3 subsections if present
+    const subParts = sectionHtml.split(/(?=<h3\b)/i);
+    for (const subHtml of subParts) {
+      const h3Match = subHtml.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+      const groupTitle = h3Match ? stripTags(h3Match[1]) : null;
+      const ulMatches = [...subHtml.matchAll(/<ul\b[^>]*>([\s\S]*?)<\/ul>/gi)];
+      // Only take top-level <ul> blocks (not nested inside an <li>)
+      const bodyWithoutH = subHtml.replace(/<h[23][^>]*>[\s\S]*?<\/h[23]>/gi, "");
+      const topUls = [];
+      let ulDepth = 0;
+      let ulStart = -1;
+      const ulTagRegex = /<\/?ul\b[^>]*>/gi;
+      let m;
+      while ((m = ulTagRegex.exec(bodyWithoutH)) !== null) {
+        if (m[0].toLowerCase().startsWith("<ul")) {
+          if (ulDepth === 0) ulStart = m.index + m[0].length;
+          ulDepth += 1;
+        } else {
+          ulDepth -= 1;
+          if (ulDepth === 0 && ulStart >= 0) {
+            topUls.push(bodyWithoutH.slice(ulStart, m.index));
+            ulStart = -1;
+          }
+        }
+      }
+
+      for (const ulInner of topUls) {
+        const lis = extractTopLevelListItems(ulInner);
+        for (const liHtml of lis) {
+          entryCounter += 1;
+          const entry = parseBulletItem(liHtml, categoryId, groupTitle, `pn-${entryCounter}`);
+          if (entry.text) items.push(entry);
+        }
+      }
+      void ulMatches;
+    }
+
+    if (items.length > 0) {
+      categories.push({ id: categoryId, name, items });
+    }
+  }
+
+  return {
+    version: "1.0.0",
+    title,
+    sourceUrl,
+    disclaimer:
+      "Translated from the Tencent (China) patch notes via poe2db.tw. Names new in 1.0 may differ from GGG's final English wording. Impact tags (Buff / Nerf / Added / Removed / Changed) are automatically qualified from the text and balance diffs.",
+    categories,
+  };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const inputPath = process.argv[2] || path.join(process.env.TEMP || "", "poe2db-v1.0.0.html");
+  const outputPath = process.argv[3] || path.join(root, "data", "patch-notes", "poe2-1.0.0.json");
+  const html = fs.readFileSync(inputPath, "utf8");
+  const parsed = parsePoe2dbPatchNotes(html);
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(parsed, null, 2));
+
+  const totals = { buff: 0, nerf: 0, add: 0, remove: 0, change: 0 };
+  for (const cat of parsed.categories) {
+    const counts = { buff: 0, nerf: 0, add: 0, remove: 0, change: 0 };
+    for (const item of cat.items) {
+      counts[item.impact] += 1;
+      totals[item.impact] += 1;
+    }
+    console.log(
+      `${cat.name.padEnd(36)} total=${String(cat.items.length).padStart(3)} | ` +
+      `+${counts.add}  ↑${counts.buff}  ↓${counts.nerf}  -${counts.remove}  ~${counts.change}`
+    );
+  }
+  console.log("TOTALS:", totals, "Grand total:", Object.values(totals).reduce((a, b) => a + b, 0));
+}

@@ -6,6 +6,12 @@ export const WORKSPACE_SECTIONS = Object.freeze([
     status: "available",
   }),
   Object.freeze({
+    id: "patch-notes",
+    label: "Patch Notes",
+    summary: "Version 1.0.0 balance analysis",
+    status: "available",
+  }),
+  Object.freeze({
     id: "atlas-tree",
     label: "Atlas Tree",
     summary: "Endgame progression planner",
