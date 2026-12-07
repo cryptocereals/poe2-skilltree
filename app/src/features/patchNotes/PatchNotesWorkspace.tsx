@@ -9,7 +9,13 @@ import {
   SearchIcon,
 } from "./PatchNotesIcons";
 import PatchNoteRow from "./PatchNoteRow";
-import type { ImpactCounts, ImpactType, PatchNoteCategory, PatchNotesDocument } from "./types";
+import type {
+  EntityTooltip,
+  ImpactCounts,
+  ImpactType,
+  PatchNoteCategory,
+  PatchNotesDocument,
+} from "./types";
 import "./PatchNotesWorkspace.css";
 
 function ImpactBar({ counts }: { counts: ImpactCounts }) {
@@ -36,10 +42,14 @@ function CategorySection({
   category,
   collapsed,
   onToggle,
+  entityImages,
+  entityTooltips,
 }: {
   category: PatchNoteCategory;
   collapsed: boolean;
   onToggle: () => void;
+  entityImages?: Record<string, string>;
+  entityTooltips?: Record<string, EntityTooltip>;
 }) {
   const counts = useMemo(() => countImpacts(category.items), [category.items]);
 
@@ -92,7 +102,12 @@ function CategorySection({
               {group.title && <h3 className="pn-group__title">{group.title}</h3>}
               <ul className="pn-list">
                 {group.items.map((item) => (
-                  <PatchNoteRow key={item.id} item={item} />
+                  <PatchNoteRow
+                    key={item.id}
+                    item={item}
+                    entityImages={entityImages}
+                    entityTooltips={entityTooltips}
+                  />
                 ))}
               </ul>
             </div>
@@ -371,6 +386,8 @@ export default function PatchNotesWorkspace({
                 category={category}
                 collapsed={collapsedIds.has(category.id)}
                 onToggle={() => toggleCategoryCollapse(category.id)}
+                entityImages={doc.entityImages}
+                entityTooltips={doc.entityTooltips}
               />
             ))
           )}

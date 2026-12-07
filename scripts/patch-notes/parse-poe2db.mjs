@@ -28,10 +28,91 @@ function slugify(label) {
     .replace(/^-+|-+$/g, "");
 }
 
-function parseSegmentsAndDiffs(innerHtml) {
-  // Remove nested <ul> blocks before parsing the primary bullet text
+const CLASS_NAMES = new Set([
+  "duelist", "shadow", "druid", "mercenary", "witch",
+  "monk", "sorceress", "huntress", "ranger", "warrior",
+]);
+
+function resolvePoe2dbHref(rawHref) {
+  if (!rawHref || rawHref.startsWith("#")) return null;
+  if (/^https?:\/\//i.test(rawHref)) return rawHref;
+  if (rawHref.startsWith("/")) return `https://poe2db.tw${rawHref}`;
+  return `https://poe2db.tw/us/${rawHref}`;
+}
+
+function classifyLinkKind(classAttr) {
+  const cls = (classAttr || "").trim();
+  const lower = cls.toLowerCase();
+  if (lower.includes("uniqueitem")) return "unique";
+  if (lower.includes("gem_red")) return "gem-red";
+  if (lower.includes("gem_green")) return "gem-green";
+  if (lower.includes("gem_blue")) return "gem-blue";
+  if (lower.includes("gemitem")) return "gem";
+  if (lower.includes("passiveskills") || lower.includes("notableitem")) return "passive";
+  if (lower.includes("whiteitem") || lower.includes("itemclasses")) return "item";
+  if (lower.includes("keywordpopups")) return "keyword";
+  if (lower.includes("worldareas") || lower.includes("quest") || lower.includes("npcs")) return "world";
+  if (CLASS_NAMES.has(lower)) return "class";
+  return "keyword";
+}
+
+function poe2dbSlugUrl(name) {
+  const slug = name.trim().replace(/\s+/g, "_");
+  return `https://poe2db.tw/us/${encodeURIComponent(slug).replace(/%27/g, "'")}`;
+}
+
+function autoLinkAddedOrSubject(segments, categoryId) {
+  const result = [];
+  for (let i = 0; i < segments.length; i += 1) {
+    const seg = segments[i];
+    if (seg.type !== "text") {
+      result.push(seg);
+      continue;
+    }
+
+    // Auto-link "Added a new Unique/Skill/Support Gem: <Name>." when not already linked
+    const addedMatch = seg.text.match(
+      /^(Added a new (Unique|Skill|Lineage Support Gem|Support Gem):\s+)([A-Z][A-Za-z0-9'’\- ]+?)(\.?)$/,
+    );
+    if (addedMatch && i === 0 && segments.length === 1) {
+      const [, prefix, entityType, name, dot] = addedMatch;
+      const kind = entityType === "Unique" ? "unique" : "gem";
+      result.push({ type: "text", text: prefix.trimEnd() });
+      result.push({ type: "link", text: name, href: poe2dbSlugUrl(name), kind });
+      if (dot) result.push({ type: "text", text: dot });
+      continue;
+    }
+
+    // Auto-link unlinked "Subject:" at start of Skill / Support / Unique / Item / Passive entries
+    if (
+      i === 0
+      && ["skill-changes", "support-gem-changes", "unique-item-changes", "item-changes", "passive-skill-tree-changes"].includes(categoryId)
+    ) {
+      const subjMatch = seg.text.match(/^([A-Z][A-Za-z0-9'’\- ]{1,42})(:[\s\S]*)$/);
+      if (subjMatch) {
+        const [, name, rest] = subjMatch;
+        const kind =
+          categoryId === "unique-item-changes"
+            ? "unique"
+            : categoryId === "item-changes"
+              ? "item"
+              : categoryId === "passive-skill-tree-changes"
+                ? "passive"
+                : "gem";
+        result.push({ type: "link", text: name, href: poe2dbSlugUrl(name), kind });
+        result.push({ type: "text", text: rest });
+        continue;
+      }
+    }
+
+    result.push(seg);
+  }
+  return result;
+}
+
+function parseSegmentsAndDiffs(innerHtml, categoryId) {
   const mainHtml = innerHtml.replace(/<ul\b[\s\S]*$/i, "");
-  const tokenRegex = /<span\s+class="(new|was)"[^>]*>([\s\S]*?)<\/span>/gi;
+  const tokenRegex = /<span\s+class="(new|was)"[^>]*>([\s\S]*?)<\/span>|<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
   const segments = [];
   const diffs = [];
 
@@ -44,33 +125,49 @@ function parseSegmentsAndDiffs(innerHtml) {
       const text = stripTags(mainHtml.slice(cursor, match.index));
       if (text) segments.push({ type: "text", text });
     }
-    const kind = match[1].toLowerCase();
-    const text = stripTags(match[2]);
-    if (text) {
-      segments.push({ type: kind, text });
-      if (kind === "new") {
-        const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 120), match.index));
-        pendingNew = { next: text, context: beforeText };
-      } else if (kind === "was") {
-        const prev = text.replace(/^was\s+/i, "").trim();
-        const contextText = stripTags(
-          mainHtml.slice(Math.max(0, match.index - 140), Math.min(mainHtml.length, match.index + 60)),
-        );
-        if (pendingNew) {
-          diffs.push({ next: pendingNew.next, prev, context: contextText });
-          pendingNew = null;
+
+    if (match[1]) {
+      const kind = match[1].toLowerCase();
+      const text = stripTags(match[2]);
+      if (text) {
+        segments.push({ type: kind, text });
+        if (kind === "new") {
+          const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 120), match.index));
+          pendingNew = { next: text, context: beforeText };
+        } else if (kind === "was") {
+          const prev = text.replace(/^was\s+/i, "").trim();
+          const contextText = stripTags(
+            mainHtml.slice(Math.max(0, match.index - 140), Math.min(mainHtml.length, match.index + 60)),
+          );
+          if (pendingNew) {
+            diffs.push({ next: pendingNew.next, prev, context: contextText });
+            pendingNew = null;
+          } else {
+            const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 180), match.index));
+            const numMatch = beforeText.match(/(-?\d+(?:\.\d+)?(?:\s*[–—-]\s*-?\d+(?:\.\d+)?)?%?)(?!.*\d)/);
+            diffs.push({
+              next: numMatch ? numMatch[1] : beforeText.slice(-30),
+              prev,
+              context: contextText,
+            });
+          }
+        }
+      }
+    } else {
+      const attrs = match[3] || "";
+      const text = stripTags(match[4] || "");
+      const rawHref = (attrs.match(/href=['"]([^'"]+)['"]/i) || [])[1] || "";
+      const classAttr = (attrs.match(/class=['"]([^'"]+)['"]/i) || [])[1] || "";
+      const href = resolvePoe2dbHref(rawHref);
+      if (text) {
+        if (href) {
+          segments.push({ type: "link", text, href, kind: classifyLinkKind(classAttr) });
         } else {
-          // Try extracting the new value immediately preceding "was"
-          const beforeText = stripTags(mainHtml.slice(Math.max(0, match.index - 180), match.index));
-          const numMatch = beforeText.match(/(-?\d+(?:\.\d+)?(?:\s*[–—-]\s*-?\d+(?:\.\d+)?)?%?)(?!.*\d)/);
-          diffs.push({
-            next: numMatch ? numMatch[1] : beforeText.slice(-30),
-            prev,
-            context: contextText,
-          });
+          segments.push({ type: "text", text });
         }
       }
     }
+
     cursor = match.index + match[0].length;
   }
 
@@ -79,12 +176,17 @@ function parseSegmentsAndDiffs(innerHtml) {
     if (tail) segments.push({ type: "text", text: tail });
   }
 
-  // Extract subject prefix (e.g. "Skill Name: ...")
-  const plainText = segments.map((s) => s.text).join(" ").replace(/\s+([.,;:!?)])/g, "$1").replace(/\(\s+/g, "(").trim();
+  const enrichedSegments = autoLinkAddedOrSubject(segments, categoryId);
+  const plainText = enrichedSegments
+    .map((s) => s.text)
+    .join(" ")
+    .replace(/\s+([.,;:!?)])/g, "$1")
+    .replace(/\(\s+/g, "(")
+    .trim();
   const subjectMatch = plainText.match(/^([A-Z][A-Za-z0-9'’\- ]{1,48}):\s+/);
   const subject = subjectMatch ? subjectMatch[1].trim() : null;
 
-  return { segments, diffs, text: plainText, subject };
+  return { segments: enrichedSegments, diffs, text: plainText, subject };
 }
 
 function extractTopLevelListItems(ulContent) {
@@ -111,7 +213,7 @@ function extractTopLevelListItems(ulContent) {
 }
 
 function parseBulletItem(liHtml, categoryId, groupTitle, idPrefix) {
-  const { segments, diffs, text, subject } = parseSegmentsAndDiffs(liHtml);
+  const { segments, diffs, text, subject } = parseSegmentsAndDiffs(liHtml, categoryId);
   const nestedMatch = liHtml.match(/<ul\b[^>]*>([\s\S]*)<\/ul>/i);
   const children = [];
   if (nestedMatch) {
