@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLinkIcon, SearchIcon } from "../patchNotes/PatchNotesIcons";
 import BuildCard from "./BuildCard";
+import { createEntityMatcher } from "./BuildEntityText";
 import { VERDICT_META, VerdictIcon } from "./BuildsIcons";
 import { countBuildVerdicts, filterBuilds, getBuildClasses, VERDICT_ORDER } from "./filter.mjs";
 import type { BuildEra, BuildsDocument, BuildVerdictKey } from "./types";
@@ -49,6 +50,7 @@ export default function BuildsWorkspace({
 
   const counts = useMemo(() => (doc ? countBuildVerdicts(doc.builds) : null), [doc]);
   const classes = useMemo(() => (doc ? getBuildClasses(doc.builds) : []), [doc]);
+  const entityMatcher = useMemo(() => createEntityMatcher(doc?.entities), [doc]);
   const visibleBuilds = useMemo(
     () =>
       doc
@@ -246,7 +248,7 @@ export default function BuildsWorkspace({
         ) : (
           <div className="bd-grid">
             {visibleBuilds.map((build) => (
-              <BuildCard key={build.id} build={build} />
+              <BuildCard key={build.id} build={build} entityMatcher={entityMatcher} />
             ))}
           </div>
         )}

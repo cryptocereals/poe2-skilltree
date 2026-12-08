@@ -1,4 +1,11 @@
-import type { ImpactType } from "../patchNotes/types";
+import type { EntityLinkKind, EntityTooltip, ImpactType } from "../patchNotes/types";
+
+export interface BuildEntityInfo {
+  href: string;
+  kind: EntityLinkKind;
+  image?: string;
+  tooltip?: EntityTooltip;
+}
 
 export type BuildVerdictKey = "new-1.0" | "buffed" | "nerfed" | "removed" | "reworked" | "theorycraft";
 export type BuildEra = "all" | "1.0" | "legacy" | "theorycraft";
@@ -34,6 +41,7 @@ export interface BuildsDocument {
   sourceUrl: string;
   generatedAt: string;
   disclaimer: string;
+  entities?: Record<string, BuildEntityInfo>;
   builds: Poe2BuildEntry[];
 }
 

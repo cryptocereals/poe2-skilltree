@@ -58,6 +58,74 @@ function findNotes(matchers, limit = 7) {
   return hits;
 }
 
+const entityLinks = new Map();
+const entityImages = patchDoc.entityImages || {};
+const entityTooltips = patchDoc.entityTooltips || {};
+
+function collectLinks(items) {
+  for (const item of items) {
+    for (const seg of item.segments || []) {
+      if (seg.type === "link" && seg.href && seg.text) {
+        const key = seg.text.trim();
+        if (key.length >= 3 && !entityLinks.has(key.toLowerCase())) {
+          entityLinks.set(key.toLowerCase(), {
+            name: key,
+            href: seg.href,
+            kind: seg.kind || "keyword",
+          });
+        }
+      }
+    }
+    collectLinks(item.children || []);
+  }
+}
+for (const cat of patchDoc.categories) collectLinks(cat.items);
+
+// Also index every tooltip title directly so names mentioned in builds match even if not linked in a segment
+for (const [href, tip] of Object.entries(entityTooltips)) {
+  const title = (tip.title || "").trim();
+  if (title.length >= 3 && !entityLinks.has(title.toLowerCase())) {
+    const kind = tip.style === "unique" ? "unique" : tip.style === "gem" ? "gem" : "keyword";
+    entityLinks.set(title.toLowerCase(), { name: title, href, kind });
+  }
+}
+
+const allEntityEntries = [...entityLinks.values()]
+  .filter((e) => entityTooltips[e.href] || entityImages[e.href])
+  .sort((a, b) => b.name.length - a.name.length);
+
+function collectMatchedEntities(buildsList) {
+  const used = {};
+  const corpus = buildsList
+    .map((b) =>
+      [
+        ...b.skills,
+        b.verdictReason,
+        ...(b.improvements || []),
+        ...b.patchImpacts.map((p) => p.text),
+      ].join("\n"),
+    )
+    .join("\n")
+    .toLowerCase();
+
+  for (const entry of allEntityEntries) {
+    const lower = entry.name.toLowerCase();
+    // Skip very generic single words that would create noisy links in prose
+    if (["hit", "all", "one", "life", "mana", "fire", "cold", "wind", "bow", "mace", "trap", "traps", "crit", "tank", "bear", "wolf", "rage", "block", "guard", "spell", "attack", "speed", "chaos", "skill", "skills", "damage", "poison", "ignite", "freeze", "shock", "bleed", "totem", "totems", "minion", "minions", "cursed", "curse", "curses", "charge", "charges", "spirit", "armour", "evasion", "energy"].includes(lower)) {
+      continue;
+    }
+    if (corpus.includes(lower)) {
+      used[entry.name] = {
+        href: entry.href,
+        kind: entry.kind,
+        image: entityImages[entry.href],
+        tooltip: entityTooltips[entry.href],
+      };
+    }
+  }
+  return used;
+}
+
 const RAW_BUILDS = [...MOBALYTICS_BUILDS, ...THEORYCRAFT_BUILDS];
 
 const builds = RAW_BUILDS.map((b) => {
@@ -83,12 +151,15 @@ const builds = RAW_BUILDS.map((b) => {
   };
 });
 
+const entities = collectMatchedEntities(builds);
+
 const doc = {
   version: "1.0.0",
   sourceUrl: "https://mobalytics.gg/poe-2/builds",
   generatedAt: "2026-12-08",
   disclaimer:
     "Mobalytics PoE 2 builds cross-referenced against the official English PoE 2 Version 1.0.0 patch notes (poe2db.tw), plus original 1.0.0 Theorycrafting builds crafted around unused 1.0 uniques, skills, supports, and ascendancy reworks.",
+  entities,
   builds,
 };
 
@@ -97,7 +168,7 @@ fs.writeFileSync(outputPath, JSON.stringify(doc, null, 2));
 
 const counts = { "new-1.0": 0, buffed: 0, nerfed: 0, removed: 0, reworked: 0, theorycraft: 0 };
 for (const b of builds) counts[b.verdict] += 1;
-console.log(`Wrote ${builds.length} builds to ${outputPath}`);
+console.log(`Wrote ${builds.length} builds with ${Object.keys(entities).length} hoverable poe2db entities to ${outputPath}`);
 console.log("By verdict:", counts);
 console.log(
   "Min/max matched patch notes per build:",

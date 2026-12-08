@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { ChevronIcon, ExternalLinkIcon, ImpactIcon } from "../patchNotes/PatchNotesIcons";
+import { BuildEntityPill, BuildLinkedText, type EntityMatcher } from "./BuildEntityText";
 import { VERDICT_META, VerdictIcon } from "./BuildsIcons";
 import type { Poe2BuildEntry } from "./types";
 
-export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
+export default function BuildCard({
+  build,
+  entityMatcher,
+}: {
+  build: Poe2BuildEntry;
+  entityMatcher: EntityMatcher;
+}) {
   const [expanded, setExpanded] = useState(false);
   const verdictMeta = VERDICT_META[build.verdict];
 
@@ -60,7 +67,9 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
         {build.favorites ? ` · ★ ${build.favorites}` : ""}
       </p>
 
-      <p className="bd-card__reason">{build.verdictReason}</p>
+      <p className="bd-card__reason">
+        <BuildLinkedText text={build.verdictReason} matcher={entityMatcher} />
+      </p>
 
       {build.improvements && build.improvements.length > 0 && (
         <div className="bd-improvements">
@@ -69,7 +78,9 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
           </span>
           <ul className="bd-improvements__list">
             {build.improvements.map((tip, idx) => (
-              <li key={idx}>{tip}</li>
+              <li key={idx}>
+                <BuildLinkedText text={tip} matcher={entityMatcher} />
+              </li>
             ))}
           </ul>
         </div>
@@ -77,9 +88,7 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
 
       <div className="bd-skills">
         {build.skills.map((skill) => (
-          <span key={skill} className="bd-skill-tag">
-            {skill}
-          </span>
+          <BuildEntityPill key={skill} label={skill} matcher={entityMatcher} />
         ))}
       </div>
 
@@ -104,7 +113,9 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
                   </span>
                   <div className="bd-impact__body">
                     <span className="bd-impact__cat">{note.category}</span>
-                    <p>{note.text}</p>
+                    <p>
+                      <BuildLinkedText text={note.text} matcher={entityMatcher} />
+                    </p>
                   </div>
                 </li>
               ))}

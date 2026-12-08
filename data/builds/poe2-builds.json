@@ -3,6 +3,4711 @@
   "sourceUrl": "https://mobalytics.gg/poe-2/builds",
   "generatedAt": "2026-12-08",
   "disclaimer": "Mobalytics PoE 2 builds cross-referenced against the official English PoE 2 Version 1.0.0 patch notes (poe2db.tw), plus original 1.0.0 Theorycrafting builds crafted around unused 1.0 uniques, skills, supports, and ascendancy reworks.",
+  "entities": {
+    "The Watcher in the Dark": {
+      "href": "https://poe2db.tw/us/The_Watcher_in_the_Dark",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_AbyssDeathPactSkill.png?key=vo7OmpJFIXziCSsgohQAQQ",
+      "tooltip": {
+        "style": "unique",
+        "title": "The Watcher in the Dark",
+        "typeLine": "Rotwood Oar",
+        "properties": [
+          "Staff"
+        ],
+        "requirements": [
+          "Requires: Level 65, 114 Int"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Abyssal Pact",
+          "Grants Skill: Level 19 Lightless Stalker"
+        ],
+        "explicits": [
+          "+133 to Spirit",
+          "+1 to Level of all Minion Skills",
+          "18% reduced Cast Speed",
+          "Minions deal 112% increased Damage",
+          "Minions explode on death, dealing 11% of their maximum\nlife as Physical Damage to enemies within 2 metres"
+        ],
+        "flavour": "With Kulemak destroyed and the Abyssals defeated, the\nMaster Below All could do nothing but wait... and plan.\nAs the cold crept in, an age of gods and heroes began.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/TheWatcherintheDark.png?key=WeFKsc1hTPqPH4HxPqkKkA"
+      }
+    },
+    "Ancestral Warrior Totem": {
+      "href": "https://poe2db.tw/us/Ancestral_Warrior_Totem",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bruteancestralwarriortotem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Ancestral Warrior Totem",
+        "typeLine": "Totem",
+        "properties": [
+          "Attack, AoE, Melee, Duration, Conditional, Meta",
+          "Tier: 13",
+          "Level: (13—20)",
+          "Cost: (51—91) Mana"
+        ],
+        "requirements": [
+          "Requires: Level (52—90), (92—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Consume 3 Endurance Charges to Raise a Totem that conjures spirit warriors. Each warrior uses a socketed Mace Skill once, then disappears. Cannot use Channelling Skills or Skills with Cooldowns."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Totem duration is 8 seconds",
+          "Conjures a spirit warrior every 150% of socketed Attack time",
+          "Totem gains +(5—75)% to all Elemental Resistances",
+          "Totem gains +(0—35)% to Chaos Resistance",
+          "Cannot have more than 10 Ancestral Warrior Totems active",
+          "active skill requires X endurance charges [3]",
+          "base skill summons totems [1]",
+          "base totem range [60]",
+          "display statset no hit damage [1]",
+          "is totem [1]",
+          "skill is deploy skill [1]",
+          "totem has ancestral warrior spirit [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/AncestralWarriorTotemSkillGem.webp"
+      }
+    },
+    "Controlled Destruction": {
+      "href": "https://poe2db.tw/us/Controlled_Destruction",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ControlledDestructionSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Controlled Destruction",
+        "typeLine": "Support",
+        "properties": [
+          "Spell",
+          "Category: Controlled Destruction",
+          "Tier: 1"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Spells that Hit enemies, boosting their damage but preventing them from dealing Critical Hits."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Spells deal 25% more Hit Damage",
+          "Supported Skills cannot deal Critical Hits"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ControlledDestructionSupportGem.webp"
+      }
+    },
+    "Elemental Armament III": {
+      "href": "https://poe2db.tw/us/Elemental_Armament_III",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Elemental Armament III",
+        "typeLine": "Support",
+        "properties": [
+          "Attack",
+          "Category: Elemental Armament",
+          "Tier: 5 (Item Level 55)",
+          "Cost Multiplier: 120%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills cannot inflict Elemental Ailments",
+          "Supported Skills deal 12% more Attack Damage for each Elemental Ailment on Enemies they Hit"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp"
+      }
+    },
+    "Hand of Weeping Black": {
+      "href": "https://poe2db.tw/us/Hand_of_Weeping_Black",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_WitchWarriorSkeleton.png?key=BdgItfHXmsZtTrO8x8U0jQ",
+      "tooltip": {
+        "style": "unique",
+        "title": "Hand of Weeping Black",
+        "typeLine": "Rattling Sceptre",
+        "properties": [
+          "Sceptre"
+        ],
+        "requirements": [
+          "Requires: Level 26"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 20 Skeletal Warrior Minion"
+        ],
+        "explicits": [
+          "Has No Spirit",
+          "Allies in your Presence deal 10 to 14 added Attack Physical Damage",
+          "Raise Zombie does not Consume a Corpse or Power Charge",
+          "Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie",
+          "Raised Zombies are always empowered",
+          "Raised Zombies have infinite Duration"
+        ],
+        "flavour": "\"I have defied death, bent it to my command.\nYou think me cursed? No. It is you who are plagued\nby a pathetic impermanence that will one day betray you.\"\n- Saresh",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/HandofWeepingBlack.png?key=oxSj4w23AEJ1NRVKEnbr_A"
+      }
+    },
+    "Accelerated Growth II": {
+      "href": "https://poe2db.tw/us/Accelerated_Growth_II",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ExplosiveGrowthSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Accelerated Growth II",
+        "typeLine": "Support",
+        "properties": [
+          "Spell, AoE, Trigger, Plant",
+          "Category: Accelerated Growth",
+          "Tier: 5 (Item Level 55)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Plant Skills, causing them to Trigger an explosion after they have been Overgrown, Blinding enemies Hit.",
+          "Spawn a verdant flower that grows and explodes."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Triggers Accelerated Growth on Overgrowing Plants created by Supported Skills",
+          "Deals (4—111) to (6—167) Physical Damage",
+          "Blind enemies on Hit",
+          "Explosion radius is 1.8 metres",
+          "Explosion occurs after 1.2 seconds",
+          "active skill base secondary area of effect radius [20]",
+          "triggerable in any set [1]",
+          "triggered by support explosive growth % [100]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ExplosiveGrowthSupportGem.webp"
+      }
+    },
+    "Ammo Conservation III": {
+      "href": "https://poe2db.tw/us/Ammo_Conservation_III",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Ammo Conservation III",
+        "typeLine": "Support",
+        "properties": [
+          "Ammunition, Projectile",
+          "Category: Ammo Conservation",
+          "Tier: 5 (Item Level 55)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Dex"
+        ],
+        "descriptions": [
+          "Supports Crossbow Ammunition Skills, granting a chance to not consume a Bolt when firing, at the cost of Reload speed."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Bolts fired by Supported Crossbow Attacks have 30% chance to not expend Ammunition",
+          "Supported Skills have 20% less Reload speed"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.webp"
+      }
+    },
+    "The Everlasting Gaze": {
+      "href": "https://poe2db.tw/us/The_Everlasting_Gaze",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_DruidLunarBlessing.png?key=_1Kp2iHeycUTXA0QzdUuyA",
+      "tooltip": {
+        "style": "unique",
+        "title": "The Everlasting Gaze",
+        "typeLine": "Azure Amulet",
+        "properties": [
+          "Amulet"
+        ],
+        "requirements": [],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Blessing of Lunaris",
+          "28% increased Mana Regeneration Rate"
+        ],
+        "explicits": [
+          "+(40-60) to maximum Mana",
+          "4.1 Life Regeneration per second",
+          "(40-60)% increased Mana Regeneration Rate",
+          "Gain (4-6)% of maximum Mana as Extra maximum Energy Shield",
+          "Zealot's Oath"
+        ],
+        "flavour": "What they saw was what they believed, and\nthey believed Lunaris had not abandoned them.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/TheEverlastingGaze.png?key=2yUJV6Zb4vu6HocWLW_liQ"
+      }
+    },
+    "Titanrot Cataphract": {
+      "href": "https://poe2db.tw/us/Titanrot_Cataphract",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TitanrotCataphract.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Titanrot Cataphract",
+        "typeLine": "Maraketh Cuirass",
+        "properties": [
+          "Body Armours",
+          "Quality: +20%",
+          "Armour: (1068-1281)",
+          "Base Movement Speed: -0.05"
+        ],
+        "requirements": [
+          "Requires: Level 20, 34 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(400—500)% increased Armour",
+          "(15—30)% increased Strength",
+          "10% reduced Dexterity",
+          "10% reduced Intelligence",
+          "You have no Life Regeneration"
+        ],
+        "flavour": "Not the sound of thunder on the wind, but the\nrhoaback riders—death charging from the sands.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TitanrotCataphract.webp"
+      }
+    },
+    "Skeletal Frost Mage": {
+      "href": "https://poe2db.tw/us/Skeletal_Frost_Mage",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchfrostskeleton.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Skeletal Frost Mage",
+        "typeLine": "Minion",
+        "properties": [
+          "Persistent, Cold",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Reservation: (49—39) Spirit"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (28—157) Int"
+        ],
+        "descriptions": [
+          "Activate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.",
+          "Crystallises the air into icy shards that explode outwards when they hit the ground."
+        ],
+        "implicits": [],
+        "explicits": [
+          "display minion monster type [2]",
+          "display statset no hit damage [1]",
+          "is resummoning minion [1]",
+          "minion base resummon time ms [12000]",
+          "skeletal graft buff effect magnitude [35]",
+          "base deal no damage [1]",
+          "can perform skill while moving [1]",
+          "minions do not move to skill target [1]",
+          "movement speed +% final while performing action [-50]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "skill is command [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchFrostSkillGem.webp"
+      }
+    },
+    "Bhatair's Vengeance": {
+      "href": "https://poe2db.tw/us/Bhatairs_Vengeance",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/ShatteredFang.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Bhatair's Vengeance",
+        "typeLine": "Support",
+        "properties": [
+          "Attack, Warcry, Cold, Duration",
+          "Category: Ice Bite",
+          "Cost Multiplier: 110%"
+        ],
+        "requirements": [
+          "Requires: Level 65",
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time."
+        ],
+        "implicits": [],
+        "explicits": [
+          "When you Freeze a target with Supported Skills, for each 2 Rage you have, you and Allies in your Presence gain 1% of Damage as Cold Damage for 15 seconds"
+        ],
+        "flavour": "It is said that the Steward of Tales roams Wraeclast still,\nlost in the form of a Wyvern, full of sorrow and fury at\nthe loss of his beloved pupils to the King in the Mists...",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/ShatteredFang.webp"
+      }
+    },
+    "Catalysing Elements": {
+      "href": "https://poe2db.tw/us/Catalysing_Elements",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CatalysingElementsSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Catalysing Elements",
+        "typeLine": "Support",
+        "properties": [
+          "Spell, AoE, Trigger, Lightning, Cold, Fire",
+          "Category: Elemental Discharge",
+          "Tier: 5 (Item Level 55)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Skills which are boosted by Elemental Ground Surfaces, Triggering Catalysing Discharge of the corresponding type when they are boosted by an allied Elemental Ground Surface.",
+          "Triggered when supported skill is boosted by an Elemental Ground Surface to deal damage of the matching Element."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills Trigger Catalysing Discharge when boosted by an Elemental Ground Surface",
+          "Discharge radius is 2 metres",
+          "is area damage [1]",
+          "triggered by catalysing elements [1]",
+          "Deals (7—209) to (10—313) Fire Damage",
+          "Discharge radius is 2 metres",
+          "is area damage [1]",
+          "triggered by catalysing elements [1]",
+          "Deals (1—26) to (16—496) Lightning Damage",
+          "Discharge radius is 2 metres",
+          "is area damage [1]",
+          "triggered by catalysing elements [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CatalysingElementsSupportGem.webp"
+      }
+    },
+    "Olroth's Conviction": {
+      "href": "https://poe2db.tw/us/Olroths_Conviction",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/OlrothsConviction.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Olroth's Conviction",
+        "typeLine": "Support",
+        "properties": [
+          "Lineage",
+          "Category: Olroth's Conviction"
+        ],
+        "requirements": [
+          "Requires: Level 65"
+        ],
+        "descriptions": [
+          "Supports skills that can Empower a specific number of other skills, causing them to apply to more skill uses."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills Gain 100% of Life and Mana Cost as Extra Runic Ward Cost",
+          "Supported Skills Empower 2 additional Skill uses"
+        ],
+        "flavour": "The Empty-Eyed Fiend emerged from darkness.\nOlroth raised his sword, gem in its pommel.\nThe Fiend smiled. Olroth swung.\nIts head rolled, sockets ablaze with delight.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/OlrothsConviction.webp"
+      }
+    },
+    "Electrocution Trap": {
+      "href": "https://poe2db.tw/us/Electrocution_Trap",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Electrocution_Trap.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Electrocution Trap",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Trap, Trigger, Lightning, Hazard",
+          "Tier: 9",
+          "Level: 13",
+          "Cost: 31 Mana",
+          "Cooldown Time: 4.00s (3 uses)"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hits is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 100% of Physical damage to Lightning damage",
+          "Lightning damage from this skill Contributes to Electroction Buildup",
+          "100% more Electrocution buildup",
+          "Cannot Shock",
+          "Blast radius is 2.4 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Electrocution_Trap.webp"
+      }
+    },
+    "The Dancing Mirage": {
+      "href": "https://poe2db.tw/us/The_Dancing_Mirage",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "The Dancing Mirage",
+        "typeLine": "Wayfarer Jacket",
+        "properties": [
+          "Body Armours",
+          "Quality: +20%",
+          "Evasion Rating: (341-410)",
+          "Energy Shield: (122-147)",
+          "Base Movement Speed: -0.03"
+        ],
+        "requirements": [
+          "Requires: Level 28, 26 Dex, 26 Int"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(150—200)% increased Evasion and Energy Shield",
+          "+(10—20)% to Lightning Resistance",
+          "20% less Damage taken if you have not been Hit Recently",
+          "100% increased Evasion Rating if you have been Hit Recently"
+        ],
+        "flavour": "Be not where death falls.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp"
+      }
+    },
+    "Artillery Ballista": {
+      "href": "https://poe2db.tw/us/Artillery_Ballista",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/mercripwireballista.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Artillery Ballista",
+        "typeLine": "Attack",
+        "properties": [
+          "Totem, AoE, Projectile, Sustained, Duration",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (30—95) Mana"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (24—86) Str, (24—86) Dex",
+          "Requires: Crossbows"
+        ],
+        "descriptions": [
+          "Deploy a Ballista Totem that rains down a salvo of Pinning, Maiming bolts."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Totem duration is 12 seconds",
+          "Limit 1 Totems",
+          "Totem gains +(0—75)% to all Elemental Resistances",
+          "Totem gains +(0—35)% to Chaos Resistance",
+          "base deal no damage [1]",
+          "base totem range [80]",
+          "can perform skill while moving [1]",
+          "is ranged attack totem [1]",
+          "is totem [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/RipwireBallistaSkillGem.webp"
+      }
+    },
+    "Elemental Weakness": {
+      "href": "https://poe2db.tw/us/Elemental_Weakness",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/elementalweakness.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Elemental Weakness",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (76—178) Mana",
+          "Cast Time: 0.70 sec"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Int"
+        ],
+        "descriptions": [
+          "Curse all targets in an area after a short delay, lowering their Elemental Resistances."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Curse applies after 1.5 seconds delay",
+          "Curse does not apply to enemies above level (0—39)",
+          "Curse radius is (2—3.1) metres",
+          "Curse inflicts (-59—-46)% to Elemental Resistances",
+          "Curse duration is (6.4—7.4) seconds",
+          "base deal no damage [1]",
+          "can perform skill while moving [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ElementalWeaknessSkillGem.webp"
+      }
+    },
+    "Empowered Sparks I": {
+      "href": "https://poe2db.tw/us/Empowered_Sparks_I",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Empowered Sparks I",
+        "typeLine": "Support",
+        "properties": [
+          "Projectile, Trigger, Lightning, Duration",
+          "Category: Empowered Sparks",
+          "Tier: 2 (Item Level 16)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use."
+        ],
+        "implicits": [],
+        "explicits": [
+          "skill has empowered spark support [1]",
+          "Generating a Power Charge with supported Skills Empowers 3 Attacks",
+          "Deals (1—8) to (7—144) Lightning Damage",
+          "Fires (4—9) Projectiles",
+          "Projectile duration is 2 seconds",
+          "Projectiles fired at the same time can Hit the same\ntarget no more than once every 0.66 seconds",
+          "active skill consumes a cold infusion [1]",
+          "base is projectile [1]",
+          "check for targets between initiator and projectile source [1]",
+          "damage hit effect index [1009]",
+          "projectile uses contact direction [1]",
+          "projectile uses contact position [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.webp"
+      }
+    },
+    "Cloak of Darkness": {
+      "href": "https://poe2db.tw/us/Cloak_of_Darkness",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Cloak_of_Darkness.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cloak of Darkness",
+        "typeLine": "Buff",
+        "properties": [
+          "Persistent",
+          "Tier: 14",
+          "Level: 14",
+          "Reservation: 60 Spirit"
+        ],
+        "requirements": [
+          "Requires: Level 58, Dex 57, Int 57"
+        ],
+        "descriptions": [
+          "Coalesce the shadows around you to protect you from harm While active, any Darkness that you consume will be converted into Guard."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Gain 10 Guard per Darkness consumed",
+          "Guard duration is 4 seconds"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Cloak_of_Darkness.webp"
+      }
+    },
+    "Ligurium Talisman": {
+      "href": "https://poe2db.tw/us/Ligurium_Talisman",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/LiguriumTalisman.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Ligurium Talisman",
+        "typeLine": "Lapis Amulet",
+        "properties": [
+          "Amulets",
+          "Quality: +20%"
+        ],
+        "requirements": [
+          "Requires: Level 35"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "+(10—15) to Intelligence"
+        ],
+        "explicits": [
+          "+(30—40) to maximum Energy Shield",
+          "+(25—35) to Spirit",
+          "+(20—30) to Intelligence",
+          "Life Regeneration is applied to Energy Shield instead"
+        ],
+        "flavour": "Healing the soul requires sacrifice.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/LiguriumTalisman.webp"
+      }
+    },
+    "Poisonburst Arrow": {
+      "href": "https://poe2db.tw/us/Poisonburst_Arrow",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerpoisonburstarrow.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Poisonburst Arrow",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Chaos, Duration, Repeatable",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (5—38) Mana",
+          "Attack Damage: (88—274)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Fire a virulent arrow that creates a burst of Poison on hit, affecting all enemies in an area."
+        ],
+        "implicits": [],
+        "explicits": [
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "disable visual hit effect [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "precise cursor targeting uses contact point height offset [1]",
+          "projectile uses contact direction [1]",
+          "projectile uses contact position [1]",
+          "should use additive aiming animation [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/RangerPoisonArrowSkillGem.webp"
+      }
+    },
+    "Explosive Grenade": {
+      "href": "https://poe2db.tw/us/Explosive_Grenade",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/explosivegrenade.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Explosive Grenade",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Grenade, Fire, Detonator",
+          "Tier: 1",
+          "Level: 13",
+          "Cost: 38 Mana",
+          "Cooldown Time: 5.00 s (3 Times)",
+          "Attack Speed: 75% of base",
+          "Attack Damage: 535%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex",
+          "Requires: Crossbow"
+        ],
+        "descriptions": [
+          "Fire a bouncing Grenade that unleashes a devastating fiery blast when its fuse expires"
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 3 seconds",
+          "Converts 80% of Physical damage to Fire damage",
+          "Consumes 5 Heat if possible to",
+          "Gain 50% of damage as Fire damage",
+          "If firing multiple Projectiles, uses cooldown once for each",
+          "Projectiles cannot Fork",
+          "Explosion radius is 2.3 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ExplosiveGrenadeMercGem.webp"
+      }
+    },
+    "Skeletal Arsonist": {
+      "href": "https://poe2db.tw/us/Skeletal_Arsonist",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharsonistskeleton.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Skeletal Arsonist",
+        "typeLine": "Minion",
+        "properties": [
+          "Persistent, Fire, Detonator",
+          "Tier: 3",
+          "Level: (3—20)",
+          "Reservation: (50—39) Spirit"
+        ],
+        "requirements": [
+          "Requires: Level (6—90), (14—157) Int"
+        ],
+        "descriptions": [
+          "Activate to summon bomb-throwing, Reviving Skeletal Arsonists that can detonate other Minions on Command.",
+          "Detonate an allied Minion whose current Life is below a threshold, dealing heavy Attack damage to nearby enemies."
+        ],
+        "implicits": [],
+        "explicits": [
+          "display minion monster type [2]",
+          "display statset no hit damage [1]",
+          "is resummoning minion [1]",
+          "minion base resummon time ms [12000]",
+          "skeletal graft buff effect magnitude [15]",
+          "Can target Minions with (83—1379) Life or less",
+          "arsonist show indicator [1]",
+          "base deal no damage [1]",
+          "can perform skill while moving [1]",
+          "command minion cannot target non damageable minions [1]",
+          "command minion target ally search radius [30]",
+          "command minion target untargeted ally [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchArsonistSkillGem.webp"
+      }
+    },
+    "Enduring Impact I": {
+      "href": "https://poe2db.tw/us/Enduring_Impact_I",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EnduranceOnHeavyStunSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Enduring Impact I",
+        "typeLine": "Support",
+        "properties": [
+          "Category: Enduring Impact",
+          "Tier: 1"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun."
+        ],
+        "implicits": [],
+        "explicits": [
+          "30% chance to gain an Endurance Charge when Heavily Stunning a non-Unique Enemy with Supported Skills",
+          "Gain 1 Endurance Charges on Heavily Stunning a Unique Enemy with Supported Skill"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EnduranceOnHeavyStunSupportGem.webp"
+      }
+    },
+    "Contingency Plan": {
+      "href": "https://poe2db.tw/us/Contingency_Plan",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Contingency_Plan.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Contingency Plan",
+        "typeLine": "Buff",
+        "properties": [
+          "Tier: 11",
+          "Level: 13",
+          "Cost: 57 Mana",
+          "Cooldown Time: 50.00s"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Refresh all your Traps' cooldowns, and Empower the next few Traps you throw to deal more damage. Does not break Stealth."
+        ],
+        "implicits": [],
+        "explicits": [
+          "36% increased Cooldown Recovery Speed",
+          "Empowered Traps deal 22% increased Damage"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Contingency_Plan.webp"
+      }
+    },
+    "Pestilent Volley": {
+      "href": "https://poe2db.tw/us/Pestilent_Volley",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Pestilent_Volley.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Pestilent Volley",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Chaos, Duration, Payoff",
+          "Tier: 3",
+          "Level: 13",
+          "Cost: 38 Mana",
+          "Attack Speed: 75% of base",
+          "Attack Damage: 44%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Jump back and throw multiple knives, which stick into their target or terrain and explode after a short delay. Knives lodged in a Poisoned enemy create a Gas Cloud in the same area, Spreading the largest active Poison affecting the enemy the knife lodged in. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 0.6 seconds",
+          "Fires 6 Projectiles",
+          "Cannot Chain",
+          "Explosion radius is 0.6 metres, +1 metre if lodged in a Poisoned target",
+          "Cannot Chain",
+          "Does not Hit, but inflicts Gaseous Poison on targets as though Hitting them",
+          "Radius grows by 20% every second, up to 80%",
+          "Converts 100% of Physical damage to Fire",
+          "Cannot Chain"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Pestilent_Volley.webp"
+      }
+    },
+    "Stone of Lazhwar": {
+      "href": "https://poe2db.tw/us/Stone_of_Lazhwar",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/StoneOfLazhwar.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Stone of Lazhwar",
+        "typeLine": "Lapis Amulet",
+        "properties": [
+          "Amulets",
+          "Quality: +20%"
+        ],
+        "requirements": [
+          "Requires: Level 8"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "+(10—15) to Intelligence"
+        ],
+        "explicits": [
+          "+(50—100) to maximum Mana",
+          "(15—25)% increased Cast Speed",
+          "+(15—25)% to Block Chance while holding a Focus"
+        ],
+        "flavour": "You are slow, foolish and ignorant.\nI am not.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/StoneOfLazhwar.webp"
+      }
+    },
+    "Volcanic Fissure": {
+      "href": "https://poe2db.tw/us/Volcanic_Fissure",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/brutevolcanicfissure.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Volcanic Fissure",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Slam, Sustained, Fire, Duration",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (13—41) Mana",
+          "Attack Speed: 80% of base",
+          "Attack Damage: (101—166)% of base",
+          "Projectile Speed: 6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Slam the ground, creating a branching Molten Fissure that deals damage as it travels and remains for a duration. Using a different Slam on a Molten Fissure creates a spreading Aftershock."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 80% of Physical damage to Fire damage",
+          "While Dual Wielding, both weapons hit with\n30% less attack speed",
+          "Fissures branch 2 times",
+          "Fissure duration is 12 seconds",
+          "Limit 8 Fissures",
+          "is area damage [1]",
+          "melee conditional step distance [8]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/VolcanicFissureSkillGem.webp"
+      }
+    },
+    "Whirling Assault": {
+      "href": "https://poe2db.tw/us/Whirling_Assault",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/monkwhirlingassault.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Whirling Assault",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (59—126) Mana",
+          "Attack Speed: 85% of base",
+          "Attack Damage: (87—163)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (41—86) Dex, (41—86) Int",
+          "Requires: Quarterstaves"
+        ],
+        "descriptions": [
+          "Advance while hitting enemies around you with a series of spinning Strikes."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+1 second to Total Attack Time",
+          "+1.4 metres to Melee Strike Range",
+          "(11—20)% more Area of Effect",
+          "attack maximum action distance + [42]",
+          "base skill show average damage instead of dps [1]",
+          "cannot cancel skill before contact point [1]",
+          "is area damage [1]",
+          "melee defer damage prediction [1]",
+          "precise cursor targeting uses contact point height offset [1]",
+          "visual hit effect physical is wind [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WhirlingAssaultSkillGem.webp"
+      }
+    },
+    "Cast on Critical": {
+      "href": "https://poe2db.tw/us/Cast_on_Critical",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/castoncritskill.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cast on Critical",
+        "typeLine": "Buff",
+        "properties": [
+          "Persistent, Trigger, Meta",
+          "Tier: 14",
+          "Level: (14—20)",
+          "Reservation: 100 Spirit"
+        ],
+        "requirements": [
+          "Requires: Level (58—90), (103—157) Int"
+        ],
+        "descriptions": [
+          "While active, gains Energy when you Critically Hit enemies and triggers socketed Spells on reaching maximum Energy."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Gains 1 Energy per Power of enemies you\nCritically Hit with Skills, modified by the percentage of the enemy's Ailment Threshold the Critical Hit will deal",
+          "(39—57)% increased Energy gained",
+          "Triggers all Socketed Spells and loses all Energy on reaching maximum Energy",
+          "base deal no damage [1]",
+          "generic ongoing trigger maximum energy is total of socketed skills [1]",
+          "Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells",
+          "Socketed Skills deal 20% less Damage",
+          "triggered by generic ongoing trigger [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/CastOnCritMetaSkillGem.webp"
+      }
+    },
+    "Combo Finisher I": {
+      "href": "https://poe2db.tw/us/Combo_Finisher_I",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ComboFinisherSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Combo Finisher I",
+        "typeLine": "Support",
+        "properties": [
+          "Attack, Melee, Strike, Conditional",
+          "Category: Combo Finisher",
+          "Tier: 1"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Dex"
+        ],
+        "descriptions": [
+          "Supports Melee Attacks you use yourself. Supported Skills cannot be used until enough Combo has been built up, but deal more damage. Cannot support skills which already Combo."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills lose Combo if they\ngenerate no Combo for 4 seconds",
+          "Supported Skills deal 25% more Damage",
+          "Supported Skills require 3 Combo to use"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ComboFinisherSupportGem.webp"
+      }
+    },
+    "Delayed Reaction": {
+      "href": "https://poe2db.tw/us/Delayed_Reaction",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/DelayedReactionSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Delayed Reaction",
+        "typeLine": "Support",
+        "properties": [
+          "Hazard",
+          "Category: Delayed Reaction",
+          "Tier: 4 (Item Level 45)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Dex"
+        ],
+        "descriptions": [
+          "Supports Skills which create Hazards, causing those Hazards to only be able to trigger immediately after creation or at the end of their duration. Created Hazards have significantly lowered duration, and deal more damage."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Hazards created by Supported Skills cannot be triggered by enemies unless triggered immediately on creation\nHazards created by Supported Skills trigger at\nthe end of their duration",
+          "Hazards created by Supported Skills deal 15% more Damage",
+          "Hazards created by Supported Skills have 70% less duration"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/DelayedReactionSupportGem.webp"
+      }
+    },
+    "Ethereal Knives": {
+      "href": "https://poe2db.tw/us/Ethereal_Knives",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_ShadowEtherealKnives.png?key=kclnOJNmrMAOLvBY6NTfEA",
+      "tooltip": {
+        "style": "gem",
+        "title": "Ethereal Knives",
+        "typeLine": "Attack",
+        "properties": [
+          "Projectile, Physical, Chaos",
+          "Tier: 1",
+          "Level: 20 (Max)",
+          "Cost: 35 Mana",
+          "Attack Speed: 75% of base",
+          "Attack Damage: 94%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Dex, 86 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Flip backwards and throw a fan of daggers, multiple of which can Hit the same target, damaging and Impaling them. Using this Skill from Stealth does not break Stealth or backflip, and throws spectral knives in a tighter spread. The spectral knives do not Hit targets or deal damage, but inflict powerful Spectral Impales."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Fires 12 Projectiles",
+          "Fires 35% more Projectiles while Dual Wielding",
+          "250% more Impale Magnitude",
+          "Impales on Hit",
+          "Fires 12 Projectiles",
+          "Fires 35% more Projectiles while Dual Wielding",
+          "35% more Projectile Speed",
+          "125% more Impale Magnitude",
+          "Impales inflicted are Spectral",
+          "Does not Hit, but Impales targets as though Hitting"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/EtherealKnives.png?key=sozdzKsdDcoSlsvdn4djPw"
+      }
+    },
+    "Whirling Blades": {
+      "href": "https://poe2db.tw/us/Whirling_Blades",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Whirling_Blades.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Whirling Blades",
+        "typeLine": "Attack",
+        "properties": [
+          "Projectile, Physical",
+          "Tier: 7",
+          "Level: 13",
+          "Cost: 40 Mana",
+          "Added Attack Time: +0.60s",
+          "Attack Damage: 65%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Spin forward and throw a volley of knives in a spiral around you, Impaling targets Hit. Multiple knives can hit the same target. When Ambushing, throws additional knives based on the amount of Darkness expended."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Fires 20 projectiles",
+          "Fires 1 additional projectile for each Darkness spent when Ambushing",
+          "Fires 35% more projectiles while Dual Wielding",
+          "250% more magnitude of Impale",
+          "Inflicts Impale on Hit"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Whirling_Blades.webp"
+      }
+    },
+    "Soul Extraction": {
+      "href": "https://poe2db.tw/us/Soul_Extraction",
+      "kind": "gem",
+      "tooltip": {
+        "style": "gem",
+        "title": "Soul Extraction",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Sustained, Chaos, Duration, Channelling",
+          "Level: 9",
+          "Cost: 18.8 Mana per second",
+          "Cast Time: 0.25"
+        ],
+        "requirements": [
+          "Requires: Level 31, 57 Int"
+        ],
+        "descriptions": [
+          "Reach forward your hand and tear the souls of enemies in front of you, dealing Chaos Damage. Removes Decay on the enemy in order to do massively increased Damage."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Cone Length is 3.8 metres",
+          "Deals 18.1 Chaos damage per second",
+          "Deals +334.5 Chaos damage per second if target has Decay",
+          "Removes 334.5 Decay from targets per second"
+        ]
+      }
+    },
+    "Oro's Sacrifice": {
+      "href": "https://poe2db.tw/us/Oros_Sacrifice",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_OrosSacrifice.png?key=30t5qxumgOoHLhX8v8KEwA",
+      "tooltip": {
+        "style": "unique",
+        "title": "Oro's Sacrifice",
+        "typeLine": "Twilight Longsword",
+        "properties": [
+          "Two Hand Sword",
+          "Fire Damage: 248-384",
+          "Critical Hit Chance: 5.00%",
+          "Attacks per Second: 1.51"
+        ],
+        "requirements": [
+          "Requires: Level 54, 62 Str, 44 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Infernal Step",
+          "Bejewelled"
+        ],
+        "explicits": [
+          "No Physical Damage",
+          "Adds 248 to 384 Fire Damage",
+          "21% increased Attack Speed",
+          "Hits with this Weapon always Ignite targets that are on Full Life",
+          "Gain 12% of Damage as Extra Fire Damage per [SacrificialFlame|Sacrificial Flame]",
+          "Gain 1 Frenzy Charge every 1 second while at maximum [SacrificialFlame|Sacrificial Flame]"
+        ],
+        "flavour": "Oro stepped forward. The field ahead shifted into a roiling caldera.\nHe took another step. Now, a dozen men lay charred at his feet.\nHe smiled. The stolen flame searing his palms would serve him well.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/OrosSacrifice.png?key=X-r5jHXRnbKaV7zRkmFlMQ"
+      }
+    },
+    "Obern's Bastion": {
+      "href": "https://poe2db.tw/us/Oberns_Bastion",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/ObernsBastion.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Obern's Bastion",
+        "typeLine": "Stacked Sabatons",
+        "properties": [
+          "Ezomyte Boots",
+          "Quality: +20%",
+          "Armour: (219-262)",
+          "Evasion Rating: (195-234)"
+        ],
+        "requirements": [
+          "Requires: Level 33, 26 Str, 26 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(150—200)% increased Armour and Evasion",
+          "(20—25) Life Regeneration per second",
+          "200% increased Stun Recovery",
+          "(30—50)% reduced Chill Duration on you",
+          "(30—50)% reduced Freeze Duration on you",
+          "(30—50)% reduced Shock duration on you"
+        ],
+        "flavour": "The storm cannot sway those of sure footing.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/ObernsBastion.webp"
+      }
+    },
+    "Lightning Arrow": {
+      "href": "https://poe2db.tw/us/Lightning_Arrow",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerlightningarrow.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Lightning Arrow",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Lightning, Chaining, Repeatable",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (6—40) Mana",
+          "Attack Speed: 90% of base",
+          "Attack Damage: (80—250)% of base",
+          "Projectile Speed: 54 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 80% of Physical damage to Lightning damage",
+          "Cannot Chain",
+          "Beam targeting radius is 3.2 metres",
+          "Fires beams at up to (2—4) additional Enemies near the target",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "precise cursor targeting uses contact point height offset [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/LightningArrowSkillGem.webp"
+      }
+    },
+    "Cluster Grenade": {
+      "href": "https://poe2db.tw/us/Cluster_Grenade",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/mercclustergrenade.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cluster Grenade",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Grenade, Fire",
+          "Tier: 13",
+          "Level: (13—20)",
+          "Cost: (56—99) Mana",
+          "Cooldown Time: 10.00 s",
+          "Attack Speed: 75% of base",
+          "Attack Damage: (299—490)% of base",
+          "Projectile Speed: 8 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (52—90), (51—86) Str, (51—86) Dex",
+          "Requires: Crossbows"
+        ],
+        "descriptions": [
+          "Fire a bouncing Grenade that explodes when its fuse expires, throwing out a ring of mini Grenades that explode when they come to a stop."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 2 seconds",
+          "Converts 20% of Physical damage to Fire damage",
+          "Consumes 15 Heat if possible to\nGain 50% of damage as Fire damage",
+          "Projectiles cannot Fork",
+          "Explosion radius is 2.5 metres",
+          "action allowed queue time override ms [1000]",
+          "action can be used in aiming stance [1]",
+          "action required target facing angle tolerance degrees [90]",
+          "active skill base secondary area of effect radius [24]",
+          "active skill projectile speed +% variation final if multiple projectiles [15]",
+          "ballistic projectiles always bounce [1]",
+          "base is projectile [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ClusterGrenadeSkillGem.webp"
+      }
+    },
+    "Galvanic Shards": {
+      "href": "https://poe2db.tw/us/Galvanic_Shards",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/burstshotstormblast.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Galvanic Shards",
+        "typeLine": "Attack",
+        "properties": [
+          "Ammunition, Projectile, Lightning, Chaining, Merging",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (11—44) Mana"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (17—86) Str, (17—86) Dex",
+          "Requires: Crossbows"
+        ],
+        "descriptions": [
+          "Load your Crossbow with charged bolts that fragment in flight, releasing Chaining Lightning beams when they Hit enemies. These fragments can Merge.",
+          "Rapidly fire charged bolts that fragment in flight, releasing Chaining Lightning beams when they Hit enemies. Can fire a limited number of bursts before needing to reload. These fragments can Merge."
+        ],
+        "implicits": [],
+        "explicits": [
+          "1 Bolt loaded per clip",
+          "action allowed queue time override ms [1000]",
+          "action can be used in aiming stance [1]",
+          "base deal no damage [1]",
+          "can be used instantly in any set [1]",
+          "can perform skill while moving [1]",
+          "display statset hide usage stats [1]",
+          "Converts 60% of Physical damage to Lightning damage",
+          "Fires 8 fragments per shot",
+          "action required target facing angle tolerance degrees [90]",
+          "action requires aiming stance [1]",
+          "active skill projectile speed +% variation final [40]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/BurstShotStormblastSkillGem.webp"
+      }
+    },
+    "Temporal Chains": {
+      "href": "https://poe2db.tw/us/Temporal_Chains",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/temporalchains.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Temporal Chains",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Duration, Curse, Repeatable",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (76—178) Mana",
+          "Cast Time: 0.70 sec"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Int"
+        ],
+        "descriptions": [
+          "Curse all enemies in an area, Slowing them and making other effects on them expire more slowly."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Curse applies after 1.5 seconds delay",
+          "Curse does not apply to enemies above level (0—39)",
+          "Curse radius is (2—3.1) metres",
+          "Curse Slows targets by (46—59)%",
+          "Curse duration is (6.4—7.4) seconds",
+          "Curse makes other effects on targets expire 25% slower",
+          "base deal no damage [1]",
+          "can perform skill while moving [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/TemporalChainsSkillGem.webp"
+      }
+    },
+    "Explosive Spear": {
+      "href": "https://poe2db.tw/us/Explosive_Spear",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/huntressremoteminespear.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Explosive Spear",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Fire, Duration, Detonator, Repeatable",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (5—34) Mana",
+          "Attack Speed: 80% of base",
+          "Attack Damage: (50—156)% of base",
+          "Projectile Speed: 30 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Dex",
+          "Requires: Spears"
+        ],
+        "descriptions": [
+          "Hurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 2.5 seconds",
+          "Converts 60% of Physical damage to Fire damage",
+          "Number of Projectiles cannot be modified",
+          "Pierces all Targets",
+          "Limit (1—3) lodged Spears",
+          "base is projectile [1]",
+          "base projectiles cannot chain [1]",
+          "can perform skill while moving [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/RemoteMineSpearSkillGem.webp"
+      }
+    },
+    "Whirlwind Lance": {
+      "href": "https://poe2db.tw/us/Whirlwind_Lance",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/windstormlanceskillicon.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Whirlwind Lance",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Duration, Repeatable, Wind",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (21—46) Mana",
+          "Attack Speed: 60% of base",
+          "Attack Damage: (221—343)% of base",
+          "Projectile Speed: 30 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (74—157) Dex",
+          "Requires: Spears"
+        ],
+        "descriptions": [
+          "Throw a Spear with enough force to kick up a Whirlwind where it lands, Slowing enemies and Blinding them in its area of effect. Entering the Whirlwind collapses it, dealing damage and causing Knockback. Consumes a Frenzy Charge if possible to create the Whirlwind with one more than its normal maximum number of stages."
+        ],
+        "implicits": [],
+        "explicits": [
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "has modular projectiles enabled [1]",
+          "main hand weapon range + [65]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "projectile uses contact direction [1]",
+          "projectile uses contact position [1]",
+          "Knocks Back Enemies",
+          "Slows enemy movement speed by 30%"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WindstormLanceSkillGem.webp"
+      }
+    },
+    "Falling Thunder": {
+      "href": "https://poe2db.tw/us/Falling_Thunder",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/monklightningstrike.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Falling Thunder",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Slam, Projectile, Lightning",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (11—76) Mana",
+          "Attack Speed: 60% of base",
+          "Attack Damage: (140—437)% of base",
+          "Projectile Speed: 16 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—86) Dex, (4—86) Int",
+          "Requires: Quarterstaves"
+        ],
+        "descriptions": [
+          "Suffuse your Quarterstaff with electrical energy, then Slam the ground to deal damage in a large cone in front of you. Consumes your Power Charges to fire Lightning Projectiles forwards from the impact."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 60% of Physical damage to Lightning damage",
+          "Cone length is 4 metres",
+          "cascade aftershock additional offset distance [-5]",
+          "is area damage [1]",
+          "lightning strike maximum action distance + when empowered [120]",
+          "melee conditional step distance [21]",
+          "Converts 100% of Physical damage to Lightning damage",
+          "Pierces all Targets",
+          "50% more Damage per Power Charge Consumed",
+          "100% more Damage if a Power Charge was Consumed",
+          "Fires 3 Projectiles per Power Charge Consumed",
+          "active skill projectile speed +% variation final [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/LightningStrikeSkillGem.webp"
+      }
+    },
+    "Arbiter's Reach": {
+      "href": "https://poe2db.tw/us/Arbiters_Reach",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/MothersWard.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Arbiter's Reach",
+        "typeLine": "Support",
+        "properties": [
+          "Lineage, Buff, Persistent, Duration",
+          "Category: Arbiter's Reach",
+          "Additional Reservation: 30 Spirit"
+        ],
+        "requirements": [
+          "Requires: Level 65"
+        ],
+        "descriptions": [
+          "Supports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Allies in your Presence gain Guard equal to 10% of your maximum Life for 4 seconds, every 6 seconds while\na Supported Skill is active"
+        ],
+        "flavour": "\"They designed our salvation. No longer shall\nour people's grief be in vain. From their hands,\nperfection is wrought. Within His reach, we are safe.\"",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/MothersWard.webp"
+      }
+    },
+    "Break Endurance": {
+      "href": "https://poe2db.tw/us/Break_Endurance",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BreakEnduranceSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Break Endurance",
+        "typeLine": "Support",
+        "properties": [
+          "Category: Break Endurance"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when it Fully Breaks an enemy's Armour."
+        ],
+        "implicits": [],
+        "explicits": [
+          "40% chance to gain an Endurance Charge when Supported Skills Fully Break Armour"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BreakEnduranceSupportGem.webp"
+      }
+    },
+    "Double Barrel I": {
+      "href": "https://poe2db.tw/us/Double_Barrel_I",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/DoubleBarrelSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Double Barrel I",
+        "typeLine": "Support",
+        "properties": [
+          "Ammunition, Projectile",
+          "Category: Double Barrel",
+          "Tier: 1",
+          "Cost Multiplier: 110%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports Crossbow Ammunition Skills, causing them to load an extra bolt at the cost of reload speed."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills have 30% less Reload Speed",
+          "Supported Skills load 1 additional bolts"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/DoubleBarrelSupportGem.webp"
+      }
+    },
+    "Shadow Assault": {
+      "href": "https://poe2db.tw/us/Shadow_Assault",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Shadow_Assault.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Shadow Assault",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike",
+          "Tier: 5",
+          "Level: 13",
+          "Cost: 17 Mana",
+          "Attack Speed: 110% of base",
+          "Attack Damage: 78%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Strike rapidly three times, with the Final Strike creating a Shade that dashes through enemies, and causing any other Shades you have to teleport to the target and repeat the dash. When Ambushing, dash to target and immediately perform the Final Strike."
+        ],
+        "implicits": [],
+        "explicits": [
+          "First and third Attack Hit separately with both weapons while Dual Wielding",
+          "Shades have 641 maximum Life",
+          "Attack Speed: 90% of base",
+          "Attack Damage: 177%",
+          "Hits with both weapons while Dual Wielding"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Shadow_Assault.webp"
+      }
+    },
+    "Ball Lightning": {
+      "href": "https://poe2db.tw/us/Ball_Lightning",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressballlightning.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Ball Lightning",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Projectile, Sustained, Lightning, Duration, Chaining, Repeatable",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (37—96) Mana",
+          "Cast Time: 1.00 sec",
+          "Critical Hit Chance: 9.00%",
+          "Projectile Speed: 4 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (74—157) Int"
+        ],
+        "descriptions": [
+          "Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (2—6) to (33—105) Lightning Damage",
+          "Hits enemies in range every 0.2 seconds",
+          "375% more chance to Shock",
+          "Bolts target enemies within 1.8 metres",
+          "active skill consumes a fire infusion [1]",
+          "ball lightning infused acceleration [-25]",
+          "ball lightning infused burning ground interval ms [350]",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "is area damage [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/BallLightningSkillGem.webp"
+      }
+    },
+    "Armour Breaker": {
+      "href": "https://poe2db.tw/us/Armour_Breaker",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bruteheavystrike.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Armour Breaker",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Physical",
+          "Tier: 3",
+          "Level: (3—20)",
+          "Cost: (7—38) Mana",
+          "Attack Speed: 80% of base",
+          "Attack Damage: (61—181)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (6—90), (14—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Strike with a forceful blow, knocking enemies back and weakening their Armour."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Hits Break (11—4918) Armour",
+          "+0.2 metres to Melee Strike Range",
+          "Knocks Back Enemies",
+          "40% more attack speed while Dual Wielding",
+          "is area damage [1]",
+          "melee conditional step distance [17]",
+          "melee defer damage prediction [1]",
+          "precise cursor targeting uses contact point height offset [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/HeavyStrikeSkillGem.webp"
+      }
+    },
+    "Flicker Strike": {
+      "href": "https://poe2db.tw/us/Flicker_Strike",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/monkflickerstriketeleport.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Flicker Strike",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike",
+          "Tier: 13",
+          "Level: (13—20)",
+          "Cost: (48—85) Mana",
+          "Attack Speed: 50% of base",
+          "Attack Damage: (199—327)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (52—90), (51—86) Dex, (51—86) Int",
+          "Requires: Quarterstaves"
+        ],
+        "descriptions": [
+          "Teleport to an enemy and Strike them. Consumes Power Charges to perform additional teleporting Strikes on nearby enemies."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Teleports and Strikes 2 additional times per Power Charge, with 285% more Attack Speed",
+          "You cannot gain Power Charges while using this Skill",
+          "base skill show average damage instead of dps [1]",
+          "ignores proximity shield [1]",
+          "is area damage [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/FlickerStrikeTeleportSkillGem.webp"
+      }
+    },
+    "Crazed Minions": {
+      "href": "https://poe2db.tw/us/Crazed_Minions",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Crazed Minions",
+        "typeLine": "Support",
+        "properties": [
+          "Minion, Persistent",
+          "Category: Crazed Minions",
+          "Tier: 4 (Item Level 45)",
+          "Cost Multiplier: 115%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Minion Skills which summon Reviving Minions. Supported Minions deal significantly more Damage if they have Revived Recently."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Minions deal 30% more Damage if they have Revived Recently"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.webp"
+      }
+    },
+    "Blade Conduit": {
+      "href": "https://poe2db.tw/us/Blade_Conduit",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Blade_Conduit.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Blade Conduit",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Lightning, Duration, Nova",
+          "Tier: 9",
+          "Level: 13",
+          "Cost: 54 Mana",
+          "Cooldown Time: 6.00s",
+          "Attack Speed: 65% of base",
+          "Attack Damage: 288%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Use your Sword as a conduit for Lightning, calling down a surging Nova around you, leaving behind Shocked Ground."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 100% of Physical damage to Lightning damage",
+          "Explosion and Shocked Ground radius are 3 metres",
+          "Shocked Ground duration is 4 seconds"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Blade_Conduit.webp"
+      }
+    },
+    "Charged Slash": {
+      "href": "https://poe2db.tw/us/Charged_Slash",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Charged_Slash.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Charged Slash",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Projectile, Lightning",
+          "Tier: 1",
+          "Level: 13",
+          "Cost: 18 Mana",
+          "Attack Damage: 144%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Slash in front of you, dealing Shocking Hits. If used from Ready Stance, instead perform a spinning slash that creates Chaining Projectiles of electricity. Charges Buried Blades on Hit."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+0.5 metres to Melee Strike Range",
+          "Converts 75% of Physical damage to Lightning damage",
+          "325% more chance to Shock",
+          "While Dual Wielding, both weapons Hit separately with 30% less damage",
+          "+0.5 metres to Melee Strike Range",
+          "Converts 75% of Physical damage to Lightning damage",
+          "Performs 2 additional Hits while Dual Wielding",
+          "20% less damage while Dual Wielding",
+          "Cannot Shock",
+          "Converts 100% Physical damage to Lightning damage",
+          "Fires 5 Projectiles",
+          "Cannot Shock"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Charged_Slash.webp"
+      }
+    },
+    "Slicing Winds": {
+      "href": "https://poe2db.tw/us/Slicing_Winds",
+      "kind": "gem",
+      "tooltip": {
+        "style": "gem",
+        "title": "Slicing Winds",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Physical, Wind",
+          "Level: 5",
+          "Cost: 8 Mana",
+          "Attack Speed: 110% of base",
+          "Attack Damage: 100%"
+        ],
+        "requirements": [
+          "Requires: Level 14, 17 Str, 17 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Perform a series of slashes forward that project solid wind, dealing damage and applying Wind Blades to enemies Hit."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Inflicts Wind Blades on Hit",
+          "Both weapons Hit separately while Dual Wilding",
+          "Slash length is 5 metres"
+        ]
+      }
+    },
+    "Freezing Trap": {
+      "href": "https://poe2db.tw/us/Freezing_Trap",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_ShadowFreezingTrap.png?key=RzQ_0R-0R2lF5Ahnqdq3Yw",
+      "tooltip": {
+        "style": "gem",
+        "title": "Freezing Trap",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Trap, Projectile, Trigger, Cold, Hazard, [Fragment]",
+          "Tier: 1",
+          "Level: 20 (Max)",
+          "Cost: 47 Mana",
+          "Cooldown Time: 6.00s (2 uses)"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Dex, 86 Int",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Throw a Trap that emits an icy burst followed by a series of smaller explosions when Triggered, with very high potential to Freeze targets. Extracting Impale from a target Triggers an Ice Fragment to fly out, and explode after a short delay.",
+          "Projectiles which explode to deal Attack Cold Damage in an area after a short delay."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 100% of Physical damage to Cold damage",
+          "250% more Freeze Buildup",
+          "Extracts an additional Impale on Hit",
+          "Explosion radius is 2 metres",
+          "Creates 8 small explosions",
+          "Converts 100% of Physical damage to Cold damage",
+          "250% more Freeze Buildup",
+          "Explosion radius is 1 metre",
+          "Detonation Time is 2.5 seconds",
+          "Converts 100% of Physical damage to Cold damage",
+          "60% more Projectile Speed",
+          "Explosion radius is 1.8 metres"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/FreezingTrap.png?key=K1y6XhE8aF4p3vfNzt3aww"
+      }
+    },
+    "The Leviathan": {
+      "href": "https://poe2db.tw/us/The_Leviathan",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/TheLeviathan.png?key=IooE_3tPT8xroL-czFf03Q",
+      "tooltip": {
+        "style": "unique",
+        "title": "The Leviathan",
+        "typeLine": "Chieftain Cuirass",
+        "properties": [
+          "Body Armour",
+          "Armour: 1287"
+        ],
+        "requirements": [
+          "Requires: Level 50, 80 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "230% increased Armour",
+          "+30 to Spirit",
+          "+43% to Fire and Cold Resistances",
+          "Gain 1 [LeviathanScales|Leviathan Scale] every 4 seconds",
+          "Gain 3 [LeviathanScales|Leviathan Scales] for each Endurance Charge you consume",
+          "You have no Lightning Resistance"
+        ],
+        "flavour": "Forged from the scales of that great beast, presumed\nimmortal, until Valako's lightning pierced its hide.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/TheLeviathan.png?key=IooE_3tPT8xroL-czFf03Q"
+      }
+    },
+    "Winter's Bite": {
+      "href": "https://poe2db.tw/us/Winters_Bite",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Nevermelt.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Winter's Bite",
+        "typeLine": "Glass Shank",
+        "properties": [
+          "Daggers",
+          "Quality: +20%",
+          "Physical Damage: 3-10",
+          "Critical Hit Chance: 15%",
+          "Attacks per Second: 1.55",
+          "Weapon Range: 1",
+          "Cold Damage: (8-10) to (15-18)"
+        ],
+        "requirements": [
+          "Requires: Level 1"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "No Physical Damage",
+          "Adds (8—10) to (15—18) Cold Damage",
+          "Freezes Enemies that are on Full Life"
+        ],
+        "flavour": "Nothing stabs colder than pure hatred.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Nevermelt.webp"
+      }
+    },
+    "Birth of Fury": {
+      "href": "https://poe2db.tw/us/Birth_of_Fury",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/BirthOfFury.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Birth of Fury",
+        "typeLine": "Stone Greaves",
+        "properties": [
+          "Boots",
+          "Quality: +20%",
+          "Armour: 133"
+        ],
+        "requirements": [
+          "Requires: Level 33, 45 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "20% increased Movement Speed",
+          "+(40—60) to maximum Life",
+          "+(20—30)% to Fire Resistance",
+          "Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life"
+        ],
+        "flavour": "As the sun rises and the light approaches,\nso too shall your enemies fear you.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/BirthOfFury.webp"
+      }
+    },
+    "Sniper's Mark": {
+      "href": "https://poe2db.tw/us/Snipers_Mark",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/projectileweakness.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Sniper's Mark",
+        "typeLine": "Mark",
+        "properties": [
+          "Duration",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (33—79) Mana",
+          "Cooldown Time: 6.00 s"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Dex"
+        ],
+        "descriptions": [
+          "Mark a target. The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Limit 1 Marked targets",
+          "Maximum Mark duration is 8 seconds",
+          "Next Critical Hit against Marked Enemy has (38—77)% increased Critical Damage Bonus",
+          "base deal no damage [1]",
+          "can perform skill while moving [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/SnipersMarkSkillGem.webp"
+      }
+    },
+    "Essence Drain": {
+      "href": "https://poe2db.tw/us/Essence_Drain",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchessencedrain.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Essence Drain",
+        "typeLine": "Spell",
+        "properties": [
+          "Projectile, Chaos, Duration, Repeatable",
+          "Tier: 3",
+          "Level: (3—20)",
+          "Cost: (7—57) Mana",
+          "Cast Time: 0.80 sec",
+          "Critical Hit Chance: 7.00%",
+          "Projectile Speed: 11.25 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (6—90), (14—157) Int"
+        ],
+        "descriptions": [
+          "Fire a Projectile that applies a powerful Chaos damage over time debuff to enemies it hits."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (8—138) to (16—257) Chaos Damage",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "disable visual hit effect [1]",
+          "maintain projectile direction when using contact position [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "precise cursor targeting uses contact point height offset [1]",
+          "projectile uses contact position [1]",
+          "pvp skill dot attack time override ms [10000]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchEssenceDrainSkillGem.webp"
+      }
+    },
+    "Glacial Lance": {
+      "href": "https://poe2db.tw/us/Glacial_Lance",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/huntressglaciallance.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Glacial Lance",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Cold, Duration, Repeatable",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (17—55) Mana",
+          "Attack Speed: 60% of base",
+          "Attack Damage: (213—405)% of base",
+          "Projectile Speed: 32.5 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Dex",
+          "Requires: Spears"
+        ],
+        "descriptions": [
+          "Throw a single Piercing lance that leaves icy fragments in its wake. The fragments Chill nearby enemies. Consumes a Frenzy Charge if possible to cause the glacial fragments created by the first Projectile to explode outwards after a short duration, peppering enemies with shrapnel."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 80% of Physical damage to Cold damage",
+          "Number of Projectiles cannot be modified",
+          "(118—157)% more Magnitude of Chill inflicted",
+          "(118—157)% more Freeze Buildup",
+          "Pierces all Targets",
+          "Projectiles cannot Fork",
+          "Projectiles cannot Split",
+          "Chilling radius is 1.2 metres",
+          "Frenzy-Charged fragment duration is 1 second",
+          "Fragment duration is 6 seconds",
+          "base is projectile [1]",
+          "can perform skill while moving [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/GlacialLanceSkillGem.webp"
+      }
+    },
+    "Arctic Armour": {
+      "href": "https://poe2db.tw/us/Arctic_Armour",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressarcticarmour.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Arctic Armour",
+        "typeLine": "Buff",
+        "properties": [
+          "Spell, Persistent, Sustained, Cold, Staged",
+          "Tier: 4",
+          "Level: (4—20)",
+          "Reservation: 30 Spirit",
+          "Cooldown Time: 0.25 s",
+          "Cast Time: Instant",
+          "Critical Hit Chance: 11.00%"
+        ],
+        "requirements": [
+          "Requires: Level (10—90), (21—157) Int"
+        ],
+        "descriptions": [
+          "While active, conjures an icy barrier that gains stages over time. While the barrier has stages, Melee Attacks that hit you will remove a stage to cause a burst of ice that deals Cold Spell damage to the attacker."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (8—101) to (12—152) Cold Damage per Stage",
+          "100% more Magnitude of Chill inflicted",
+          "100% more Freeze Buildup",
+          "Gains a Stage every (0.73—1.13) seconds, up to a maximum of (3—5) Stages"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ArcticArmourSkillGem.webp"
+      }
+    },
+    "Arcane Parry": {
+      "href": "https://poe2db.tw/us/Arcane_Parry",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Arcane_Parry.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Arcane Parry",
+        "typeLine": "Buff",
+        "properties": [
+          "Attack, Persistent, AoE, Melee, Trigger, Physical, Duration",
+          "Tier: 4",
+          "Level: 13",
+          "Reservation: 30 Spirit"
+        ],
+        "requirements": [
+          "Requires: Level 52, Dex 51, Int 51"
+        ],
+        "descriptions": [
+          "While active, imbues your Parry with Arcane Force over time. When fully imbued, your next successful Parry will Trigger an Arcane Wave, applying the Parried Debuff to all enemies Hit and enhancing your weapons with Mana Leech for a short duration."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Fully imbues your Parry in 4 seconds",
+          "+4 metres to Parry Range while fully Imbued"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Arcane_Parry.webp"
+      }
+    },
+    "Rending Dash": {
+      "href": "https://poe2db.tw/us/Rending_Dash",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Rending_Dash.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Rending Dash",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Physical, Travel, Payoff",
+          "Tier: 5",
+          "Level: 13",
+          "Cost: 44 Mana",
+          "Cooldown Time: 4.5s",
+          "Attack Speed: 90% of base",
+          "Attack Damage: 141%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Dash through an enemy or target location, dealing damage as you travel. Wind Blades on enemies Hit activate immediately and deal extra damage, and enemies suffering from Blood Loss lose extra life. Can be used in Ready Stance without breaking the stance."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Wind Blades on targets Hit immediately Activate, dealing 50% more damage",
+          "Consumes the target's Blood Loss to cause it to Lose Life equal to 70% of consumed Blood Loss at a rate of 10% of maximum Life per second",
+          "Dash width is 1.2 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Rending_Dash.webp"
+      }
+    },
+    "Blade Vortex": {
+      "href": "https://poe2db.tw/us/Blade_Vortex",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Blade_Vortex.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Blade Vortex",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Sustained, Physical, Duration, Channelling",
+          "Tier: 11",
+          "Level: 13",
+          "Cost: 15.3 Mana per second",
+          "Attack Speed: 160% of base",
+          "Attack Damage: 25%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Hits one Impaled target per Attack time to create a blade",
+          "Removes an Impale from a Corpse instead if no target was Hit",
+          "Cannot Impale",
+          "40% more attack speed while Dual Wielding",
+          "Other modifiers to Attack speed also affect this Skill's cost",
+          "Extraction radius is 6 metres",
+          "Modifiers to number of Impales Extracted also apply to number of Impales removed from Corpses",
+          "Cannot inflict or Extract Impale",
+          "Blade radius is 0.7 metres",
+          "Blade orbit radius is 1.5 metres",
+          "Blades orbit you every 0.67 seconds",
+          "Maximum 50 non-weapon blades"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Blade_Vortex.webp"
+      }
+    },
+    "Cluster Trap": {
+      "href": "https://poe2db.tw/us/Cluster_Trap",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Cluster_Trap.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cluster Trap",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Trap, Projectile, Trigger, Physical, Hazard",
+          "Tier: 13",
+          "Level: 13",
+          "Cost: 60 Mana",
+          "Cooldown Time: 8.00s"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode."
+        ],
+        "implicits": [],
+        "explicits": [
+          "250% more Impale Magnitude",
+          "Impales 3 times on Hit",
+          "Explosion radius is 2.4 metres",
+          "Detonation time is 2 seconds",
+          "Number of Projectiles cannot be modified",
+          "Fires 15 projectiles",
+          "250% more Impale Magnitude",
+          "Impale on Hit",
+          "Projectiles cannot Fork",
+          "Fires Projectiles in a circle",
+          "Explosion radius is 1.2 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Cluster_Trap.webp"
+      }
+    },
+    "Viper Strike": {
+      "href": "https://poe2db.tw/us/Viper_Strike",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Viper_Strike.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Viper Strike",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Trigger, Chaos",
+          "Tier: 1",
+          "Level: 13",
+          "Cost: 22 Mana",
+          "Attack Speed: 85% of base",
+          "Attack Damage: 164%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Perform a noxious stab that Poisons enemies. If the target is further away, dash to them and Trigger Virulent Burst in addition to the stab. Ambushing a target Empowers your next few Melee Attacks to also Trigger Virulent Burst the first time they Hit a target.",
+          "Explodes in an area, applying Poison on Hit."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+0.3 metres to Melee Strike Range",
+          "Hits inflict Poison",
+          "100% more Magnitude of Poison inflicted",
+          "While Dual Wielding, both weapons Hit separately, with 25% less Damage",
+          "Targets can be affected by +1 Poisons from this skill at the same time while Dual Wielding",
+          "Ambushing an enemy Empowers your next 3 Melee",
+          "Attacks to Trigger Virulent Burst on Hit",
+          "Hits inflict Poison",
+          "200% more Magnitude of Poison Inflicted",
+          "Explosion radius is 1.4 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Viper_Strike.webp"
+      }
+    },
+    "Molten Forge": {
+      "href": "https://poe2db.tw/us/Molten_Forge",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Molten_Forge.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Molten Forge",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Slam, Trigger, Sustained, Duration",
+          "Level: 1",
+          "Cost: 14 Mana",
+          "Cooldown Time: 6.00s",
+          "Attack Damage: 90%"
+        ],
+        "requirements": [
+          "Requires: One Hand Mace, Two Hand Mace"
+        ],
+        "descriptions": [
+          "Call down an Anvil from the sky, Slamming into the ground after a delay. Striking the Anvil creates a damaging shockwave, and builds up Forged in Flame on your Weapon, causing your Slam Skills to deal bonus Fire damage. When Ignited, the Anvil's shockwaves have increased area of effect and extra Fire Damage."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Impact radius is 2.4 metres",
+          "Anvil fall delay is 1 second"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Molten_Forge.webp"
+      }
+    },
+    "Kaom's Roots": {
+      "href": "https://poe2db.tw/us/Kaoms_Roots",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_KaomsBootsSkill.png?key=GWNIaPeYXGcRRBd79ENaGA",
+      "tooltip": {
+        "style": "unique",
+        "title": "Kaom's Roots",
+        "typeLine": "Monument Greaves",
+        "properties": [
+          "Boots",
+          "Armour: 206"
+        ],
+        "requirements": [
+          "Requires: Level 54, 72 Str"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Mountain's Wake"
+        ],
+        "explicits": [
+          "+302 to maximum Life",
+          "Cannot be Knocked Back",
+          "Cannot be Light Stunned",
+          "Your speed is unaffected by Slows",
+          "Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 10",
+          "Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.20 seconds while moving"
+        ],
+        "flavour": "\"The sky breaks. The wind bends. Water bows before us.\nWe are of earth and fire. When we move, all else stands still.\"\n- Kaom, the Conqueror",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/KaomsRoots.png?key=gPb8rdF0t0SZLtfMzx5lvw"
+      }
+    },
+    "Siegebreaker": {
+      "href": "https://poe2db.tw/us/Siegebreaker",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/art/2ditems/belts/uniques/siegebreaker.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Siegebreaker",
+        "typeLine": "Ornate Belt",
+        "properties": [
+          "Belt"
+        ],
+        "requirements": [
+          "Requires: Level 50"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 14 Bunkerbuster",
+          "Has (1-3) Charm Slot",
+          "(10—15)% reduced Charm Charges used"
+        ],
+        "explicits": [
+          "+84 to maximum Life",
+          "+28 to Strength",
+          "Minions have 25% increased maximum Life",
+          "Minions Regenerate 1.2% of maximum Life per second",
+          "-1.5 seconds to Minion Revival timer when you cast Bunkerbuster"
+        ],
+        "flavour": "\"The Ezomytes will break under the weight of Eternal supremacy.\nVictory shall be ours... by an means necessary.\"\n- Gaius Sentari",
+        "image": "https://cdn.poe2db.tw/image/art/2ditems/belts/uniques/siegebreaker.webp"
+      }
+    },
+    "Alpha's Howl": {
+      "href": "https://poe2db.tw/us/Alphas_Howl",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_AlphasHowlSkill.png?key=HC14Cy6q-GnGWT-CrAsIqg",
+      "tooltip": {
+        "style": "unique",
+        "title": "Alpha's Howl",
+        "typeLine": "Plumed Cap",
+        "properties": [
+          "Helmet",
+          "Evasion Rating: 538"
+        ],
+        "requirements": [
+          "Requires: Level 61, 86 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Werewolf Pack"
+        ],
+        "explicits": [
+          "(80-100)% increased Evasion Rating",
+          "+60 to Spirit",
+          "+(50-75)% to Cold Resistance",
+          "Presence Radius is doubled",
+          "[Packleader]"
+        ],
+        "flavour": "Nature respects the strong\nAnd paints the snow red\nWith the blood of the weak",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/AlphasHowl.png?key=BZdz8uSuv2cSLcx9Aljo6A"
+      }
+    },
+    "Bloodbarrier": {
+      "href": "https://poe2db.tw/us/Bloodbarrier",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/HuntressBucklerParry.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Bloodbarrier",
+        "typeLine": "Iron Buckler",
+        "properties": [
+          "Bucklers",
+          "Quality: +20%",
+          "Block chance: 20%",
+          "Evasion Rating: 42"
+        ],
+        "requirements": [
+          "Requires: Level 16, 25 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Parry"
+        ],
+        "explicits": [
+          "(10—15)% increased Block chance",
+          "+(13—17)% to Chaos Resistance",
+          "(5—10) Life Regeneration per second",
+          "Inflict Corrupted Blood for 5 seconds on Block, dealing 50% of\nyour maximum Life as Physical damage per second"
+        ],
+        "flavour": "A window onto a realm of red,\nwhere countless voices scream...",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/BloodBarrier.webp"
+      }
+    },
+    "Quatl's Molt": {
+      "href": "https://poe2db.tw/us/Quatls_Molt",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/QuatlsMolt.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Quatl's Molt",
+        "typeLine": "Serpentscale Coat",
+        "properties": [
+          "Vaal Body Armours",
+          "Quality: +20%",
+          "Evasion Rating: (499-561)",
+          "Base Movement Speed: -0.03"
+        ],
+        "requirements": [
+          "Requires: Level 36, 59 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(60—80)% increased Evasion Rating",
+          "+(60—80) to maximum Life",
+          "+(17—23)% to Chaos Resistance",
+          "Gain Deflection Rating equal to (40—60)% of Evasion Rating",
+          "(10—20) Life Regeneration per second",
+          "Cannot be Poisoned"
+        ],
+        "flavour": "As the serpent wills.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/QuatlsMolt.webp"
+      }
+    },
+    "Xoph's Blood": {
+      "href": "https://poe2db.tw/us/Xophs_Blood",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/XophsBlood.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Xoph's Blood",
+        "typeLine": "Amber Amulet",
+        "properties": [
+          "Amulets",
+          "Quality: +20%"
+        ],
+        "requirements": [
+          "Requires: Level 52"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "+(10—15) to Strength"
+        ],
+        "explicits": [
+          "(10—20)% increased maximum Life",
+          "+(50—100)% to Fire Resistance",
+          "20% of Non Damage is taken as Fire damage",
+          "Enemies in your Presence have -25% to Fire Resistance",
+          "Avatar of Fire"
+        ],
+        "flavour": "We are his blood.\nThrough us he carries his burning message.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/XophsBlood.webp"
+      }
+    },
+    "Adonia's Ego": {
+      "href": "https://poe2db.tw/us/Adonias_Ego",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/PowerSiphonWeaponSkill.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Adonia's Ego",
+        "typeLine": "Siphoning Wand",
+        "properties": [
+          "Ezomyte Wands",
+          "Quality: +20%"
+        ],
+        "requirements": [
+          "Requires: Level 65, 23 Int"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Power Siphon",
+          "Grants Skill: Level 15 Pinnacle of Power"
+        ],
+        "explicits": [
+          "+(100—150) to maximum Mana",
+          "+3 to Level of all Spell Skills",
+          "(15—30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "(-1—1) to Maximum Power Charges",
+          "power siphon unique elemental art variation [1]",
+          "visual use power charges elemental epk [1]"
+        ],
+        "flavour": "Adonia rose with eyes afire, emanating a ghastly aura, and\nbroke off a carving from the wall of the Throne Room.\n\"You think me powerless without my wand? Insult me again!\"",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/CourtlyDiscord.webp"
+      }
+    },
+    "Toxic Growth": {
+      "href": "https://poe2db.tw/us/Toxic_Growth",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerpoisonbloomskill.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Toxic Growth",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Chaos, Repeatable, Plant",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (24—98) Mana",
+          "Attack Damage: (28—62)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (28—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 15 seconds",
+          "Fires 5 Pustules",
+          "Limit 5 pustules",
+          "active skill base area of effect radius [8]",
+          "active skill base secondary area of effect radius [45]",
+          "active skill projectile speed +% variation final [150]",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "disable visual hit effect [1]",
+          "fixed projectile spread [100]",
+          "has modular projectiles enabled [1]",
+          "is area damage [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/PoisonBloomSkillGem.webp"
+      }
+    },
+    "Earthshatter": {
+      "href": "https://poe2db.tw/us/Earthshatter",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bruteearthshatter.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Earthshatter",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Slam, Duration",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (16—51) Mana",
+          "Attack Speed: 80% of base",
+          "Attack Damage: (74—140)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Slam the ground, sending out a fissure that deals area damage to enemies it passes under and thrusts a spike from the ground when it ends. Warcries performed near the spike will cause it to shatter, damaging surrounding enemies."
+        ],
+        "implicits": [],
+        "explicits": [
+          "While Dual Wielding, both weapons hit with\n30% less attack speed",
+          "Deals damage along the fissure's path and in a\n1 metre radius around the emerging spike",
+          "Spike duration is 6 seconds",
+          "Limit 6 Spikes",
+          "is area damage [1]",
+          "While Dual Wielding, both weapons hit with\n30% less attack speed",
+          "Explosion radius is 2 metres",
+          "base skill effect duration [6000]",
+          "is area damage [1]",
+          "quality display earthshatter is gem [1]",
+          "spike slam max spikes [6]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/EarthshatterSkillGem.webp"
+      }
+    },
+    "Forge Hammer": {
+      "href": "https://poe2db.tw/us/Forge_Hammer",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/warriorforgehammer.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Forge Hammer",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Slam, Fire, Duration",
+          "Tier: 9",
+          "Level: (9—20)",
+          "Cost: (23—60) Mana",
+          "Cooldown Time: 8.00 s",
+          "Attack Speed: 70% of base",
+          "Attack Damage: (337—577)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (31—90), (57—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Hurl a fiery hammer that Slams into the ground and lodges there. While the hammer is lodged in the ground, reusing this Skill recalls the hammer and resets the Skill's cooldown. Alternatively, using a Warcry near the lodged hammer causes it to shatter, releasing a number of Molten Fissures in a spiral."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 30% of Physical damage to Fire damage",
+          "Creates 5 fissures",
+          "While Dual Wielding, both weapons hit with 30% less damage",
+          "Impact radius is 1.8 metres",
+          "Hammer duration is 12 seconds",
+          "Cooldown does not recover while the hammer is lodged",
+          "attack maximum action distance + [40]",
+          "can perform skill while moving [1]",
+          "forge hammer base maximum number of fissures [10]",
+          "forge hammer hammer speed [300]",
+          "forge hammer maximum hammers [1]",
+          "is area damage [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WarriorForgeHammerSkillGem.webp"
+      }
+    },
+    "Molten Blast": {
+      "href": "https://poe2db.tw/us/Molten_Blast",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/brutemoltenblast.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Molten Blast",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Fire",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (10—40) Mana",
+          "Attack Speed: 75% of base",
+          "Attack Damage: (94—265)% of base",
+          "Projectile Speed: 16 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (28—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Gouge molten rock from the ground and fling it at the target. The Projectile explodes on collision, damaging enemies and scattering shrapnel in a cone behind it."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 60% of Physical damage to Fire damage",
+          "Inflicts 200% more Flammability Magnitude",
+          "100% more Ignite duration",
+          "Fires +1 Projectiles",
+          "While Dual Wielding, fires twice as many Projectiles with 15% less attack speed",
+          "Explosion radius is 1.6 metres",
+          "attack maximum action distance + [8]",
+          "base is projectile [1]",
+          "check for targets between initiator and projectile source [1]",
+          "double number of projectiles from dual wielding [1]",
+          "is area damage [1]",
+          "molten blast projectile speed as % of attack time [150]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/BruteMoltenBlastSkillGem.webp"
+      }
+    },
+    "Brutality II": {
+      "href": "https://poe2db.tw/us/Brutality_II",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Brutality II",
+        "typeLine": "Support",
+        "properties": [
+          "Physical",
+          "Category: Brutality",
+          "Tier: 2 (Item Level 16)",
+          "Cost Multiplier: 120%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills deal 30% more Physical Damage",
+          "Supported Skills deal no Chaos Damage",
+          "Supported Skills deal no Elemental Damage"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp"
+      }
+    },
+    "Crescendo II": {
+      "href": "https://poe2db.tw/us/Crescendo_II",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Crescendo II",
+        "typeLine": "Support",
+        "properties": [
+          "Attack, Melee, Strike",
+          "Category: Crescendo",
+          "Tier: 4 (Item Level 45)",
+          "Cost Multiplier: 120%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession, and causing Non-Final Strike Attacks to be faster."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Final Strike of Supported Skills can\nbe performed twice in succession",
+          "Attacks with Supported Skills that are not Final Strikes have 15% more Attack Speed"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.webp"
+      }
+    },
+    "Haemorrhage": {
+      "href": "https://poe2db.tw/us/Haemorrhage",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_DuelistBloodlossSlash.png?key=nwcuOWGsfxdDkpLyyG1ZSw",
+      "tooltip": {
+        "style": "gem",
+        "title": "Haemorrhage",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Physical, Payoff",
+          "Tier: 3",
+          "Level: 20 (Max)",
+          "Cost: 30 Mana",
+          "Attack Speed: 125% of base",
+          "Attack Damage: 103%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Str, 86 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Perform a series of three extended slashes that open wounds in your target. Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly. The Final Strike has a longer range, Ruptures more Bleeding, and is performed immediately if you use this Skill from Ready Stance. Hitting a Bleeding target causes its blood to erupt in an explosion of gore."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Hitting a Bleeding target Ruptures Bleeding equal to 200% of Physical Hit damage dealt",
+          "+2.5 metres to Melee Strike Range",
+          "First Attack Hits separately with both weapons while Dual Wielding",
+          "20% less damage while Dual Wielding",
+          "Hitting a Bleeding target Ruptures Bleeding equal to 400% of Physical Hit damage dealt",
+          "25% less Attack Speed",
+          "+4.8 metres to Melee Strike Range",
+          "While Dual Wielding, both weapons Hit separately with 20% less damage",
+          "20% less damage while Dual Wielding",
+          "Explosion radius is 1.4 metres"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Haemorrhage.png?key=yH3gnhVU50ZfUf5MmmsYSg"
+      }
+    },
+    "Worldcutter": {
+      "href": "https://poe2db.tw/us/Worldcutter",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Worldcutter.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Worldcutter",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Duration, Channelling, Staged",
+          "Tier: 11",
+          "Level: 13",
+          "Cost: 15 Mana",
+          "Attack Time: 2.67s",
+          "Attack Damage: 282%"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex",
+          "Requires: Two Hand Sword"
+        ],
+        "descriptions": [
+          "Channel to encase your sword with power and release to cleave the world in twain. Each Stage increases the area and damage of Strike. This Skill has its own Attack time."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+1.3 metres to Melee Strike Range",
+          "Maximum 3 Stages",
+          "Channelling ends 1 second after reaching maximum Stages",
+          "200% more Damage per additional Stage",
+          "Deals 72.2 Physical damage per second",
+          "+1.3 metres to Melee Strike Range",
+          "200% more damage per stage",
+          "Blood Ground duration is 8 seconds",
+          "+1.3 metres to Melee Strike Range",
+          "200% more damage per stage",
+          "Sandstorm duration is 1.2 seconds",
+          "Sandstorm hits every 0.15 seconds"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Worldcutter.webp"
+      }
+    },
+    "Poison Trap": {
+      "href": "https://poe2db.tw/us/Poison_Trap",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Poison_Trap.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Poison Trap",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Trap, Trigger, Fire, Chaos, Detonator, Hazard",
+          "Tier: 7",
+          "Level: 13",
+          "Cost: 24 Mana",
+          "Cooldown Time: 3.00s (3 uses)"
+        ],
+        "requirements": [
+          "Requires: Level 52",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Throw a Trap that spews Poisonous gas when Triggered. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Does not Hit, but inflicts Necrotic Poison on targets as though Hitting them",
+          "Gains 10% more radius per second, up to a maximum of 40%",
+          "Cloud radius is 1.6 metres",
+          "Cloud duration is 8 seconds"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Poison_Trap.webp"
+      }
+    },
+    "Benevolence": {
+      "href": "https://poe2db.tw/us/Benevolence",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_KeepersOblation.png?key=b_0O5NzuBqTgSe18_57yMA",
+      "tooltip": {
+        "style": "unique",
+        "title": "Benevolence",
+        "typeLine": "Commander Sword",
+        "properties": [
+          "One Hand Sword",
+          "Physical Damage: 40-54",
+          "Chaos Damage: 144-295",
+          "Critical Hit Chance: 15.74%",
+          "Attacks per Second: 1.45"
+        ],
+        "requirements": [
+          "Requires: Level 54, 44 Str, 62 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 20 Tear Through Reality",
+          "[RallyAura|Rallies] for 11% of Weapon Damage"
+        ],
+        "explicits": [
+          "+10.74% to Critical Hit Chance",
+          "Adds 144 to 295 Chaos damage",
+          "212% increased Magnitude of Ignite inflicted with this weapon",
+          "[KeystoneChaosIncarnate|Chaos Incarnate]"
+        ],
+        "flavour": "The Keepers fashioned for their master\na symbol of their unerring devotion.\nThe Dreamer took the blade in hand,\nand rent a hole in reality itself.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Benevolence.png?key=lKCdPAvh5-zO6DwDGMRKzw"
+      }
+    },
+    "Blood Price": {
+      "href": "https://poe2db.tw/us/Blood_Price",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/BloodPrice.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Blood Price",
+        "typeLine": "Fierce Greathelm",
+        "properties": [
+          "Helmets",
+          "Quality: +20%",
+          "Armour: (561-686)"
+        ],
+        "requirements": [
+          "Requires: Level 51, 73 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(80—120)% increased Armour",
+          "(10—15) Life Regeneration per second",
+          "+(100—150) to Stun Threshold",
+          "(30—60)% increased Presence Area of Effect",
+          "Enemies in your Presence have at least 10% of Life Reserved"
+        ],
+        "flavour": "An eye for an eye makes the whole world dead.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/BloodPrice.webp"
+      }
+    },
+    "Candlemaker": {
+      "href": "https://poe2db.tw/us/Candlemaker",
+      "kind": "unique",
+      "tooltip": {
+        "style": "unique",
+        "title": "Candlemaker",
+        "typeLine": "Sombre Gloves",
+        "properties": [
+          "Ezomyte Gloves",
+          "Quality: +20%",
+          "Energy Shield: (27-32)"
+        ],
+        "requirements": [
+          "Requires: Level 12, 17 Int"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(50—80)% increased Energy Shield",
+          "(20—40)% increased Fire Damage",
+          "(10—20)% reduced Cold Damage",
+          "+(20—40)% to Fire Resistance",
+          "(-20—-10)% to Cold Resistance",
+          "Flammability Magnitude is doubled"
+        ],
+        "flavour": "You can be the wick or the wax. Either way, your light goes out and mine goes on.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/Candlemaker.webp"
+      }
+    },
+    "Thunderstep": {
+      "href": "https://poe2db.tw/us/Thunderstep",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_ThunderstepSkill.png?key=Prrs8em8YQbCFlpjR3kYcw",
+      "tooltip": {
+        "style": "unique",
+        "title": "Thunderstep",
+        "typeLine": "Studded Boots",
+        "properties": [
+          "Boots",
+          "Evasion Rating: 194"
+        ],
+        "requirements": [
+          "Requires: Level 28, 39 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Thunderous Impact"
+        ],
+        "explicits": [
+          "(10-20)% increased Movement Speed",
+          "90% increased Evasion Rating",
+          "+12 to Dexterity",
+          "+(30-50)% to Lightning Resistance",
+          "Skills which leap into the air Trigger Thunderous Impact when you land"
+        ],
+        "flavour": "Radya descended upon them, a raging tempest. The impact was heard\nacross the Vastiri. The thieves' bodies splayed across a crater of\nsand, her storm clouds dispersing as fast as they'd formed.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/ThunderousSilence.webp"
+      }
+    },
+    "Tidebreaker": {
+      "href": "https://poe2db.tw/us/Tidebreaker",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Tidebreaker.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Tidebreaker",
+        "typeLine": "Pointed Maul",
+        "properties": [
+          "Two Hand Maces",
+          "Quality: +20%",
+          "Physical Damage: (180-204) to (269-306)",
+          "Critical Hit Chance: 6.5%",
+          "Attacks per Second: 1.1",
+          "Weapon Range: 1.5"
+        ],
+        "requirements": [
+          "Requires: Level 45, 80 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(120—150)% increased Physical Damage",
+          "+(2—3) to Level of all Melee Skills",
+          "+(20—30) to Intelligence",
+          "Causes (150—200)% increased Stun Buildup",
+          "All Damage from Hits with this Weapon Contributes to Chill Magnitude"
+        ],
+        "flavour": "The sea strikes the rock relentlessly.\nWhether in one day or in ten thousand years,\neventually the rock will crumble,\nand the Brine King's domain will grow.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Tidebreaker.webp"
+      }
+    },
+    "Gas Grenade": {
+      "href": "https://poe2db.tw/us/Gas_Grenade",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/toxicgrenade.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Gas Grenade",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Grenade, Fire, Chaos, Duration",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (21—86) Mana",
+          "Cooldown Time: 3.00 s (3 Times)",
+          "Attack Speed: 75% of base",
+          "Attack Damage: (58—163)% of base",
+          "Projectile Speed: 8 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (17—86) Str, (17—86) Dex",
+          "Requires: Crossbows"
+        ],
+        "descriptions": [
+          "Fire a bouncing Grenade that causes a burst of Poison gas when its fuse expires, damaging enemies and leaving behind a growing Poison cloud. Burning effects or Detonator skills will cause the cloud to explode in a fiery blast."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Detonation Time is 2 seconds",
+          "Projectiles cannot Fork",
+          "Impact radius is (1.5—2) metres",
+          "action allowed queue time override ms [1000]",
+          "action can be used in aiming stance [1]",
+          "action required target facing angle tolerance degrees [90]",
+          "active skill projectile speed +% variation final if multiple projectiles [15]",
+          "ballistic projectiles always bounce [1]",
+          "base is projectile [1]",
+          "base skill show average damage instead of dps [1]",
+          "can perform skill while moving [1]",
+          "fixed projectile spread [30]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ToxicGrenadeMercGem.webp"
+      }
+    },
+    "Boneshatter": {
+      "href": "https://poe2db.tw/us/Boneshatter",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bruteboneshatter.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Boneshatter",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (9—60) Mana",
+          "Attack Speed: 60% of base",
+          "Attack Damage: (100—312)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Attack enemies with a melee Strike. The Strike will cause a Heavy Stun on enemies that are Primed for Stun. Upon causing a Heavy Stun it will also create a Shockwave, dealing a large amount of damage in an area."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+0.2 metres to Melee Strike Range",
+          "While Dual Wielding, both weapons hit with 30% less damage",
+          "Cannot cause Stun buildup",
+          "active skill show crush range [1]",
+          "crushing blow [1]",
+          "is area damage [1]",
+          "melee conditional step distance [17]",
+          "precise cursor targeting uses contact point height offset [1]",
+          "While Dual Wielding, both weapons hit with 30% less damage",
+          "Shockwave radius is 2 metres",
+          "50% more damage with Hits for Shockwaves originating\nfrom a Unique enemy",
+          "active skill show crush range [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/BoneshatterSkillGem.webp"
+      }
+    },
+    "Shield Wall": {
+      "href": "https://poe2db.tw/us/Shield_Wall",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bruteshieldwall.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Shield Wall",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Physical, Duration",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (28—92) Mana",
+          "Attack Time: 1.25 sec",
+          "Critical Hit Chance: 5.00%",
+          "Attack Damage: (108—235)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (41—157) Str",
+          "Requires: Armoured Shield"
+        ],
+        "descriptions": [
+          "Ram your Shield into the ground, throwing up a wall of earth. Enemies can attack your wall segments, and your Slams, Warcries, and Shield Charge will instantly shatter them all. The segments explode when shattered, damaging enemies in front of and around them."
+        ],
+        "implicits": [],
+        "explicits": [
+          "(26—103) to (38—155) Base Off Hand Physical Damage",
+          "5 to 7 Added Physical Damage per 15 Armour on Shield",
+          "80% less damage if destroyed within 0.5 seconds by something other than you",
+          "100% more Damage if destroyed by your Skills",
+          "Explosion length is 4 metres",
+          "Limit 2 active Shield Walls",
+          "Wall duration is 6 seconds",
+          "Wall Segments have (460—12714) maximum Life",
+          "active skill base secondary area of effect radius [14]",
+          "is area damage [1]",
+          "is shield barricade segment [1]",
+          "replace off hand unarmed attack stats with shield type [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/BruteShieldWallSkillGem.webp"
+      }
+    },
+    "Dark Effigy": {
+      "href": "https://poe2db.tw/us/Dark_Effigy",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchdarkeffigy.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Dark Effigy",
+        "typeLine": "Totem",
+        "properties": [
+          "Spell, AoE, Projectile, Chaos, Duration",
+          "Tier: 9",
+          "Level: (9—20)",
+          "Cost: (40—133) Mana"
+        ],
+        "requirements": [
+          "Requires: Level (31—90), (57—157) Int"
+        ],
+        "descriptions": [
+          "Raise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.",
+          "Fire a Projectile at every nearby enemy that is afflicted by a Chaos damage over time Debuff. Fires multiple Projectiles at enemies afflicted by multiple Debuffs, but Projectile count cannot be otherwise modified."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Totem duration is 8 seconds",
+          "Limit 1 Totems",
+          "Totem gains +(0—75)% to all Elemental Resistances",
+          "Totem gains +(0—35)% to Chaos Resistance",
+          "base totem range [120]",
+          "can perform skill while moving [1]",
+          "is spell totem [1]",
+          "is totem [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "skill is deploy skill [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDarkEffigySkillGem.webp"
+      }
+    },
+    "Spell Totem": {
+      "href": "https://poe2db.tw/us/Spell_Totem",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/druidspelltotem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Spell Totem",
+        "typeLine": "Totem",
+        "properties": [
+          "Spell, Duration, Conditional, Meta",
+          "Tier: 7",
+          "Level: (7—20)",
+          "Cost: (38—121) Mana"
+        ],
+        "requirements": [
+          "Requires: Level (22—90), (24—86) Str, (24—86) Int"
+        ],
+        "descriptions": [
+          "Consume any combination of 3 Power and/or Endurance Charges to raise a Totem that uses socketed Spells. Cannot use Skills with Cooldowns."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Totem duration is 8 seconds",
+          "Limit (1—2) Totems",
+          "Totem gains +(0—75)% to all Elemental Resistances",
+          "Totem gains +(0—35)% to Chaos Resistance",
+          "Socketed Skills deal 10% more\ndamage per Power Charge Consumed",
+          "20% more Totem life per Endurance Charge Consumed",
+          "20% more Totem duration per Endurance Charge Consumed",
+          "active skill requires X power or endurance charges [3]",
+          "base skill summons totems [1]",
+          "base totem range [80]",
+          "can perform skill while moving [1]",
+          "is spell totem [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/DruidSpellTotemSkillGem.webp"
+      }
+    },
+    "Storm Lance": {
+      "href": "https://poe2db.tw/us/Storm_Lance",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/huntressoverchargedspear.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Storm Lance",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Sustained, Lightning, Duration, Repeatable",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (11—46) Mana",
+          "Attack Speed: 60% of base",
+          "Attack Damage: (85—187)% of base",
+          "Projectile Speed: 30 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (28—157) Dex",
+          "Requires: Spears"
+        ],
+        "descriptions": [
+          "Throw an electrified Spear that lodges in the ground and periodically zaps nearby enemies with Lightning bolts. If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires. Consumes a Frenzy Charge if possible to fire bolts more frequently for a shorter duration, automatically Detonate at the end of its duration, and create Shocked Ground on Detonation."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 30% of Physical damage to Lightning damage",
+          "Pierces all Targets",
+          "Fires +1 Projectiles",
+          "active skill base area of effect radius [20]",
+          "active skill base secondary area of effect radius [30]",
+          "base is projectile [1]",
+          "base number of overcharged spears allowed [3]",
+          "base projectiles cannot chain [1]",
+          "base skill effect duration [6000]",
+          "can perform skill while moving [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/OverchargedSpearSkillGem.webp"
+      }
+    },
+    "Brutality I": {
+      "href": "https://poe2db.tw/us/Brutality_I",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Brutality I",
+        "typeLine": "Support",
+        "properties": [
+          "Physical",
+          "Category: Brutality",
+          "Tier: 1",
+          "Cost Multiplier: 120%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills deal 25% more Physical Damage",
+          "Supported Skills deal no Chaos Damage",
+          "Supported Skills deal no Elemental Damage"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp"
+      }
+    },
+    "Sand Scour": {
+      "href": "https://poe2db.tw/us/Sand_Scour",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_DuelistSandBlade.png?key=J7-jL8AQ1R6sy-MsvtHmEQ",
+      "tooltip": {
+        "style": "gem",
+        "title": "Sand Scour",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Sustained, Channelling",
+          "Tier: 1",
+          "Level: 20 (Max)",
+          "Cost: 54 Mana",
+          "[AddedAttackTime|Added Attack Time]: +0.25s",
+          "Attack Damage: 218%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Str, 86 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Step backwards and slash forward while flinging sand, Blinding enemies and Heavy Stunning enemies that are Primed for Stun. Consumes a Frenzy Charge if possible to additionally fire Sand Disks. This Skill can be used while using other Skills to interrupt them, and can be held to enter Ready Stance after use, or Sand Stance instead if an enemy was Heavy Stunned or a Frenzy Charge was Consumed.",
+          "Channel to maintain a readied stance that causes many Sword Skills to have stronger effects. Most Skills end Ready Stance when used, but Warcries and Marks can be used while maintaining Ready Stance."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Blind enemies on Hit",
+          "+1.9 metres to Melee Strike Range",
+          "While Dual Wielding, both weapons Hit separately with 35%\nless damage",
+          "Sends out 3 Disks",
+          "Disks Hit every 0.15 seconds",
+          "Disks gain up to 150% more area of effect over 1.40 seconds",
+          "Disk radius is 0.7 metres"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/SandScour.png?key=3Lt49ZzMTpjPVUE7lctfkg"
+      }
+    },
+    "Cobra Lash": {
+      "href": "https://poe2db.tw/us/Cobra_Lash",
+      "kind": "keyword",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cobra Lash",
+        "properties": [],
+        "requirements": [],
+        "descriptions": [
+          "Fires a poisonous projectile based on your weapon that will chain between enemies."
+        ],
+        "implicits": [],
+        "explicits": [],
+        "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/CobraLash.webp"
+      }
+    },
+    "Blood Rage": {
+      "href": "https://poe2db.tw/us/Blood_Rage",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Blood_Rage.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Blood Rage",
+        "typeLine": "Buff",
+        "properties": [
+          "Conditional",
+          "Tier: 9",
+          "Level: 13",
+          "Cost: 19 Life",
+          "Cooldown Time: 8.70s"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Str, 51 Dex"
+        ],
+        "descriptions": [
+          "Overcome the fury of battle to consume all your current Rage to gain Frenzy Charges."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Consumes all Rage on use",
+          "5% Surpassing Chance to gain a Frenzy Charge per Rage Consumed"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Blood_Rage.webp"
+      }
+    },
+    "Windripper": {
+      "href": "https://poe2db.tw/us/Windripper",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_Windripper.png?key=uyF2BhzL4zGmdqT0xssJ4w",
+      "tooltip": {
+        "style": "unique",
+        "title": "Windripper",
+        "typeLine": "Greatbow",
+        "properties": [
+          "Bow",
+          "Physical Damage: 74-156",
+          "Critical Hit Chance: 6.50%",
+          "Attacks per Second: 1.29"
+        ],
+        "requirements": [
+          "Requires: Level 54, 62 Str, 62 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Perfect Squall"
+        ],
+        "explicits": [
+          "100% increased Physical Damage",
+          "Gain 30% of Damage as Extra Lightning Damage",
+          "Gain 30% of Damage as Extra Cold Damage",
+          "12% increased Attack Speed",
+          "Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters",
+          "Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters",
+          "43% increased Magnitude of Non-Damaging Ailments you inflict"
+        ],
+        "flavour": "\"Priceless Azmeri relics languish in the homes of Eternals. Sirrius\ncaptured the wind herself when he carved this bow. I must have it!\"\n- The Crimson Scribe",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Windripper.png?key=sZB2aiVLNjD4X_guM7o3rA"
+      }
+    },
+    "Idle Hands": {
+      "href": "https://poe2db.tw/us/Idle_Hands",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/IdleHands.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Idle Hands",
+        "typeLine": "Sectioned Bracers",
+        "properties": [
+          "Vaal Gloves",
+          "Quality: +20%",
+          "Evasion Rating: (114-130)"
+        ],
+        "requirements": [
+          "Requires: Level 28, 36 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(40—60)% increased Evasion Rating",
+          "+(60—100) to Accuracy Rating",
+          "+(5—10) to Intelligence",
+          "25% increased Attack Speed while on Full Mana",
+          "You count as on Full Mana while at 90% of maximum Mana or above"
+        ],
+        "flavour": "The devil finds work for idle hands.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/IdleHands.webp"
+      }
+    },
+    "Nightscale": {
+      "href": "https://poe2db.tw/us/Nightscale",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/Nightscale.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Nightscale",
+        "typeLine": "Pauascale Gloves",
+        "properties": [
+          "Gloves",
+          "Quality: +20%",
+          "Energy Shield: (65-81)"
+        ],
+        "requirements": [
+          "Requires: Level 45, 56 Int"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(60—100)% increased Energy Shield",
+          "(30—50)% increased Critical Hit Chance",
+          "+(10—20) to Intelligence",
+          "+(20—30)% to Cold Resistance",
+          "150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
+        ],
+        "flavour": "Diamora sings not for hunger, but for longing.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/Nightscale.webp"
+      }
+    },
+    "Powertread": {
+      "href": "https://poe2db.tw/us/Powertread",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/Powertread.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Powertread",
+        "typeLine": "Hunting Shoes",
+        "properties": [
+          "Vaal Boots",
+          "Quality: +20%",
+          "Evasion Rating: (124-140)",
+          "Energy Shield: (42-47)"
+        ],
+        "requirements": [
+          "Requires: Level 33, 26 Dex, 26 Int"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(15—20)% increased Movement Speed",
+          "(60—80)% increased Evasion and Energy Shield",
+          "+(10—20) to Intelligence",
+          "+1 to Maximum Power Charges",
+          "12% increased Critical Damage Bonus per Power Charge"
+        ],
+        "flavour": "The combat stance used by Vaal nobles\nwas as elegant as it was deadly.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/Powertread.webp"
+      }
+    },
+    "Vine Arrow": {
+      "href": "https://poe2db.tw/us/Vine_Arrow",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerpoisonvinearrowskill.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Vine Arrow",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Chaos, Duration, Repeatable, Plant",
+          "Tier: 3",
+          "Level: (3—20)",
+          "Cost: (9—47) Mana",
+          "Attack Damage: (85—218)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (6—90), (14—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Fire an arrow into the air that lands after a short delay, damaging enemies and causing a plant to spring up at the impact location. The plant sprouts vines that latch onto nearby enemies, Slowing their movement speed and dealing Chaos damage over time. The plant can be Poisoned, causing it to deal more damage."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Limit (1—3) Plants",
+          "Impact radius is 0.8 metres",
+          "active skill base secondary area of effect radius [20]",
+          "base is projectile [1]",
+          "base skill effect duration [8000]",
+          "can perform skill while moving [1]",
+          "disable visual hit effect [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "plant skill damage +% final when wet [50]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/PoisonVineSkillGem.webp"
+      }
+    },
+    "Frost Wall": {
+      "href": "https://poe2db.tw/us/Frost_Wall",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressfrostwall.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Frost Wall",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Cold, Duration",
+          "Tier: 9",
+          "Level: (9—20)",
+          "Cost: (24—79) Mana",
+          "Cooldown Time: 5.00 s (3 Times)",
+          "Cast Time: 0.80 sec",
+          "Critical Hit Chance: 11.00%"
+        ],
+        "requirements": [
+          "Requires: Level (31—90), (57—157) Int"
+        ],
+        "descriptions": [
+          "Create a wall of Ice Crystals which holds back enemies. The Crystals explode if sufficiently damaged, or if pushed hard enough, damaging nearby enemies. Consumes a Lightning Infusion if possible to add another Lightning explosion if destroyed."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (43—187) to (65—280) Cold Damage",
+          "50% more Magnitude of Chill inflicted",
+          "50% more Freeze Buildup",
+          "% more area of effect if Shattered",
+          "% more damage if Shattered",
+          "80% less damage if destroyed within 0.5 seconds by something other than you",
+          "Explosion radius is 2 metres",
+          "Ice Crystal duration is 8 seconds",
+          "Ice Crystals have (832—12714) maximum Life",
+          "Wall is (4.2—5.6) metres long",
+          "active skill consumes a lightning infusion [1]",
+          "base skill show average damage instead of dps [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/FrostWallSkillGem.webp"
+      }
+    },
+    "Perforate": {
+      "href": "https://poe2db.tw/us/Perforate",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_DuelistPerforate.png?key=OE7yI5niZ6ZSYPZtO14Vfw",
+      "tooltip": {
+        "style": "gem",
+        "title": "Perforate",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Sustained, Physical",
+          "Tier: 5",
+          "Level: 20 (Max)",
+          "Cost: 29 Mana",
+          "Attack Speed: 130% of base",
+          "Attack Damage: 140%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Str, 86 Dex",
+          "Requires: One Hand Sword, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Stab forward three times in rapid succession. The Final Strike in the sequence drills forward, causing rapid additional Hits that inflict Bleeding. Using this Skill from Ready Stance immediately performs the Final Strike, and additionally causes the drill's first Hit against each enemy to release a Blood Nova if you are in Blood Stance or Sand Disks if you are in Sand Stance."
+        ],
+        "implicits": [],
+        "explicits": [
+          "+0.5 metres to Melee Strike Range",
+          "Second and third Attack Hit separately with\nboth weapons while Dual Wielding",
+          "20% less damage while Dual Wielding",
+          "400% more Magnitude of Bleeding inflicted",
+          "Inflicts Bleeding on Hit",
+          "20% less damage while Dual Wielding",
+          "Drill Length is 3.2 metres",
+          "100% more Area of Effect with Two-Handed Weapons",
+          "Drill Hits every 0.15 seconds",
+          "Inflicts Bleeding",
+          "While Dual Wielding, both weapons Hit separately with 20%\nless damage",
+          "Wave radius is 1 metre"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Perforate.png?key=qgt3u6WKeHpWslsfZZX1jw"
+      }
+    },
+    "Sandblast": {
+      "href": "https://poe2db.tw/us/Sandblast",
+      "kind": "keyword",
+      "tooltip": {
+        "style": "gem",
+        "title": "Sandblast",
+        "properties": [
+          "Cast Time: 1.00 sec",
+          "Critical Hit Chance: 15.00%"
+        ],
+        "requirements": [],
+        "descriptions": [
+          "[DNT] Command your beetles to a targeted Enemy or location, causing them to swarm forth and explode dealing Physical Spell Damage."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals 9 to 14 Physical Damage",
+          "Inflicts Critical Weakness on Hit",
+          "50% increased Critical Damage Bonus",
+          "20% chance to Blind enemies on Hit",
+          "40% more damage against Unique enemies",
+          "Explosion radius is 1.5 metres",
+          "display statset hide usage stats [1]",
+          "is area damage [1]",
+          "is commandable skill [1]",
+          "skill cannot be interrupted [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSandDjinnCorpseBeetles.webp"
+      }
+    },
+    "Fire Trap": {
+      "href": "https://poe2db.tw/us/Fire_Trap",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Fire_Trap.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Fire Trap",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Trap, Trigger, Fire, Detonator, Hazard",
+          "Tier: 5",
+          "Level: 13",
+          "Cost: 38 Mana",
+          "Cooldown Time: 6.00s (2 uses)"
+        ],
+        "requirements": [
+          "Requires: Level 52, 51 Dex, 51 Int",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 100% of Physical damage to Fire damage",
+          "Inflicts 400% more Flammability Magnitude",
+          "100% more Ignite Magnitude",
+          "Explosion radius is 2.4 metres"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Fire_Trap.webp"
+      }
+    },
+    "Briskwrap": {
+      "href": "https://poe2db.tw/us/Briskwrap",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Briskwrap.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Briskwrap",
+        "typeLine": "Rhoahide Coat",
+        "properties": [
+          "Ezomyte Body Armours",
+          "Quality: +20%",
+          "Evasion Rating: (322-403)",
+          "Base Movement Speed: -0.03"
+        ],
+        "requirements": [
+          "Requires: Level 22, 37 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(60—100)% increased Evasion Rating",
+          "(40—60)% increased Flask Life Recovery rate",
+          "(40—60)% increased Flask Mana Recovery rate",
+          "+(20—30) to Dexterity",
+          "+(20—30)% to Cold Resistance",
+          "Gain Deflection Rating equal to (20—30)% of Evasion Rating"
+        ],
+        "flavour": "\"I carry neither food nor drink. I rely on the charity\nof my fellow wayfarers. Dead men are generous men.\"\n- Taruk of the Wildmen",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Briskwrap.webp"
+      }
+    },
+    "Gloomform": {
+      "href": "https://poe2db.tw/us/Gloomform",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/GatheringGloom.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Gloomform",
+        "typeLine": "Waxed Jacket",
+        "properties": [
+          "Body Armours",
+          "Quality: +20%",
+          "Evasion Rating: (127-159)",
+          "Energy Shield: 25",
+          "Base Movement Speed: -0.03"
+        ],
+        "requirements": [
+          "Requires: Level 11, 13 Dex, 13 Int"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "(100—150)% increased Evasion Rating",
+          "+(10—20) to Dexterity",
+          "+(10—20)% to Fire Resistance",
+          "20% reduced Light Radius",
+          "You have a Smoke Cloud around you while stationary"
+        ],
+        "flavour": "It was in this forsaken land, where mists shroud the world in mystery,\nthat thieves, murderers, and outcasts, sought refuge.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/GatheringGloom.webp"
+      }
+    },
+    "Igniferis": {
+      "href": "https://poe2db.tw/us/Igniferis",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/Igniferis.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Igniferis",
+        "typeLine": "Crimson Amulet",
+        "properties": [
+          "Amulets",
+          "Quality: +20%"
+        ],
+        "requirements": [
+          "Requires: Level 65"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "(2—4) Life Regeneration per second"
+        ],
+        "explicits": [
+          "+(10—20)% to Fire Resistance",
+          "(20—30)% increased Mana Regeneration Rate",
+          "25% increased Light Radius",
+          "Life Recovery from Regeneration is not applied",
+          "Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration"
+        ],
+        "flavour": "A hearth unyielding, ever warm,\nA light unbroken, endlessly reborn.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/Igniferis.webp"
+      }
+    },
+    "Contagion": {
+      "href": "https://poe2db.tw/us/Contagion",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchcontagion.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Contagion",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Chaos, Duration, Repeatable",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (8—83) Mana",
+          "Cast Time: 1.00 sec"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Int"
+        ],
+        "descriptions": [
+          "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. This refreshes their durations. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (2—93.9) Chaos damage per second",
+          "Modifiers to Spell Damage apply to Debuff's Damage over Time",
+          "Debuff deals 100% more Damage for each\ntime it has spread, up to 300%",
+          "Spread radius is 1.7 metres",
+          "Debuff duration is 5 seconds",
+          "can perform skill while moving [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "pvp skill dot attack time override ms [10000]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchContagionSkillGem.webp"
+      }
+    },
+    "Detonate": {
+      "href": "https://poe2db.tw/us/Detonate",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/1.0.0/Detonate.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Detonate",
+        "typeLine": "Detonator",
+        "properties": [
+          "Tier: 9",
+          "Level: 9"
+        ],
+        "requirements": [
+          "Requires: Level 31, 32 Dex, 32 Int",
+          "Requires: Trap"
+        ],
+        "descriptions": [
+          "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them with more damage and area of effect. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Has no Sockets",
+          "Traps Triggered have 26% more area of effect"
+        ],
+        "image": "https://cdn.poe2db.tw/image/1.0.0/Detonate.webp"
+      }
+    },
+    "Hiltless": {
+      "href": "https://poe2db.tw/us/Hiltless",
+      "kind": "unique",
+      "tooltip": {
+        "style": "unique",
+        "title": "Hiltless",
+        "typeLine": "Arced Blade",
+        "properties": [
+          "Two Hand Sword",
+          "Physical Damage: 60-109",
+          "Critical Hit Chance: 5.00%",
+          "Attacks per Second: 1.46"
+        ],
+        "requirements": [
+          "Requires: Level 27, 33 Str, 24 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "99% increased Physical Damage",
+          "12% increased Attack Speed",
+          "You are Blood-Soaked",
+          "Skill that consume Blood-Soaked deal 4 to 8 Added Physical Damage per 10 Blood Loss you have",
+          "Take Physical Damage equal to 8% of your maximum Life when you use an Attack",
+          "Physical damage taken this way causes Blood Loss"
+        ],
+        "flavour": "Death marched on Highgate. The Black Sekhema watched,\ntearing blade from hilt. Blood oozed between while\nKnuckles. She'd pay any price to stay time's hand."
+      }
+    },
+    "Byrnabas": {
+      "href": "https://poe2db.tw/us/Byrnabas",
+      "kind": "unique",
+      "tooltip": {
+        "style": "unique",
+        "title": "Byrnabas",
+        "typeLine": "Wide Belt",
+        "properties": [
+          "Belts"
+        ],
+        "requirements": [
+          "Requires: Level 14"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Has (1—3) Charm Slots",
+          "(20—30)% increased Flask Charges gained"
+        ],
+        "explicits": [
+          "+(40—60) to maximum Mana",
+          "+(30—40)% to Lightning Resistance",
+          "(7—12) Life Regeneration per second",
+          "Cannot be Shocked"
+        ],
+        "flavour": "The Brinerot sail without fear of storms.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Belts/Uniques/Byrnabas.webp"
+      }
+    },
+    "Keelhaul": {
+      "href": "https://poe2db.tw/us/Keelhaul",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_Geyser.png?key=uhmR6SKHSaqGAx5BchSpcA",
+      "tooltip": {
+        "style": "unique",
+        "title": "Keelhaul",
+        "typeLine": "Linen Belt",
+        "properties": [
+          "Belt"
+        ],
+        "requirements": [],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Geyser",
+          "Has (1-3) Charm Slot",
+          "38% increased Mana Recovery from Flasks"
+        ],
+        "explicits": [
+          "50% reduced Flask Life Recovery rate",
+          "50% reduced Flask Mana Recovery rate",
+          "Life Flasks gain 1.7 charges per Second",
+          "Mana Flasks gain 1.72 charges per Second",
+          "Trigger Geyser Skill when you use a Flask"
+        ],
+        "flavour": "As the storm raged, Kishara's crew flung possessions\noverboard in a desperate attempt to appease\nthe Brine King. Kishara alone accepted her fate,\nand willingly gave her body and soul to the depths.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Belts/Uniques/Keelhaul.webp"
+      }
+    },
+    "Ice Shot": {
+      "href": "https://poe2db.tw/us/Ice_Shot",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangericeshot.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Ice Shot",
+        "typeLine": "Attack",
+        "properties": [
+          "Projectile, Cold, Repeatable",
+          "Tier: 9",
+          "Level: (9—20)",
+          "Cost: (15—40) Mana",
+          "Attack Speed: 90% of base",
+          "Attack Damage: (178—344)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (31—90), (57—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Fire an icy arrow that sprays a cone of ice shards when it hits a target."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Converts 80% of Physical damage to Cold damage",
+          "50% more Magnitude of Chill inflicted",
+          "25% more Freeze Buildup",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "disable visual hit effect [1]",
+          "has modular projectiles enabled [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "precise cursor targeting uses contact point height offset [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/IceShotSkillGem.webp"
+      }
+    },
+    "Stampede": {
+      "href": "https://poe2db.tw/us/Stampede",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/brutestampede.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Stampede",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Slam, Duration, Travel",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (30—65) Mana",
+          "Attack Damage: (80—125)% of base"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (74—157) Str",
+          "Requires: One Hand Maces, Two Hand Maces"
+        ],
+        "descriptions": [
+          "Charges forward, cracking the earth and leaving a patch of Jagged Ground with every footstep. At the end of your charge, a massive leaping Slam damages enemies and causes all nearby patches of Jagged Ground to explode, damaging enemies standing on them. Once you begin your charge, the use speed of this Skill is affected by movement speed instead of Attack speed."
+        ],
+        "implicits": [],
+        "explicits": [
+          "While Dual Wielding, both weapons hit with 30% less damage",
+          "Run speed is affected by movement speed modifiers instead of Attack speed modifiers",
+          "Jagged Ground duration is 6 seconds",
+          "Impact and Jagged Ground radius are 1.2 metres",
+          "active skill base secondary area of effect radius [32]",
+          "active skill on start gain pushiness + [20]",
+          "attack is melee override [1]",
+          "attack maximum action distance + [45]",
+          "base skill show average damage instead of dps [1]",
+          "can create jagged ground [1]",
+          "is area damage [1]",
+          "shield charge acceleration duration ms [0]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/StampedeSkillGem.webp"
+      }
+    },
+    "Leylines": {
+      "href": "https://poe2db.tw/us/Leylines",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/expeditionleylines.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Leylines",
+        "typeLine": "Buff",
+        "properties": [
+          "Persistent, AoE, Duration",
+          "Level: (1—20)",
+          "Reservation: 30 Spirit"
+        ],
+        "requirements": [
+          "Requires: Level (1—90)"
+        ],
+        "descriptions": [
+          "While active, areas of intense runic energy are revealed to you. Standing over them grants you a powerful Spell damage boost but constantly drains your Runic Ward. Running out of Runic Ward causes the energy to temporarily dissipate."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deal (10—29)% more Spell damage while on a Leyline",
+          "Lose (3.43—93.03) Runic Ward per second while on a Leyline\nCannot Recover Runic Ward while on a Leyline",
+          "Leyline radius is 1.6 metres",
+          "Leylines reappear 8 seconds after dissipating",
+          "base deal no damage [1]",
+          "display statset hide usage stats [1]",
+          "skill leylines density per myriad [60]",
+          "skill leylines minimum distance between leyline ground units [20]",
+          "skill leylines reveal radius [150]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ExpeditionLeylinesGem.webp"
+      }
+    },
+    "Embitter": {
+      "href": "https://poe2db.tw/us/Embitter",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Embitter",
+        "typeLine": "Support",
+        "properties": [
+          "Cold",
+          "Category: Embitter",
+          "Tier: 2 (Item Level 16)",
+          "Cost Multiplier: 120%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Int"
+        ],
+        "descriptions": [
+          "Supports Skills which can Damage Enemies with Hits, causing all sources of Damage Gained to instead be treated as Damage Gained as extra Cold for Supported Skills."
+        ],
+        "implicits": [],
+        "explicits": [
+          "If Supported Skills would gain extra Damage of any Type other than Cold, they gain extra Cold Damage instead"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.webp"
+      }
+    },
+    "Duelist": {
+      "href": "https://poe2db.tw/us/Duelist",
+      "kind": "class",
+      "image": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/4K/GemcuttingIconSword.webp",
+      "tooltip": {
+        "style": "normal",
+        "title": "Duelist",
+        "properties": [
+          "Gender: M",
+          "Strength: 11",
+          "Dexterity: 11",
+          "Intelligence: 7",
+          "Weapon: Sword"
+        ],
+        "requirements": [],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [],
+        "flavour": "Life is all about making an impact. Leaving a mark. Simply surviving is not good enough. If you're not doing it with style, why fight at all? Put a sword in my hand. I'll give you a show you won't soon forget.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/Common/IconUnknownCharacter.webp"
+      }
+    },
+    "Cyclone": {
+      "href": "https://poe2db.tw/us/Cyclone",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_DuelistSwordCyclone.png?key=pGIOYiZuKIiIk7LvN_s-kA",
+      "tooltip": {
+        "style": "gem",
+        "title": "Cyclone",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Strike, Sustained, Channelling, Wind",
+          "Tier: 7",
+          "Level: 20 (Max)",
+          "Cost: 49.3 Mana per second",
+          "Attack Speed: 330% of base",
+          "Attack Damage: 78%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Str, 86 Dex",
+          "Requires: Dual Swords, Two Hand Sword"
+        ],
+        "descriptions": [
+          "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling."
+        ],
+        "implicits": [],
+        "explicits": [
+          "While Dual Wielding, 35% less attack speed and both weapons Hit separately\nOther modifiers to Attack speed also affect this Skill's cost",
+          "Blood and Sand enhancements last 8 seconds",
+          "Cannot be Knocked Back while Channelling",
+          "Elemental cyclones Gain 50% of damage as damage of the corresponding Type",
+          "While Dual Wielding, 35% less attack speed and both weapons Hit separately",
+          "Disks Hit every 0.15 seconds",
+          "Disks gain up to 150% more area of effect over 1.20 seconds",
+          "Disk radius is 0.9 metres",
+          "Sends out 1 Disk every 0.33 seconds",
+          "Inflicts Bleeding",
+          "While Dual Wielding, 35% less attack speed and both weapons Hit separately",
+          "Wave radius is 1.5 metres"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Cyclone.png?key=X02LYR6UfbZFbF263s1eEw"
+      }
+    },
+    "Abyssus": {
+      "href": "https://poe2db.tw/us/Abyssus",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Abyssus.png?key=LJxWdwgizvwpJix9XFPjug",
+      "tooltip": {
+        "style": "unique",
+        "title": "Abyssus",
+        "typeLine": "Goliath Greathelm",
+        "properties": [
+          "Helmet",
+          "Armour: 1026"
+        ],
+        "requirements": [
+          "Requires: Level 58, 82 Str"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "250% increased Armour",
+          "50% increased Critical Hit Chance",
+          "+15 to all Attributes",
+          "Every Rage also grants 2 to 3 Added Physical Damage to Melee Attacks",
+          "Every Rage also grants 1% increased Damage Taken",
+          "Every Rage also grants 1 Life gained per enemy killed",
+          "Extra gore"
+        ],
+        "flavour": "When you have slain all of your enemies,\nwhat is left to fear?",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Abyssus.png?key=LJxWdwgizvwpJix9XFPjug"
+      }
+    },
+    "Redbeak": {
+      "href": "https://poe2db.tw/us/Redbeak",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Redbeak.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Redbeak",
+        "typeLine": "Shortsword",
+        "properties": [
+          "Ezomyte One Hand Swords",
+          "Quality: +20%",
+          "Physical Damage: (12-14) to (19-23)",
+          "Critical Hit Chance: 5%",
+          "Attacks per Second: 1.705",
+          "Weapon Range: 1.3"
+        ],
+        "requirements": [
+          "Requires: Level 1"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "Adds (4—6) to (7—10) Physical Damage",
+          "10% increased Attack Speed",
+          "Gain 3 Life per enemy killed",
+          "100% increased Attack Damage while on Low Life"
+        ],
+        "flavour": "As battle calms, blood turns to rust.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Redbeak.webp"
+      }
+    },
+    "Riptide": {
+      "href": "https://poe2db.tw/us/Riptide",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_HuntressIceSpear.png?key=kvSYKnZExuTVQwkSVCSliQ",
+      "tooltip": {
+        "style": "unique",
+        "title": "Riptide",
+        "typeLine": "Seaglass Spear",
+        "properties": [
+          "Spear",
+          "Physical Damage: 29-54",
+          "Cold Damage: 121-237",
+          "Critical Hit Chance: 13.38%",
+          "Attacks per Second: 1.55"
+        ],
+        "requirements": [
+          "Requires: Level 51, 29 Str, 71 Dex, 50 Int"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Spear Throw",
+          "Grants Skill: Level 19 Tasalio's Charge"
+        ],
+        "explicits": [
+          "Adds 121 to 237 Cold Damage",
+          "Gain 25% of Damage as Extra Cold Damage against Frozen targets",
+          "+5.88% to Critical Hit Chance",
+          "+26 to Dexterity",
+          "246% increased Freeze Buildup inflicted on Parried targets"
+        ],
+        "flavour": "Pierce the surface. Charge into the depths.\nLet the waters crest and break over you.\nEmerge anew, one with the unstoppable Flow.",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Riptide.png?key=lZDVopeu9bEuX4RaSWFfBQ"
+      }
+    },
+    "Ashrend": {
+      "href": "https://poe2db.tw/us/Ashrend",
+      "kind": "unique",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Ashrend.webp",
+      "tooltip": {
+        "style": "unique",
+        "title": "Ashrend",
+        "typeLine": "Pathfinder Coat",
+        "properties": [
+          "Ezomyte Body Armours",
+          "Quality: +20%",
+          "Evasion Rating: 96",
+          "Base Movement Speed: -0.03"
+        ],
+        "requirements": [
+          "Requires: Level 11, 21 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [],
+        "explicits": [
+          "+(40—60) to maximum Life",
+          "+(10—20) to Strength",
+          "+(30—40)% to Fire Resistance",
+          "Cannot be Ignited",
+          "-10 Physical Damage taken from Attack Hits"
+        ],
+        "flavour": "The blasted oak stands forever.",
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Ashrend.webp"
+      }
+    },
+    "Tornado": {
+      "href": "https://poe2db.tw/us/Tornado",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/druidtornado.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Tornado",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Physical, Duration, Wind, Storm",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (42—110) Mana",
+          "Cast Time: 0.75 sec"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (41—86) Str, (41—86) Int"
+        ],
+        "descriptions": [
+          "Create a storm that sucks in enemies and deals Physical damage over time. A Tornado that overlaps an Elemental Ground Surface absorbs that surface's Debuff, applying it to enemies inside the Tornado and causing the Tornado to deal extra damage of that element."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (36.4—146.1) Physical damage per second",
+          "Modifiers to Spell Damage apply to Debuff's Damage over Time",
+          "Tornado radius is 3 metres",
+          "Deals (72.9—292.2) damage per second of each absorbed\nElemental Damage type",
+          "Tornado duration is 8 seconds",
+          "Limit 1 Tornado",
+          "can perform skill while moving [1]",
+          "is area damage [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "precise cursor targeting uses contact point height offset [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/TornadoSkillGem.webp"
+      }
+    },
+    "Twister": {
+      "href": "https://poe2db.tw/us/Twister",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/twisterskillicon.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Twister",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Duration, Repeatable, Wind",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (4—32) Mana",
+          "Attack Speed: 80% of base",
+          "Attack Damage: (80—232)% of base",
+          "Projectile Speed: 7.5 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Dex",
+          "Requires: Spears"
+        ],
+        "descriptions": [
+          "Whip up a twister with a flick of your Spear. The twister moves forward erratically, Blinding and repeatedly Hitting enemies within. If a twister touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional twisters that deal more damage. Passing over Elemental Ground Surfaces or Consuming an elemental Whirlwind will grant twisters extra damage of that element."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Blinds Enemies",
+          "Pierces all Targets",
+          "Twister radius is 0.5 metres",
+          "Twister duration is 3 seconds",
+          "Consumes Whirlwinds to create an additional twister and deal 80% more damage per Whirlwind stage",
+          "Elemental twisters Gain 50% of damage as damage of the corresponding Type",
+          "Twisters fired at the same time can Hit the same\ntarget no more than once every 0.66 seconds",
+          "active skill ignore setting aim stance [1]",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "is area damage [1]",
+          "main hand weapon range + [65]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/TwisterSkillGem.webp"
+      }
+    },
+    "Shroud": {
+      "href": "https://poe2db.tw/us/Shroud",
+      "kind": "gem",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_ShadowSmokeBomb.png?key=Ubph18Yxgf_GZScq2BS9mw",
+      "tooltip": {
+        "style": "gem",
+        "title": "Shroud",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Melee, Trigger, Duration, Travel",
+          "Tier: 1",
+          "Level: 20 (Max)",
+          "Cost: 81 Mana",
+          "Cooldown Time: 7.00s",
+          "Attack Speed: 80% of base",
+          "Attack Damage: 94%"
+        ],
+        "requirements": [
+          "Requires: Level 90, 86 Dex, 86 Int",
+          "Requires: Dagger"
+        ],
+        "descriptions": [
+          "Cloak yourself in shadow, dash in the target direction and enter Stealth, Triggering a Shade to appear at your previous location. Targets near the Shade take minor damage and are Blinded, and Unique monsters are Blinded in a much larger radius. This Skill can be used while using other Skills to interrupt them."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Can't be Evaded",
+          "300% more Stun buildup",
+          "Explosion radius is 2.5 metres",
+          "Blinds Unique monsters within 8 metre radius",
+          "While not in Stealth, killing an enemy\nresets this Skill's Cooldown",
+          "Shades have 97% of your maximum Life"
+        ],
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Shroud.png?key=IIxti92c4TojueOH2SHzdw"
+      }
+    },
+    "Crater": {
+      "href": "https://poe2db.tw/us/Crater",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FissureOnLandingSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Crater",
+        "typeLine": "Support",
+        "properties": [
+          "Attack, AoE, Melee, Trigger, Fire, Duration",
+          "Category: Crater",
+          "Tier: 2 (Item Level 16)"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports Melee Skills that leap into the air, causing them to create Fissures when you land. Cannot Support Totem Skills, and does not modify Skills used by Minions.",
+          "Creates multiple Fissures when landing with Supported Skill."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Supported Skills create 3 Fissures on landing",
+          "Converts 80% of Physical damage to Fire damage",
+          "Attack Damage of this skill is 35% of Default Attack Damage",
+          "Fissure length is 1.5 metres",
+          "Fissure duration is 6 seconds",
+          "Limit 9 Fissures allowed",
+          "display statset hide usage stats [1]",
+          "is area damage [1]",
+          "triggerable in any set [1]",
+          "triggered by fissure on landing support % [100]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FissureOnLandingSupportGem.webp"
+      }
+    },
+    "Agnar": {
+      "href": "https://poe2db.tw/us/Agnar",
+      "kind": "unique",
+      "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/GemSkill_AgnarSkill.png?key=2ttTNxWqtmaqW4CJfUhJVg",
+      "tooltip": {
+        "style": "unique",
+        "title": "Agnar",
+        "typeLine": "Vampiric Longsword",
+        "properties": [
+          "Two Hand Sword",
+          "Physical Damage: 15-25",
+          "Critical Hit Chance: 10.01%",
+          "Attacks per Second: 1.25"
+        ],
+        "requirements": [
+          "Requires: Level 9, 14 Str, 11 Dex"
+        ],
+        "descriptions": [],
+        "implicits": [
+          "Grants Skill: Level 19 Fangs of Agnar",
+          "Leeches 8.08% of Physical Damage as Life"
+        ],
+        "explicits": [
+          "Hits with this Weapon have 3 to 5 Added Cold Damage per Player Level",
+          "+5.01% to Critical Hit Chance",
+          "+10% to Critical Damage Bonus",
+          "Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+          "62% increased Immobilisation Buildup",
+          "Life Leech recovers based on your Cold damage as well as Physical damage"
+        ],
+        "flavour": "\"We unite under magicks older than man! Those of the First Ones,\nand those of the Stars. With the Greatwolf's strength, blessed by\nAgnar's runes, we will rend man's Corruption from the very earth!\"\n- Varric, the First Thane",
+        "image": "https://web.poecdn.com/protected/image/poe2/announcements/conquerors/items/Agnar.png?key=rmaVQnoFeI3JNmkfHyVZAQ"
+      }
+    },
+    "Snipe": {
+      "href": "https://poe2db.tw/us/Snipe",
+      "kind": "gem-green",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangersnipeshotarrow.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Snipe",
+        "typeLine": "Attack",
+        "properties": [
+          "AoE, Projectile, Cold, Channelling, Payoff, Repeatable",
+          "Tier: 3",
+          "Level: (3—20)",
+          "Cost: (23.25—118.57) Mana per second",
+          "Attack Speed: 45% of base",
+          "Attack Damage: (121—312)% of base",
+          "Projectile Speed: 32.6 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (6—90), (14—157) Dex",
+          "Requires: Bows"
+        ],
+        "descriptions": [
+          "Channel to charge up your bow before releasing a powerful shot. Releasing with Perfect Timing causes the arrow to explode on impact and Consume Freeze on directly Hitting. Consuming Freeze enhances the explosion."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Modifers to Attack speed also affect this skill's cost",
+          "active skill override turn duration ms [120]",
+          "base is projectile [1]",
+          "base minimum channel time ms [300]",
+          "channel end duration as % of attack time [133]",
+          "channel skill end animation duration multiplier permyriad [2500]",
+          "channel start lock cancelling of attack time % [16]",
+          "channel start lock cancelling scales with attack speed [1]",
+          "check for targets between initiator and projectile source [1]",
+          "has modular projectiles enabled [1]",
+          "never freeze [1]",
+          "perfect strike timing window base ms [300]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/RangerSnipeSkillGem.webp"
+      }
+    },
+    "Comet": {
+      "href": "https://poe2db.tw/us/Comet",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceresscomet.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Comet",
+        "typeLine": "Spell",
+        "properties": [
+          "AoE, Cold, Repeatable",
+          "Tier: 11",
+          "Level: (11—20)",
+          "Cost: (67—173) Mana",
+          "Cast Time: 1.00 sec",
+          "Critical Hit Chance: 13.00%"
+        ],
+        "requirements": [
+          "Requires: Level (41—90), (74—157) Int"
+        ],
+        "descriptions": [
+          "Call down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (212—787) to (318—1181) Cold Damage",
+          "+1 second to Total Cast Time",
+          "Impact radius is 2.8 metres",
+          "active skill consumes a fire infusion [1]",
+          "base skill show average damage instead of dps [1]",
+          "comet fall time ms [550]",
+          "is area damage [1]",
+          "range backflip conditional distance [30]",
+          "Deals (212—787) to (318—1181) Fire Damage",
+          "+1 second to Total Cast Time",
+          "Impact radius is 3.4 metres",
+          "active skill consumes a fire infusion [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/CometSkillGem.webp"
+      }
+    },
+    "Spark": {
+      "href": "https://poe2db.tw/us/Spark",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressspark.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Spark",
+        "typeLine": "Spell",
+        "properties": [
+          "Projectile, Lightning, Duration, Repeatable",
+          "Tier: 1",
+          "Level: (1—20)",
+          "Cost: (5—56) Mana",
+          "Cast Time: 0.70 sec",
+          "Critical Hit Chance: 9.00%",
+          "Projectile Speed: 10 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (1—90), (4—157) Int"
+        ],
+        "descriptions": [
+          "Launch a spray of sparking Projectiles that travel erratically along the ground until they hit an enemy or expire. Consumes a Cold Infusion if possible to fire many sparks in a circle."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (1—11) to (10—216) Lightning Damage",
+          "Fires (4—9) Projectiles",
+          "Projectile duration is 2 seconds",
+          "Projectiles fired at the same time can Hit the same\ntarget no more than once every 0.66 seconds",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "damage hit effect index [1009]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]",
+          "movement speed while performing action locked duration % [50]",
+          "projectile uses contact direction [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/SparkSkillGem.webp"
+      }
+    },
+    "Parry": {
+      "href": "https://poe2db.tw/us/Parry",
+      "kind": "gem",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/huntressbucklerparry.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Parry",
+        "typeLine": "Attack",
+        "properties": [
+          "Melee, Physical, Duration, Channelling",
+          "Cost: 0 Mana 0 Mana per second",
+          "Attack Time: 0.75 sec",
+          "Critical Hit Chance: 5.00%",
+          "Attack Damage: 65% of base"
+        ],
+        "requirements": [
+          "Requires: Level 1",
+          "Requires: Bucklers"
+        ],
+        "descriptions": [
+          "Ready your Buckler to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased Attack damage for a short duration. Parrying causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could parry, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Can't be Evaded",
+          "400% more Stun buildup",
+          "Can Block Damage from enemies within 1 metre",
+          "Can Block Projectile Damage from enemies within 1.5 metres",
+          "Parried Debuff makes targets take 50% more Attack Damage",
+          "Parried Debuff duration is 2 seconds",
+          "3 to 4 Added Physical Damage per 5 Evasion Rating on Buckler",
+          "active skill does not decay heavy stun during action [1]",
+          "active skill heavy stun decay after action delay ms [2000]",
+          "active skill override turn duration ms [100]",
+          "always light stun [1]",
+          "base skill show average damage instead of dps [1]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/huntressbucklerparry.webp"
+      }
+    },
+    "Arc": {
+      "href": "https://poe2db.tw/us/Arc",
+      "kind": "gem-blue",
+      "image": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressarc.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Arc",
+        "typeLine": "Spell",
+        "properties": [
+          "Projectile, Lightning, Chaining, Repeatable",
+          "Tier: 5",
+          "Level: (5—20)",
+          "Cost: (14—81) Mana",
+          "Cast Time: 1.10 sec",
+          "Critical Hit Chance: 9.00%",
+          "Projectile Speed: 42.5 metres per Second"
+        ],
+        "requirements": [
+          "Requires: Level (14—90), (28—157) Int"
+        ],
+        "descriptions": [
+          "An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Deals (2—20) to (39—386) Lightning Damage",
+          "Chains (6—9) times",
+          "Chains 6 additional times when Lightning Infused",
+          "200% more damage when Lightning Infused",
+          "50% increased Magnitude of Shock inflicted",
+          "active skill consumes a lightning infusion [1]",
+          "base is projectile [1]",
+          "can perform skill while moving [1]",
+          "check for targets between initiator and projectile source [1]",
+          "disable visual hit effect [1]",
+          "movement speed +% final while performing action [-70]",
+          "movement speed acceleration +% per second while performing action [160]"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ArcSkillGem.webp"
+      }
+    },
+    "Rip": {
+      "href": "https://poe2db.tw/us/Rip",
+      "kind": "gem-red",
+      "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/RipSupportGem.webp",
+      "tooltip": {
+        "style": "gem",
+        "title": "Rip",
+        "typeLine": "Support",
+        "properties": [
+          "Attack, Melee, Physical, Duration, Remnant",
+          "Category: Rip",
+          "Tier: 3 (Item Level 33)",
+          "Cost Multiplier: 110%"
+        ],
+        "requirements": [
+          "Support Requirements: +5 Str"
+        ],
+        "descriptions": [
+          "Supports Melee Attack Skills you use or Trigger yourself. Killing Blows with Supported Skills on Bleeding enemies create a Blood Remnant. Blood Remnants increase your Life regeneration rate for a short while after being collected."
+        ],
+        "implicits": [],
+        "explicits": [
+          "Remnants created by Supported Skills last for 8 seconds",
+          "Supported Skills create a Blood Remnant when dealing a killing blow to a Bleeding Enemy\nRemnants created this way increase Life regeneration rate by 10% for 5 seconds when collected, up to a maximum of 100%",
+          "Remnants are created within a 1.5 metre radius of the slain Enemy"
+        ],
+        "image": "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/RipSupportGem.webp"
+      }
+    }
+  },
   "builds": [
     {
       "id": "shadow-daggers-league-starter",
