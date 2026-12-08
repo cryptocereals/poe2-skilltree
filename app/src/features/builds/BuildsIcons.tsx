@@ -76,3 +76,30 @@ export function VerdictIcon({ verdict }: { verdict: BuildVerdictKey }) {
       );
   }
 }
+
+export function MappingIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 4l4-1.5L10 4l4-1.5v9.5L10 13.5 6 12l-4 1.5V4Z" />
+      <path d="M6 2.5V12M10 4v9.5" />
+    </svg>
+  );
+}
+
+export function BossingIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.5" />
+      <circle cx="8" cy="8" r="2" />
+      <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2" />
+    </svg>
+  );
+}
+
+export function EngineIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M9 1.8 4.2 8.5h3.6L7 14.2l4.8-6.7H8.2L9 1.8Z" />
+    </svg>
+  );
+}

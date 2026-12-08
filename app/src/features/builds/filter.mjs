@@ -24,6 +24,15 @@ export function countBuildVerdicts(builds) {
   return counts;
 }
 
+export function countBuildEras(builds) {
+  const counts = { all: 0, "1.0": 0, legacy: 0, theorycraft: 0 };
+  for (const build of builds) {
+    if (build.era in counts) counts[build.era] += 1;
+    counts.all += 1;
+  }
+  return counts;
+}
+
 export function getBuildClasses(builds) {
   return [...new Set(builds.map((b) => b.className))].sort((a, b) => a.localeCompare(b));
 }
@@ -49,6 +58,9 @@ export function filterBuilds(
       build.role,
       build.patch,
       build.verdictReason,
+      build.engineLoop || "",
+      build.mappingPlaystyle || "",
+      build.bossingPlaystyle || "",
       ...(build.skills || []),
       ...(build.improvements || []),
       ...(build.patchImpacts || []).map((p) => p.text),

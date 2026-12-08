@@ -32,6 +32,9 @@ export interface Poe2BuildEntry {
   skills: string[];
   verdict: BuildVerdictKey;
   verdictReason: string;
+  engineLoop?: string;
+  mappingPlaystyle?: string;
+  bossingPlaystyle?: string;
   improvements?: string[];
   patchImpacts: BuildPatchImpact[];
 }

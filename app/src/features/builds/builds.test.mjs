@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { countBuildVerdicts, filterBuilds, getBuildClasses } from "./filter.mjs";
+import { countBuildEras, countBuildVerdicts, filterBuilds, getBuildClasses } from "./filter.mjs";
 
 const SAMPLE = [
   {
@@ -15,6 +15,8 @@ const SAMPLE = [
     skills: ["Daggers"],
     verdict: "new-1.0",
     verdictReason: "New Shadow class.",
+    mappingPlaystyle: "Chain Whirling Blades through packs.",
+    bossingPlaystyle: "Stack Viper Strike on bosses.",
     patchImpacts: [{ id: "pn-1", category: "New Content", impact: "add", text: "Added Shadow" }],
   },
   {
@@ -44,12 +46,15 @@ const SAMPLE = [
     skills: ["Cyclone", "Worldcutter"],
     verdict: "theorycraft",
     verdictReason: "Unused 1.0 Duelist skills.",
+    engineLoop: "Zerphi's Serape Soul Eater spins Cyclone rapidly.",
+    mappingPlaystyle: "Hold Cyclone across corridors.",
+    bossingPlaystyle: "Finish with Worldcutter.",
     improvements: ["Use Hiltless and Brutality II."],
     patchImpacts: [{ id: "pn-3", category: "New Class: The Duelist", impact: "add", text: "New Skill: Cyclone." }],
   },
 ];
 
-test("counts verdicts and lists sorted build classes", () => {
+test("counts verdicts, eras, and lists sorted build classes", () => {
   assert.deepEqual(countBuildVerdicts(SAMPLE), {
     "new-1.0": 1,
     buffed: 0,
@@ -59,14 +64,22 @@ test("counts verdicts and lists sorted build classes", () => {
     theorycraft: 1,
     total: 3,
   });
+  assert.deepEqual(countBuildEras(SAMPLE), {
+    all: 3,
+    "1.0": 1,
+    legacy: 1,
+    theorycraft: 1,
+  });
   assert.deepEqual(getBuildClasses(SAMPLE), ["Duelist", "Shadow", "Witch"]);
 });
 
-test("filters builds by era, verdict, class, and query including improvements", () => {
+test("filters builds by era, verdict, class, and query including playstyles and engineLoop", () => {
   assert.equal(filterBuilds(SAMPLE, { era: "1.0" }).length, 1);
   assert.equal(filterBuilds(SAMPLE, { era: "theorycraft" })[0].id, "tc-cyclone");
   assert.equal(filterBuilds(SAMPLE, { verdicts: new Set(["removed"]) })[0].id, "blood-mage");
   assert.equal(filterBuilds(SAMPLE, { className: "Witch" })[0].id, "blood-mage");
   assert.equal(filterBuilds(SAMPLE, { query: "gore spike" })[0].id, "blood-mage");
   assert.equal(filterBuilds(SAMPLE, { query: "hiltless" })[0].id, "tc-cyclone");
+  assert.equal(filterBuilds(SAMPLE, { query: "soul eater" })[0].id, "tc-cyclone");
+  assert.equal(filterBuilds(SAMPLE, { query: "whirling blades" })[0].id, "shadow-1");
 });

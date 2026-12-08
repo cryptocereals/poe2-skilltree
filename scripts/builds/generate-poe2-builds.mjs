@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MOBALYTICS_BUILDS } from "./mobalytics-builds.mjs";
-import { THEORYCRAFT_BUILDS } from "./theorycraft-builds.mjs";
+import { MOBALYTICS_1_0_BUILDS } from "./mobalytics-1-0.mjs";
+import { MOBALYTICS_LEGACY_A } from "./mobalytics-legacy-a.mjs";
+import { MOBALYTICS_LEGACY_B } from "./mobalytics-legacy-b.mjs";
+import { THEORYCRAFT_CLASSES } from "./theorycraft-classes.mjs";
+import { THEORYCRAFT_REWORKS } from "./theorycraft-reworks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..", "..");
@@ -101,6 +104,9 @@ function collectMatchedEntities(buildsList) {
       [
         ...b.skills,
         b.verdictReason,
+        b.engineLoop || "",
+        b.mappingPlaystyle || "",
+        b.bossingPlaystyle || "",
         ...(b.improvements || []),
         ...b.patchImpacts.map((p) => p.text),
       ].join("\n"),
@@ -126,7 +132,13 @@ function collectMatchedEntities(buildsList) {
   return used;
 }
 
-const RAW_BUILDS = [...MOBALYTICS_BUILDS, ...THEORYCRAFT_BUILDS];
+const RAW_BUILDS = [
+  ...MOBALYTICS_1_0_BUILDS,
+  ...MOBALYTICS_LEGACY_A,
+  ...MOBALYTICS_LEGACY_B,
+  ...THEORYCRAFT_CLASSES,
+  ...THEORYCRAFT_REWORKS,
+];
 
 const builds = RAW_BUILDS.map((b) => {
   const patchImpacts = findNotes(b.matchers);
@@ -146,6 +158,9 @@ const builds = RAW_BUILDS.map((b) => {
     skills: b.skills,
     verdict: b.verdict,
     verdictReason: b.verdictReason,
+    engineLoop: b.engineLoop,
+    mappingPlaystyle: b.mappingPlaystyle,
+    bossingPlaystyle: b.bossingPlaystyle,
     improvements: b.improvements || [],
     patchImpacts,
   };
@@ -158,7 +173,7 @@ const doc = {
   sourceUrl: "https://mobalytics.gg/poe-2/builds",
   generatedAt: "2026-12-08",
   disclaimer:
-    "Mobalytics PoE 2 builds cross-referenced against the official English PoE 2 Version 1.0.0 patch notes (poe2db.tw), plus original 1.0.0 Theorycrafting builds crafted around unused 1.0 uniques, skills, supports, and ascendancy reworks.",
+    "17 live Mobalytics PoE 2 v1.0 builds + 38 v0.5.5/0.5 legacy builds analyzed against official English PoE 2 Version 1.0.0 patch notes (poe2db.tw), with Mapping & Bossing playstyles and 22 deep 1.0.0 Theorycrafting builds.",
   entities,
   builds,
 };

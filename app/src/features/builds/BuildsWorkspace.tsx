@@ -3,15 +3,21 @@ import { ExternalLinkIcon, SearchIcon } from "../patchNotes/PatchNotesIcons";
 import BuildCard from "./BuildCard";
 import { createEntityMatcher } from "./BuildEntityText";
 import { VERDICT_META, VerdictIcon } from "./BuildsIcons";
-import { countBuildVerdicts, filterBuilds, getBuildClasses, VERDICT_ORDER } from "./filter.mjs";
+import {
+  countBuildEras,
+  countBuildVerdicts,
+  filterBuilds,
+  getBuildClasses,
+  VERDICT_ORDER,
+} from "./filter.mjs";
 import type { BuildEra, BuildsDocument, BuildVerdictKey } from "./types";
 import "./BuildsWorkspace.css";
 
 const ERA_OPTIONS: readonly { id: BuildEra; label: string }[] = [
-  { id: "all", label: "All Builds" },
-  { id: "1.0", label: "1.0 Updated" },
-  { id: "legacy", label: "0.5.5 / 0.5 Analysis" },
-  { id: "theorycraft", label: "Theorycrafting" },
+  { id: "all", label: "All" },
+  { id: "1.0", label: "1.0" },
+  { id: "legacy", label: "0.5.5" },
+  { id: "theorycraft", label: "Theorycraft" },
 ];
 
 export default function BuildsWorkspace({
@@ -49,6 +55,7 @@ export default function BuildsWorkspace({
   }, [game, doc]);
 
   const counts = useMemo(() => (doc ? countBuildVerdicts(doc.builds) : null), [doc]);
+  const eraCounts = useMemo(() => (doc ? countBuildEras(doc.builds) : null), [doc]);
   const classes = useMemo(() => (doc ? getBuildClasses(doc.builds) : []), [doc]);
   const entityMatcher = useMemo(() => createEntityMatcher(doc?.entities), [doc]);
   const visibleBuilds = useMemo(
@@ -122,27 +129,80 @@ export default function BuildsWorkspace({
   return (
     <div className="bd-workspace">
       <div className="bd-container">
-        <header className="bd-header">
-          <div className="bd-header__top">
-            <div className="bd-header__title-group">
+        <header className="bd-toolbar">
+          <div className="bd-toolbar__row">
+            <div className="bd-toolbar__brand">
               <span className="bd-version-badge">v{doc.version}</span>
-              <h1>PoE 2 Builds — 1.0 & 0.5.5 Patch Impact</h1>
+              <h1>PoE 2 Builds</h1>
+              <span
+                className="bd-info-dot"
+                title={doc.disclaimer}
+                aria-label={doc.disclaimer}
+              >
+                i
+              </span>
+              <a
+                className="bd-source-link"
+                href={doc.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                title="Open Mobalytics PoE 2 Builds"
+              >
+                <ExternalLinkIcon />
+              </a>
             </div>
-            <a
-              className="bd-source-link"
-              href={doc.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>mobalytics.gg</span>
-              <ExternalLinkIcon />
-            </a>
-          </div>
-          <p className="bd-disclaimer">{doc.disclaimer}</p>
-        </header>
 
-        <section className="bd-summary" aria-label="1.0 verdict filters">
-          <div className="bd-verdict-grid">
+            <div className="bd-era-tabs" role="group" aria-label="Build patch era">
+              {ERA_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`bd-era-tab${era === option.id ? " bd-era-tab--active" : ""}`}
+                  aria-pressed={era === option.id}
+                  onClick={() => setEra(option.id)}
+                >
+                  <span>{option.label}</span>
+                  {eraCounts && <span className="bd-era-tab__count">{eraCounts[option.id]}</span>}
+                </button>
+              ))}
+            </div>
+
+            <div className="bd-search">
+              <SearchIcon />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search builds, skills, uniques…"
+                aria-label="Search builds"
+              />
+            </div>
+
+            <select
+              className="bd-class-select"
+              value={selectedClass}
+              onChange={(event) => setSelectedClass(event.target.value)}
+              aria-label="Filter by class"
+            >
+              <option value="all">All Classes</option>
+              {classes.map((cls) => (
+                <option key={cls} value={cls}>
+                  {cls}
+                </option>
+              ))}
+            </select>
+
+            <span className="bd-showing" role="status">
+              {visibleBuilds.length}/{counts.total}
+            </span>
+            {hasFilters && (
+              <button type="button" className="bd-reset-btn" onClick={resetFilters}>
+                Reset
+              </button>
+            )}
+          </div>
+
+          <div className="bd-verdict-strip" role="group" aria-label="1.0 verdict filters">
             {VERDICT_ORDER.map((verdict) => {
               const active = selectedVerdicts.has(verdict);
               const meta = VERDICT_META[verdict];
@@ -150,22 +210,19 @@ export default function BuildsWorkspace({
                 <button
                   key={verdict}
                   type="button"
-                  className={`bd-verdict-card bd-verdict-card--${verdict}${active ? " bd-verdict-card--active" : ""}`}
+                  className={`bd-verdict-pill bd-verdict-pill--${verdict}${active ? " bd-verdict-pill--active" : ""}`}
                   aria-pressed={active}
                   title={meta.description}
                   onClick={() => toggleVerdict(verdict)}
                 >
-                  <span className="bd-verdict-card__icon">
-                    <VerdictIcon verdict={verdict} />
-                  </span>
-                  <span className="bd-verdict-card__meta">
-                    <span className="bd-verdict-card__count">{counts[verdict]}</span>
-                    <span className="bd-verdict-card__label">{meta.label}</span>
-                  </span>
+                  <VerdictIcon verdict={verdict} />
+                  <strong>{counts[verdict]}</strong>
+                  <span>{meta.label}</span>
                 </button>
               );
             })}
           </div>
+
           <div className="bd-bar" aria-hidden="true">
             {VERDICT_ORDER.map((verdict) =>
               counts[verdict] > 0 ? (
@@ -178,65 +235,7 @@ export default function BuildsWorkspace({
               ) : null,
             )}
           </div>
-        </section>
-
-        <section className="bd-controls" aria-label="Search and era filter">
-          <div className="bd-era-tabs" role="group" aria-label="Build patch era">
-            {ERA_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={`bd-era-tab${era === option.id ? " bd-era-tab--active" : ""}`}
-                aria-pressed={era === option.id}
-                onClick={() => setEra(option.id)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="bd-search">
-            <SearchIcon />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search builds, skills, ascendancies, creators…"
-              aria-label="Search builds"
-            />
-          </div>
-
-          <div className="bd-controls__meta">
-            <span className="bd-showing" role="status">
-              {visibleBuilds.length} / {counts.total} builds
-            </span>
-            {hasFilters && (
-              <button type="button" className="bd-reset-btn" onClick={resetFilters}>
-                Reset
-              </button>
-            )}
-          </div>
-        </section>
-
-        <nav className="bd-class-nav" aria-label="Filter by class">
-          <button
-            type="button"
-            className={`bd-class-chip${selectedClass === "all" ? " bd-class-chip--active" : ""}`}
-            onClick={() => setSelectedClass("all")}
-          >
-            All Classes
-          </button>
-          {classes.map((cls) => (
-            <button
-              key={cls}
-              type="button"
-              className={`bd-class-chip${selectedClass === cls ? " bd-class-chip--active" : ""}`}
-              onClick={() => setSelectedClass(selectedClass === cls ? "all" : cls)}
-            >
-              {cls}
-            </button>
-          ))}
-        </nav>
+        </header>
 
         {visibleBuilds.length === 0 ? (
           <div className="bd-state">
