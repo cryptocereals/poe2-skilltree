@@ -136,7 +136,7 @@ export default function PatchNotesWorkspace({
     if (game !== "poe2" || doc) return;
     let active = true;
     const url = `${import.meta.env.BASE_URL}data/patch-notes/poe2-1.0.0.json`;
-    void fetch(url)
+    void fetch(url, { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<PatchNotesDocument>;
