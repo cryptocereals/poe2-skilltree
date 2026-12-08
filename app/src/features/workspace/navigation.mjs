@@ -12,6 +12,12 @@ export const WORKSPACE_SECTIONS = Object.freeze([
     status: "available",
   }),
   Object.freeze({
+    id: "builds",
+    label: "Builds",
+    summary: "PoE 2 1.0 & 0.5.5 build meta analysis",
+    status: "available",
+  }),
+  Object.freeze({
     id: "atlas-tree",
     label: "Atlas Tree",
     summary: "Endgame progression planner",

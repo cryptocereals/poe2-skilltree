@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { ChevronIcon, ExternalLinkIcon, ImpactIcon } from "../patchNotes/PatchNotesIcons";
+import { VERDICT_META, VerdictIcon } from "./BuildsIcons";
+import type { Poe2BuildEntry } from "./types";
+
+export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
+  const [expanded, setExpanded] = useState(false);
+  const verdictMeta = VERDICT_META[build.verdict];
+
+  return (
+    <article className={`bd-card bd-card--${build.verdict}`}>
+      <div className="bd-card__head">
+        <div className="bd-card__badges">
+          <span
+            className={`bd-verdict bd-verdict--${build.verdict}`}
+            title={verdictMeta.description}
+          >
+            <VerdictIcon verdict={build.verdict} />
+            <span>{verdictMeta.label}</span>
+          </span>
+          <span className={`bd-patch bd-patch--${build.era === "1.0" ? "new" : "legacy"}`}>
+            v{build.patch}
+          </span>
+          <span className="bd-class-pill">
+            {build.ascendancy === build.className
+              ? build.className
+              : `${build.className} · ${build.ascendancy}`}
+          </span>
+          <span className="bd-role-pill">{build.role}</span>
+        </div>
+
+        <a
+          className="bd-link"
+          href={build.url}
+          target="_blank"
+          rel="noreferrer"
+          title="Open build guide on Mobalytics"
+        >
+          <span>Guide</span>
+          <ExternalLinkIcon />
+        </a>
+      </div>
+
+      <h2 className="bd-card__title">
+        <a href={build.url} target="_blank" rel="noreferrer">
+          {build.title}
+        </a>
+      </h2>
+
+      <p className="bd-card__meta">
+        By <strong>{build.author}</strong> · Updated {build.updated}
+        {build.favorites ? ` · ★ ${build.favorites}` : ""}
+      </p>
+
+      <p className="bd-card__reason">{build.verdictReason}</p>
+
+      <div className="bd-skills">
+        {build.skills.map((skill) => (
+          <span key={skill} className="bd-skill-tag">
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      {build.patchImpacts.length > 0 && (
+        <div className="bd-impacts-wrap">
+          <button
+            type="button"
+            className="bd-impacts-toggle"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            <ChevronIcon open={expanded} />
+            <span>1.0.0 Changelog Impact ({build.patchImpacts.length})</span>
+          </button>
+
+          {expanded && (
+            <ul className="bd-impacts-list">
+              {build.patchImpacts.map((note) => (
+                <li key={note.id} className={`bd-impact bd-impact--${note.impact}`}>
+                  <span className={`bd-impact__icon bd-impact__icon--${note.impact}`}>
+                    <ImpactIcon impact={note.impact} />
+                  </span>
+                  <div className="bd-impact__body">
+                    <span className="bd-impact__cat">{note.category}</span>
+                    <p>{note.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}

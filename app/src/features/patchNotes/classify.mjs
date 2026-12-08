@@ -10,12 +10,14 @@ const ADD_ONLY_CATEGORIES = new Set([
   "campaign-full-release",
   "the-complete-six-act-campaign",
   "conquerors-of-wraeclast-league",
+  "new-platforms-and-languages",
 ]);
 
 const INVERTED_METRIC_PATTERNS = [
   /\bcost\s+multiplier\b/i,
   /\b(?:mana|life|spirit|rage|glory|energy)\s+cost\b/i,
   /\brequire(?:s|d)?\s+(?:up\s+to\s+)?\d/i,
+  /\blevel\s+requirement\b/i,
   /\bcooldown(?:\s+time)?\b/i,
   /\breload\s+time\b/i,
   /\b(?:attack|cast|activation|detonation|fuse|arming|delay)\s+time\b/i,
@@ -23,6 +25,7 @@ const INVERTED_METRIC_PATTERNS = [
   /\bpenalt(?:y|ies)\b/i,
   /\bless\s+(?:damage|critical|attack|cast|movement|area|duration|effect|armour|evasion|life|mana|energy|spirit)/i,
   /\breduced\s+(?:damage|critical|attack|cast|movement|area|duration|effect|chance|rarity|quantity|life|mana|energy|recovery|regeneration|recharge)/i,
+  /\btake\s+\d+%?\s+of\s+damage\s+from\b/i,
   /\bmore\s+damage\s+taken\b/i,
   /\bincreased\s+damage\s+taken\b/i,
   /\battribute\s+requirements?\b/i,
@@ -141,11 +144,15 @@ export function classifyPatchNote({ text, diffs = [], categoryId = "" }) {
     if (/\bremoved\s+the\s+.*(?:penalty|restriction|limit|cooldown)\b/i.test(t)) {
       return "buff";
     }
+    if (/\btotal\s+attack\s+time\s+has\s+been\s+removed\b/i.test(t)) {
+      return "buff";
+    }
     return "remove";
   }
 
   if (
     /^added\s+/i.test(t)
+    || /^new\s+(?:unique\s+item|ascendancy|.*skill|.*support\s+gem|passive|keystone|base\s+type|socketable|currency|omen|rune|charm)/i.test(t)
     || /\bthe\s+full\s+release\s+adds\b/i.test(t)
     || /\bintroduces\s+a\s+new\b/i.test(t)
     || (categoryId === "new-content-and-features" && !/\bclosed\b/i.test(t))

@@ -15,8 +15,17 @@ import type {
 } from "./navigation.mjs";
 import Poe1TreeWorkspace from "../poe1/components/Poe1TreeWorkspace";
 import PatchNotesWorkspace from "../patchNotes/PatchNotesWorkspace";
+import BuildsWorkspace from "../builds/BuildsWorkspace";
 
 function SectionIcon({ section }: { section: WorkspaceSectionId }) {
+  if (section === "builds") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5Z" />
+        <path d="m12.5 6.5 5 5M5.5 13.5l5 5" />
+      </svg>
+    );
+  }
   if (section === "patch-notes") {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -258,6 +267,19 @@ export default function Workspace() {
           >
             {activeSection === "patch-notes" && (
               <PatchNotesWorkspace
+                game={game}
+                onSwitchToPoe2={() => chooseGame("poe2")}
+              />
+            )}
+          </section>
+          <section
+            className="workspace-view__tree"
+            hidden={activeSection !== "builds"}
+            aria-hidden={activeSection !== "builds"}
+            aria-label="Builds"
+          >
+            {activeSection === "builds" && (
+              <BuildsWorkspace
                 game={game}
                 onSwitchToPoe2={() => chooseGame("poe2")}
               />

@@ -31,6 +31,11 @@ if (existsSync(patchNotesSource)) {
     cpSync(patchNotesSource, join(pub, "data", "patch-notes"), { recursive: true });
 }
 
+const buildsSource = join(root, "data", "builds");
+if (existsSync(buildsSource)) {
+    cpSync(buildsSource, join(pub, "data", "builds"), { recursive: true });
+}
+
 // Fetch poe2db autocomplete if not already present
 const podbPath = join(pub, "data", "poe2db.json");
 if (!existsSync(podbPath)) {

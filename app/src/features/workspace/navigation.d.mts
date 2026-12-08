@@ -1,4 +1,4 @@
-export type WorkspaceSectionId = "skill-tree" | "patch-notes" | "atlas-tree";
+export type WorkspaceSectionId = "skill-tree" | "patch-notes" | "builds" | "atlas-tree";
 export type WorkspaceGameId = "poe1" | "poe2";
 
 export interface WorkspaceSection {

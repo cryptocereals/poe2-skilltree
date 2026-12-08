@@ -70,13 +70,13 @@ function autoLinkAddedOrSubject(segments, categoryId) {
       continue;
     }
 
-    // Auto-link "Added a new Unique/Skill/Support Gem: <Name>." when not already linked
+    // Auto-link "Added a new ..." or "New Unique item / New ... Skill / Reworked Unique item: <Name>."
     const addedMatch = seg.text.match(
-      /^(Added a new (Unique|Skill|Lineage Support Gem|Support Gem):\s+)([A-Z][A-Za-z0-9'’\- ]+?)(\.?)$/,
+      /^((?:Added a new|New|Reworked)\s+(?:Unique(?:\s+item)?|[A-Za-z ]*Skill|Lineage Support Gem|Support Gem):\s+)([A-Z][A-Za-z0-9'’\- ]+?)(\.?)$/,
     );
     if (addedMatch && i === 0 && segments.length === 1) {
-      const [, prefix, entityType, name, dot] = addedMatch;
-      const kind = entityType === "Unique" ? "unique" : "gem";
+      const [, prefix, name, dot] = addedMatch;
+      const kind = /Unique/i.test(prefix) ? "unique" : "gem";
       result.push({ type: "text", text: prefix.trimEnd() });
       result.push({ type: "link", text: name, href: poe2dbSlugUrl(name), kind });
       if (dot) result.push({ type: "text", text: dot });
@@ -108,6 +108,55 @@ function autoLinkAddedOrSubject(segments, categoryId) {
     result.push(seg);
   }
   return result;
+}
+
+function splitPreviouslySegments(segments, diffs) {
+  const out = [];
+  let runningText = "";
+  const prevRe = /\((previously\s+[^)]+)\)/gi;
+
+  for (const seg of segments) {
+    if (seg.type !== "text" || !/\(previously\s+/i.test(seg.text)) {
+      out.push(seg);
+      runningText += ` ${seg.text}`;
+      continue;
+    }
+
+    let cursor = 0;
+    let m;
+    prevRe.lastIndex = 0;
+    while ((m = prevRe.exec(seg.text)) !== null) {
+      const before = seg.text.slice(cursor, m.index).trim();
+      if (before) {
+        out.push({ type: "text", text: before });
+        runningText += ` ${before}`;
+      }
+      const prevPhrase = m[1].trim();
+      const prevVal = prevPhrase.replace(/^previously\s+/i, "").trim();
+      out.push({ type: "was", text: prevPhrase });
+
+      const contextText = `${runningText.slice(-160)} (${prevPhrase})`.trim();
+      const numMatch = runningText
+        .slice(-140)
+        .match(/([+-]?\d+(?:\.\d+)?(?:\s*[–—-]\s*[+-]?\d+(?:\.\d+)?)?%?)(?!.*\d)/);
+      diffs.push({
+        next: numMatch ? numMatch[1] : runningText.slice(-30).trim(),
+        prev: prevVal,
+        context: contextText,
+      });
+
+      runningText += ` (${prevPhrase})`;
+      cursor = m.index + m[0].length;
+    }
+
+    const tail = seg.text.slice(cursor).trim();
+    if (tail) {
+      out.push({ type: "text", text: tail });
+      runningText += ` ${tail}`;
+    }
+  }
+
+  return out;
 }
 
 function parseSegmentsAndDiffs(innerHtml, categoryId) {
@@ -176,7 +225,8 @@ function parseSegmentsAndDiffs(innerHtml, categoryId) {
     if (tail) segments.push({ type: "text", text: tail });
   }
 
-  const enrichedSegments = autoLinkAddedOrSubject(segments, categoryId);
+  const withPrev = splitPreviouslySegments(segments, diffs);
+  const enrichedSegments = autoLinkAddedOrSubject(withPrev, categoryId);
   const plainText = enrichedSegments
     .map((s) => s.text)
     .join(" ")
@@ -305,7 +355,7 @@ export function parsePoe2dbPatchNotes(html, sourceUrl = "https://poe2db.tw/Versi
     title,
     sourceUrl,
     disclaimer:
-      "Translated from the Tencent (China) patch notes via poe2db.tw. Names new in 1.0 may differ from GGG's final English wording. Impact tags (Buff / Nerf / Added / Removed / Changed) are automatically qualified from the text and balance diffs.",
+      "Official Path of Exile 2 Version 1.0.0 patch notes sourced via poe2db.tw. Impact tags (Buff / Nerf / Added / Removed / Changed) are automatically qualified from the text and balance diffs.",
     categories,
   };
 }
