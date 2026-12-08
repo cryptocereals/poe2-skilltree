@@ -1,8 +1,7 @@
 import type { ImpactType } from "../patchNotes/types";
 
-export type BuildVerdict = "new-1.0" | "buffed" | "nerf" | "nerfed" | "removed" | "reworked";
-export type BuildVerdictKey = "new-1.0" | "buffed" | "nerfed" | "removed" | "reworked";
-export type BuildEra = "all" | "1.0" | "legacy";
+export type BuildVerdictKey = "new-1.0" | "buffed" | "nerfed" | "removed" | "reworked" | "theorycraft";
+export type BuildEra = "all" | "1.0" | "legacy" | "theorycraft";
 
 export interface BuildPatchImpact {
   id: string;
@@ -17,15 +16,16 @@ export interface Poe2BuildEntry {
   author: string;
   updated: string;
   patch: string;
-  era: "1.0" | "legacy";
+  era: "1.0" | "legacy" | "theorycraft";
   className: string;
   ascendancy: string;
   role: string;
   favorites: string;
-  url: string;
+  url?: string;
   skills: string[];
   verdict: BuildVerdictKey;
   verdictReason: string;
+  improvements?: string[];
   patchImpacts: BuildPatchImpact[];
 }
 

@@ -29,6 +29,11 @@ export const VERDICT_META: Record<
     shortLabel: "Reworked",
     description: "Mixed buffs & nerfs or major mechanical rework in 1.0.0",
   },
+  theorycraft: {
+    label: "Theorycraft",
+    shortLabel: "Theory",
+    description: "Original 1.0.0 build crafted around unused uniques, skills, supports & ascendancies",
+  },
 };
 
 export function VerdictIcon({ verdict }: { verdict: BuildVerdictKey }) {
@@ -61,6 +66,12 @@ export function VerdictIcon({ verdict }: { verdict: BuildVerdictKey }) {
       return (
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 6h10m0 0-2.5-2.5M13 10H3m0 0 2.5 2.5" />
+        </svg>
+      );
+    case "theorycraft":
+      return (
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2Z" />
         </svg>
       );
   }

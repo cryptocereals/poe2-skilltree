@@ -10,6 +10,7 @@ const ERA_OPTIONS: readonly { id: BuildEra; label: string }[] = [
   { id: "all", label: "All Builds" },
   { id: "1.0", label: "1.0 Updated" },
   { id: "legacy", label: "0.5.5 / 0.5 Analysis" },
+  { id: "theorycraft", label: "Theorycrafting" },
 ];
 
 export default function BuildsWorkspace({

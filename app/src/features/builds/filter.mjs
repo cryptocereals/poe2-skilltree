@@ -4,10 +4,19 @@ export const VERDICT_ORDER = Object.freeze([
   "nerfed",
   "removed",
   "reworked",
+  "theorycraft",
 ]);
 
 export function countBuildVerdicts(builds) {
-  const counts = { "new-1.0": 0, buffed: 0, nerfed: 0, removed: 0, reworked: 0, total: 0 };
+  const counts = {
+    "new-1.0": 0,
+    buffed: 0,
+    nerfed: 0,
+    removed: 0,
+    reworked: 0,
+    theorycraft: 0,
+    total: 0,
+  };
   for (const build of builds) {
     if (build.verdict in counts) counts[build.verdict] += 1;
     counts.total += 1;
@@ -41,6 +50,7 @@ export function filterBuilds(
       build.patch,
       build.verdictReason,
       ...(build.skills || []),
+      ...(build.improvements || []),
       ...(build.patchImpacts || []).map((p) => p.text),
     ]
       .join(" ")

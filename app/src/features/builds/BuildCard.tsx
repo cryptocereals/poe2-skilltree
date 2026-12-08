@@ -29,22 +29,30 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
           <span className="bd-role-pill">{build.role}</span>
         </div>
 
-        <a
-          className="bd-link"
-          href={build.url}
-          target="_blank"
-          rel="noreferrer"
-          title="Open build guide on Mobalytics"
-        >
-          <span>Guide</span>
-          <ExternalLinkIcon />
-        </a>
+        {build.url ? (
+          <a
+            className="bd-link"
+            href={build.url}
+            target="_blank"
+            rel="noreferrer"
+            title="Open build guide on Mobalytics"
+          >
+            <span>Guide</span>
+            <ExternalLinkIcon />
+          </a>
+        ) : (
+          <span className="bd-origin-badge">1.0 Original</span>
+        )}
       </div>
 
       <h2 className="bd-card__title">
-        <a href={build.url} target="_blank" rel="noreferrer">
-          {build.title}
-        </a>
+        {build.url ? (
+          <a href={build.url} target="_blank" rel="noreferrer">
+            {build.title}
+          </a>
+        ) : (
+          <span>{build.title}</span>
+        )}
       </h2>
 
       <p className="bd-card__meta">
@@ -53,6 +61,19 @@ export default function BuildCard({ build }: { build: Poe2BuildEntry }) {
       </p>
 
       <p className="bd-card__reason">{build.verdictReason}</p>
+
+      {build.improvements && build.improvements.length > 0 && (
+        <div className="bd-improvements">
+          <span className="bd-improvements__label">
+            {build.era === "theorycraft" ? "Core 1.0.0 Synergies & Gear" : "1.0.0 Upgrade Ideas"}
+          </span>
+          <ul className="bd-improvements__list">
+            {build.improvements.map((tip, idx) => (
+              <li key={idx}>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="bd-skills">
         {build.skills.map((skill) => (

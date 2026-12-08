@@ -29,7 +29,23 @@ const SAMPLE = [
     skills: ["Gore Spike"],
     verdict: "removed",
     verdictReason: "Gore Spike removed.",
+    improvements: ["Rebuild around Exsanguinate."],
     patchImpacts: [{ id: "pn-2", category: "Ascendancy", impact: "remove", text: "Removed Gore Spike" }],
+  },
+  {
+    id: "tc-cyclone",
+    title: "Cyclone & Worldcutter Master at Arms",
+    author: "Theorycraft · 1.0.0",
+    patch: "1.0",
+    era: "theorycraft",
+    className: "Duelist",
+    ascendancy: "Master at Arms",
+    role: "Theorycraft · Mapper",
+    skills: ["Cyclone", "Worldcutter"],
+    verdict: "theorycraft",
+    verdictReason: "Unused 1.0 Duelist skills.",
+    improvements: ["Use Hiltless and Brutality II."],
+    patchImpacts: [{ id: "pn-3", category: "New Class: The Duelist", impact: "add", text: "New Skill: Cyclone." }],
   },
 ];
 
@@ -40,14 +56,17 @@ test("counts verdicts and lists sorted build classes", () => {
     nerfed: 0,
     removed: 1,
     reworked: 0,
-    total: 2,
+    theorycraft: 1,
+    total: 3,
   });
-  assert.deepEqual(getBuildClasses(SAMPLE), ["Shadow", "Witch"]);
+  assert.deepEqual(getBuildClasses(SAMPLE), ["Duelist", "Shadow", "Witch"]);
 });
 
-test("filters builds by era, verdict, class, and query", () => {
+test("filters builds by era, verdict, class, and query including improvements", () => {
   assert.equal(filterBuilds(SAMPLE, { era: "1.0" }).length, 1);
+  assert.equal(filterBuilds(SAMPLE, { era: "theorycraft" })[0].id, "tc-cyclone");
   assert.equal(filterBuilds(SAMPLE, { verdicts: new Set(["removed"]) })[0].id, "blood-mage");
   assert.equal(filterBuilds(SAMPLE, { className: "Witch" })[0].id, "blood-mage");
   assert.equal(filterBuilds(SAMPLE, { query: "gore spike" })[0].id, "blood-mage");
+  assert.equal(filterBuilds(SAMPLE, { query: "hiltless" })[0].id, "tc-cyclone");
 });
