@@ -1,5 +1,6 @@
 import type {
   RawData,
+  RawEdge,
   RawNode,
   ParsedTree,
   TreeNode,
@@ -175,9 +176,28 @@ export async function loadTree(version: string, onProgress?: ProgressFn): Promis
   });
 
   // Build edges with arc geometry where the connection follows an orbit.
+  // PoE 2 1.0.0 omits the top-level `edges` array and stores adjacency directly
+  // on each node via `connections` (carrying orbit metadata), `out`, and `in`.
+  const rawEdges: RawEdge[] = Array.isArray(raw.edges) ? raw.edges : [];
+  if (!Array.isArray(raw.edges)) {
+    for (const [key, n] of Object.entries(raw.nodes)) {
+      if (Array.isArray(n.connections)) {
+        for (const c of n.connections) {
+          rawEdges.push({ from: key, to: c.to, orbit: c.orbit, orbitX: c.orbitX, orbitY: c.orbitY });
+        }
+      }
+      if (Array.isArray(n.out)) {
+        for (const to of n.out) rawEdges.push({ from: key, to });
+      }
+      if (Array.isArray(n.in)) {
+        for (const from of n.in) rawEdges.push({ from, to: key });
+      }
+    }
+  }
+
   const edges: TreeEdge[] = [];
   const seen = new Set<string>();
-  for (const e of raw.edges) {
+  for (const e of rawEdges) {
     const fromKey = String(e.from);
     const toKey = String(e.to);
     const a = nodes.get(fromKey);

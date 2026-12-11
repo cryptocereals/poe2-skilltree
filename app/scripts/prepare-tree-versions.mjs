@@ -70,6 +70,19 @@ function log(logger, level, message) {
   if (typeof method === "function") method.call(logger, message);
 }
 
+function hasNodeAdjacency(nodes) {
+  for (const node of Object.values(nodes)) {
+    if (
+      node &&
+      typeof node === "object" &&
+      (Array.isArray(node.connections) || Array.isArray(node.out) || Array.isArray(node.in))
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function validateTreeData(contents, source) {
   let data;
   try {
@@ -78,6 +91,8 @@ function validateTreeData(contents, source) {
     throw new Error(`Invalid JSON in ${source}: ${error.message}`, { cause: error });
   }
 
+  const hasEdges = Array.isArray(data?.edges) || (data?.nodes && hasNodeAdjacency(data.nodes));
+
   if (
     !data ||
     typeof data !== "object" ||
@@ -85,7 +100,7 @@ function validateTreeData(contents, source) {
     typeof data.nodes !== "object" ||
     Array.isArray(data.nodes) ||
     !Array.isArray(data.classes) ||
-    !Array.isArray(data.edges)
+    !hasEdges
   ) {
     throw new Error(`Unsupported skill-tree data in ${source}.`);
   }

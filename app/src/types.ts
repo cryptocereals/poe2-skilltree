@@ -1,5 +1,12 @@
 // Shapes mirrored from the exported data.json (only the fields we use).
 
+export interface RawNodeConnection {
+  to: number | string;
+  orbit?: number;
+  orbitX?: number;
+  orbitY?: number;
+}
+
 export interface RawNode {
   id?: string;
   skill?: number;
@@ -23,6 +30,7 @@ export interface RawNode {
   y?: number;
   in?: string[];
   out?: string[];
+  connections?: RawNodeConnection[];
   edges?: number[];
   grantedStrength?: number;
   grantedDexterity?: number;
@@ -85,7 +93,7 @@ export interface RawData {
   classes: ClassInfo[];
   groups: Record<string, RawGroup>;
   nodes: Record<string, RawNode>;
-  edges: RawEdge[];
+  edges?: RawEdge[];
   jewelSlots: (number | string)[];
   skillOverrides?: Record<string, SkillOverride | SkillOverride[]>;
   min_x: number;

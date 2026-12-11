@@ -155,3 +155,34 @@ test("keeps a usable current tree when legacy git history is unavailable", async
   assert.equal(manifest.defaultCompareVersion, null);
   assert.deepEqual(manifest.versions, [{ id: "current", label: "Current" }]);
 });
+
+test("accepts 1.0.0 skill-tree exports that store adjacency on nodes instead of top-level edges", async (t) => {
+  const workspace = await makeWorkspace(t);
+  const v1Tree = JSON.stringify({
+    tree: "1.0.0",
+    classes: [],
+    groups: {},
+    nodes: {
+      "1": { id: "n1", x: 0, y: 0, out: ["2"], connections: [{ to: "2", orbit: 1, orbitX: 0, orbitY: 10 }] },
+      "2": { id: "n2", x: 10, y: 0, in: ["1"] },
+    },
+    jewelSlots: [],
+    min_x: 0,
+    min_y: 0,
+    max_x: 10,
+    max_y: 10,
+  });
+  await writeFile(join(workspace.root, "data.json"), v1Tree, "utf8");
+  await writeFile(join(workspace.archiveDirectory, "1.0.0.json"), v1Tree, "utf8");
+
+  const manifest = prepareTreeVersions({
+    ...workspace,
+    execFileSyncImpl: () => Buffer.from(treeData("legacy")),
+    logger: makeLogger(),
+  });
+
+  assert.deepEqual(
+    manifest.versions.map(({ id }) => id),
+    ["current", "1.0.0", "0.4"],
+  );
+});
