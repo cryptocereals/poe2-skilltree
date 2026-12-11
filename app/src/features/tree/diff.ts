@@ -1,6 +1,7 @@
 import type { ParsedTree, VersionDiff } from "../../types";
 import { cleanStat } from "../../lib/text";
 import {
+  applyClassOverrideDiffs,
   computeNodeDiff,
   DIFF_COLORS,
 } from "../sharedTree/nodeDiff.mjs";
@@ -22,51 +23,20 @@ export function computeDiff(prev: ParsedTree, next: ParsedTree): VersionDiff {
     isMeaningfulName: isReal,
     statsAreEqual: sameStats,
   });
-  const { byKey, counts } = result;
 
-  const classIdx = new Set<number>([
-    ...prev.classOverrides.keys(),
-    ...next.classOverrides.keys(),
-  ]);
-  for (const classIndex of classIdx) {
-    const previousOverrides = prev.classOverrides.get(classIndex);
-    const nextOverrides = next.classOverrides.get(classIndex);
-    const keys = new Set<string>([
-      ...(previousOverrides ? previousOverrides.keys() : []),
-      ...(nextOverrides ? nextOverrides.keys() : []),
-    ]);
-
-    for (const key of keys) {
-      if (byKey.has(key)) continue;
-      const previous = previousOverrides?.get(key);
-      const nextOverride = nextOverrides?.get(key);
-      const oldName = previous?.name ?? "";
-      const newName = nextOverride?.name ?? "";
-      const oldStats = previous?.stats ?? [];
-      const newStats = nextOverride?.stats ?? [];
-      const statsChanged = !sameStats(oldStats, newStats);
-      if (!statsChanged && oldName === newName) continue;
-
-      if (statsChanged) {
-        byKey.set(key, {
-          status: "stats",
-          oldName,
-          newName,
-          oldStats,
-          newStats,
-        });
-        counts.stats += 1;
-      } else {
-        byKey.set(key, { status: "renamed", oldName, newName });
-        counts.renamed += 1;
-      }
-    }
-  }
+  applyClassOverrideDiffs(
+    result,
+    prev.nodes,
+    next.nodes,
+    prev.classOverrides,
+    next.classOverrides,
+    { statsAreEqual: sameStats },
+  );
 
   return {
-    byKey,
+    byKey: result.byKey,
     removed: result.removed,
     moved: result.moved,
-    counts,
+    counts: result.counts,
   };
 }

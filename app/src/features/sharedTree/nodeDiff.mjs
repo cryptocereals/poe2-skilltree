@@ -106,3 +106,62 @@ export function computeNodeDiff(previousNodes, nextNodes, options = {}) {
   counts.moved = moved.length;
   return { byKey, removed, moved, counts };
 }
+
+/**
+ * Diff class-specific start-node overrides against the effective previous/next
+ * node (falling back to the base node when a class has no explicit override on
+ * one side), so newly added explicit overrides with identical stats are not
+ * falsely reported as changed.
+ */
+export function applyClassOverrideDiffs(
+  result,
+  previousNodes,
+  nextNodes,
+  previousClassOverrides,
+  nextClassOverrides,
+  options = {},
+) {
+  const statsAreEqual = options.statsAreEqual ?? sameStats;
+  const { byKey, counts } = result;
+  const classIndices = new Set([
+    ...previousClassOverrides.keys(),
+    ...nextClassOverrides.keys(),
+  ]);
+
+  for (const classIndex of classIndices) {
+    const previousOverrides = previousClassOverrides.get(classIndex);
+    const nextOverrides = nextClassOverrides.get(classIndex);
+    const keys = new Set([
+      ...(previousOverrides ? previousOverrides.keys() : []),
+      ...(nextOverrides ? nextOverrides.keys() : []),
+    ]);
+
+    for (const key of keys) {
+      if (byKey.has(key)) continue;
+      const previous = previousOverrides?.get(key) ?? previousNodes.get(key);
+      const nextOverride = nextOverrides?.get(key) ?? nextNodes.get(key);
+      const oldName = previous?.name ?? "";
+      const newName = nextOverride?.name ?? "";
+      const oldStats = previous?.stats ?? [];
+      const newStats = nextOverride?.stats ?? [];
+      const statsChanged = !statsAreEqual(oldStats, newStats);
+      if (!statsChanged && oldName === newName) continue;
+
+      if (statsChanged) {
+        byKey.set(key, {
+          status: "stats",
+          oldName,
+          newName,
+          oldStats,
+          newStats,
+        });
+        counts.stats += 1;
+      } else {
+        byKey.set(key, { status: "renamed", oldName, newName });
+        counts.renamed += 1;
+      }
+    }
+  }
+
+  return result;
+}

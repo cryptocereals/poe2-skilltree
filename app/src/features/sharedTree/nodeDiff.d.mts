@@ -46,4 +46,18 @@ export function computeNodeDiff<Kind extends string>(
   options?: NodeDiffOptions,
 ): TreeVersionDiff<Kind>;
 
+export interface ComparableNodeOverride {
+  name: string;
+  stats: string[];
+}
+
+export function applyClassOverrideDiffs<Kind extends string>(
+  result: TreeVersionDiff<Kind>,
+  previousNodes: ReadonlyMap<string, ComparableTreeNode<Kind>>,
+  nextNodes: ReadonlyMap<string, ComparableTreeNode<Kind>>,
+  previousClassOverrides: ReadonlyMap<number, ReadonlyMap<string, ComparableNodeOverride>>,
+  nextClassOverrides: ReadonlyMap<number, ReadonlyMap<string, ComparableNodeOverride>>,
+  options?: Pick<NodeDiffOptions, "statsAreEqual">,
+): TreeVersionDiff<Kind>;
+
 export const DIFF_COLORS: Readonly<Record<TreeDiffStatus, string>>;

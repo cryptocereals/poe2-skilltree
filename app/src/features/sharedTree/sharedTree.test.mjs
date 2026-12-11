@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { computeNodeDiff } from "./nodeDiff.mjs";
+import { applyClassOverrideDiffs, computeNodeDiff } from "./nodeDiff.mjs";
 import { getHoverTransition } from "./hoverState.mjs";
 import { getTooltipPosition } from "./tooltipPosition.mjs";
 import { createVersionRequestGate } from "./versionRequest.mjs";
@@ -64,6 +64,42 @@ test("shared diff reports added, removed, renamed, stat, and moved nodes", () =>
     moved: 1,
   });
   assert.equal(diff.byKey.has("placeholder"), false);
+});
+
+test("class override diff falls back to base node so identical overrides are not marked changed", () => {
+  const previousNodes = new Map([
+    ["11916", node("11916", { name: "Life Regeneration", stats: ["Regenerate 0.2% of maximum Life per second"] })],
+    ["20000", node("20000", { name: "Damage", stats: ["10% increased Attack Damage"] })],
+    ["30000", node("30000", { name: "Armour", stats: ["15% increased Armour"] })],
+  ]);
+  const nextNodes = new Map([
+    ["11916", node("11916", { name: "Life Regeneration", stats: ["Regenerate 0.2% of maximum Life per second"] })],
+    ["20000", node("20000", { name: "Damage", stats: ["10% increased Attack Damage"] })],
+    ["30000", node("30000", { name: "Armour", stats: ["15% increased Armour"] })],
+  ]);
+
+  const previousOverrides = new Map([
+    [1, new Map([["30000", { name: "Armour", stats: ["15% increased Armour"] }]])],
+  ]);
+  const nextOverrides = new Map([
+    [
+      1,
+      new Map([
+        ["11916", { name: "Life Regeneration", stats: ["Regenerate 0.2% of maximum Life per second"] }],
+        ["20000", { name: "Projectile Damage", stats: ["12% increased Projectile Damage"] }],
+      ]),
+    ],
+  ]);
+
+  const diff = computeNodeDiff(previousNodes, nextNodes);
+  applyClassOverrideDiffs(diff, previousNodes, nextNodes, previousOverrides, nextOverrides);
+
+  assert.equal(diff.byKey.has("11916"), false);
+  assert.equal(diff.byKey.has("30000"), false);
+  assert.equal(diff.byKey.get("20000").status, "stats");
+  assert.deepEqual(diff.byKey.get("20000").oldStats, ["10% increased Attack Damage"]);
+  assert.deepEqual(diff.byKey.get("20000").newStats, ["12% increased Projectile Damage"]);
+  assert.equal(diff.counts.stats, 1);
 });
 
 test("shared tooltip positioning stays inside an offset canvas container", () => {
