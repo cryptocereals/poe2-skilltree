@@ -10,6 +10,7 @@ interface Props {
   diff: VersionDiff | null;
   diffOn: boolean;
   overrides: Map<string, NodeOverride> | null;
+  variantChoices: Map<string, number>;
   className?: string;
   notes: Record<string, string>;
 }
@@ -20,7 +21,7 @@ interface Props {
  * not on every pixel of movement.
  */
 const HoverLayer = forwardRef<HoverHandle, Props>(function HoverLayer(
-  { diff, diffOn, overrides, className, notes },
+  { diff, diffOn, overrides, variantChoices, className, notes },
   ref
 ) {
   const [h, setH] = useState<{ node: TreeNode; x: number; y: number } | null>(null);
@@ -48,6 +49,7 @@ const HoverLayer = forwardRef<HoverHandle, Props>(function HoverLayer(
       diff={diff?.byKey.get(h.node.key)}
       diffOn={diffOn}
       override={overrides?.get(h.node.key)}
+      selectedVariantEffect={variantChoices.get(h.node.key)}
       className={className}
       note={notes[h.node.key]}
     />

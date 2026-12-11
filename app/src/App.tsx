@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Camera } from "./lib/camera";
 import { loadAtlases, type AtlasSet } from "./features/tree/canvas/atlas";
-import { buildReducer, initialBuild, ASC_BUDGET, SWAP_MAX, SWAP_MAX_MASTER, WEAPON_MASTER_KEY, type Tag } from "./lib/buildState";
+import { buildReducer, initialBuild, previewAllocation, ASC_BUDGET, SWAP_MAX, SWAP_MAX_MASTER, WEAPON_MASTER_KEY, type Tag } from "./lib/buildState";
 import type { TreeNode } from "./types";
 import TreeCanvas from "./features/tree/components/TreeCanvas";
 import SearchPanel from "./features/tree/components/SearchPanel";
@@ -11,6 +11,7 @@ import StatsPanel from "./components/StatsPanel";
 import BuildPanel from "./components/BuildPanel";
 import Controls from "./components/Controls";
 import HoverLayer, { type HoverHandle } from "./features/tree/components/HoverLayer";
+import VariantPickerModal from "./features/tree/components/VariantPickerModal";
 import PlannerWizard from "./components/PlannerWizard";
 import NotesPanel from "./components/NotesPanel";
 import DetailsStep from "./components/steps/DetailsStep";
@@ -72,6 +73,8 @@ export default function App() {
 
   // PoB import modal
   const [pobModalOpen, setPobModalOpen] = useState(false);
+  // Multi-choice variant picker modal (1.0 ascendancy multi-choice nodes)
+  const [variantPickerKey, setVariantPickerKey] = useState<string | null>(null);
 
   // planner mode (build wizard)
   const [planner, setPlanner] = useState(false);
@@ -80,7 +83,7 @@ export default function App() {
 
   // all selection + build-planner state in one reducer
   const [build, dispatch] = useReducer(buildReducer, initialBuild);
-  const { selectedClass, selectedAsc, mode, alloc, ascAlloc, baseBudget } = build;
+  const { selectedClass, selectedAsc, mode, alloc, ascAlloc, variantChoices, baseBudget } = build;
   const {
     doc,
     setDoc,
@@ -156,9 +159,29 @@ export default function App() {
         setFocusKey(node.key);
         return;
       }
+      if (node.variantEffects && node.variantEffects.length > 0) {
+        setVariantPickerKey(node.key);
+        return;
+      }
       dispatch({ type: "clickNode", node, tree: t });
     },
     [tree, selectedClass, selectedAsc, selectAsc, planner, step, alloc, ascAlloc]
+  );
+
+  const handleSelectVariant = useCallback(
+    (node: TreeNode, effect: number) => {
+      if (!tree) return;
+      dispatch({ type: "selectVariant", node, effect, tree });
+    },
+    [tree],
+  );
+
+  const handleDeallocateVariantNode = useCallback(
+    (node: TreeNode) => {
+      if (!tree) return;
+      dispatch({ type: "clickNode", node, tree });
+    },
+    [tree],
   );
 
   const setMode = useCallback((m: Tag) => dispatch({ type: "setMode", mode: m }), []);
@@ -173,6 +196,10 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (variantPickerKey) {
+          setVariantPickerKey(null);
+          return;
+        }
         setQuery("");
         setFocusKey(null);
         // In planner mode, never wipe the class/allocations — the user manages
@@ -184,7 +211,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [planner]);
+  }, [planner, variantPickerKey]);
 
   // ---- planner ----
   const enterPlanner = useCallback(() => {
@@ -429,6 +456,7 @@ export default function App() {
               tree={tree}
               alloc={alloc}
               ascAlloc={ascAlloc}
+              variantChoices={variantChoices}
               selectedClass={selectedClass}
             />
           </div>
@@ -471,11 +499,26 @@ export default function App() {
         onFile={onImport}
       />
 
+      <VariantPickerModal
+        node={variantPickerKey ? tree.nodes.get(variantPickerKey) ?? null : null}
+        allocated={variantPickerKey ? alloc.has(variantPickerKey) || ascAlloc.has(variantPickerKey) : false}
+        selectedEffect={variantPickerKey ? variantChoices.get(variantPickerKey) : undefined}
+        canAllocate={
+          variantPickerKey && tree.nodes.get(variantPickerKey)
+            ? previewAllocation(tree, build, tree.nodes.get(variantPickerKey)!) != null
+            : false
+        }
+        onSelect={handleSelectVariant}
+        onDeallocate={handleDeallocateVariantNode}
+        onClose={() => setVariantPickerKey(null)}
+      />
+
       <HoverLayer
         ref={hoverRef}
         diff={diff}
         diffOn={diffOn}
         overrides={activeOverrides}
+        variantChoices={variantChoices}
         className={className}
         notes={doc.notes}
       />

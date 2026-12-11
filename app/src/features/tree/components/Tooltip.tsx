@@ -11,6 +11,7 @@ interface Props {
   diff: DiffEntry | undefined;
   diffOn: boolean;
   override?: NodeOverride;
+  selectedVariantEffect?: number;
   className?: string;
   note?: string;
 }
@@ -23,7 +24,17 @@ const DIFF_LABEL: Record<string, string> = {
   moved: "Moved",
 };
 
-export default function Tooltip({ node, x, y, diff, diffOn, override, className, note }: Props) {
+export default function Tooltip({
+  node,
+  x,
+  y,
+  diff,
+  diffOn,
+  override,
+  selectedVariantEffect,
+  className,
+  note,
+}: Props) {
   const kindClass =
     node.kind === "keystone" ? "k-keystone" : node.kind.includes("otable") ? "k-notable" : "";
   const showDiff = diffOn && diff && diff.status !== "removed";
@@ -51,6 +62,36 @@ export default function Tooltip({ node, x, y, diff, diffOn, override, className,
       {node.stats.length === 0 && node.kind === "mastery" && (
         <div className="tooltip__stat" style={{ color: "var(--ink-faint)" }}>
           Mastery — grants a choice of bonuses.
+        </div>
+      )}
+      {node.variantEffects && node.variantEffects.length > 0 && (
+        <div className="tooltip__variants">
+          <div className="tooltip__variants-title">
+            {selectedVariantEffect != null ? "Selected Option (click to change)" : "Click to choose 1 option"}
+          </div>
+          {node.variantEffects.map((variant, idx) => {
+            const active = selectedVariantEffect === variant.effect;
+            return (
+              <div
+                key={variant.effect}
+                className={`tooltip__variant${active ? " tooltip__variant--active" : ""}`}
+              >
+                <div className="tooltip__variant-name">
+                  {variant.label || `Option ${idx + 1}`}
+                  {active ? " ✓" : ""}
+                </div>
+                {variant.stats.map((s, si) =>
+                  cleanStat(s)
+                    .split("\n")
+                    .map((line, li) => (
+                      <div className="tooltip__variant-stat" key={`${si}-${li}`}>
+                        {line}
+                      </div>
+                    )),
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
       {node.flavourText.length > 0 && (

@@ -7,6 +7,22 @@ export interface RawNodeConnection {
   orbitY?: number;
 }
 
+export interface RawVariantEffect {
+  effect: number;
+  name?: string;
+  stats?: string[];
+  grantedSkill?: {
+    baseType?: string;
+    typeLine?: string;
+  };
+}
+
+export interface VariantEffect {
+  effect: number;
+  label?: string;
+  stats: string[];
+}
+
 export interface RawNode {
   id?: string;
   skill?: number;
@@ -19,6 +35,8 @@ export interface RawNode {
   isAscendancyStart?: boolean;
   isMultipleChoiceOption?: boolean;
   multipleChoiceParent?: number | string;
+  isMultipleChoiceVariant?: boolean;
+  variantEffects?: RawVariantEffect[];
   ascendancyId?: string;
   classStartIndex?: number[];
   stats?: string[];
@@ -130,6 +148,8 @@ export interface TreeNode {
   // ascendancy "pick one" sub-node: free (no point cost), mutually exclusive
   mcOption?: boolean;
   mcParent?: string;
+  // 1.0 multi-choice variant list on a single node (e.g. Master at Arms, Pathfinder)
+  variantEffects?: VariantEffect[];
   // node is hidden until all listed node keys are allocated
   unlockConstraint?: string[];
 }

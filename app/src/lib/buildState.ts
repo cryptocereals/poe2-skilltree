@@ -18,6 +18,7 @@ export interface BuildState {
   mode: Tag; // brush: which layer new allocations belong to
   alloc: Map<string, Tag>; // main-tree allocations -> weapon tag
   ascAlloc: Set<string>;
+  variantChoices: Map<string, number>; // node key -> chosen variantEffects[].effect
   baseBudget: number;
 }
 
@@ -27,6 +28,7 @@ export const initialBuild: BuildState = {
   mode: 0,
   alloc: new Map(),
   ascAlloc: new Set(),
+  variantChoices: new Map(),
   baseBudget: 125,
 };
 
@@ -34,6 +36,7 @@ export type BuildAction =
   | { type: "selectClass"; idx: number | null }
   | { type: "selectAsc"; id: string | null }
   | { type: "clickNode"; node: TreeNode; tree: ParsedTree }
+  | { type: "selectVariant"; node: TreeNode; effect: number; tree: ParsedTree }
   | { type: "setMode"; mode: Tag }
   | { type: "setBudget"; n: number }
   | { type: "clear" }
@@ -43,6 +46,7 @@ export type BuildAction =
     selectedAsc: string | null;
     alloc: Map<string, Tag>;
     ascAlloc: Set<string>;
+    variantChoices?: Map<string, number>;
   };
 
 const tagCount = (alloc: Map<string, Tag>, tag: Tag) => {
@@ -120,18 +124,46 @@ export function previewAllocation(
   return { keys: path, tag: m };
 }
 
+function pruneVariantChoices(
+  choices: Map<string, number>,
+  alloc: Map<string, Tag>,
+  ascAlloc: Set<string>,
+): Map<string, number> {
+  if (choices.size === 0) return choices;
+  let changed = false;
+  const next = new Map<string, number>();
+  for (const [k, effect] of choices) {
+    if (alloc.has(k) || ascAlloc.has(k)) next.set(k, effect);
+    else changed = true;
+  }
+  return changed ? next : choices;
+}
+
 export function buildReducer(s: BuildState, a: BuildAction): BuildState {
   switch (a.type) {
     case "selectClass":
-      return { ...s, selectedClass: a.idx, selectedAsc: null, mode: 0, alloc: new Map(), ascAlloc: new Set() };
+      return {
+        ...s,
+        selectedClass: a.idx,
+        selectedAsc: null,
+        mode: 0,
+        alloc: new Map(),
+        ascAlloc: new Set(),
+        variantChoices: new Map(),
+      };
     case "selectAsc":
-      return { ...s, selectedAsc: a.id, ascAlloc: new Set() };
+      return {
+        ...s,
+        selectedAsc: a.id,
+        ascAlloc: new Set(),
+        variantChoices: pruneVariantChoices(s.variantChoices, s.alloc, new Set()),
+      };
     case "setMode":
       return { ...s, mode: a.mode };
     case "setBudget":
       return { ...s, baseBudget: a.n };
     case "clear":
-      return { ...s, alloc: new Map(), ascAlloc: new Set() };
+      return { ...s, alloc: new Map(), ascAlloc: new Set(), variantChoices: new Map() };
     case "load":
       return {
         ...s,
@@ -140,7 +172,54 @@ export function buildReducer(s: BuildState, a: BuildAction): BuildState {
         mode: 0,
         alloc: a.alloc,
         ascAlloc: a.ascAlloc,
+        variantChoices: a.variantChoices ? new Map(a.variantChoices) : new Map(),
       };
+    case "selectVariant": {
+      const { node, effect, tree } = a;
+      if (!node.variantEffects?.some((v) => v.effect === effect)) return s;
+
+      let nextAscAlloc = s.ascAlloc;
+      let nextAlloc = s.alloc;
+
+      if (node.ascendancyId) {
+        const ascId = node.ascendancyId;
+        if (s.selectedAsc !== ascId) return s;
+        if (!s.ascAlloc.has(node.key)) {
+          const start = tree.ascStart.get(ascId);
+          if (!start || node.key === start.key) return s;
+          const sources = new Set<string>([start.key, ...s.ascAlloc]);
+          const path = pathFrom(
+            tree.adjacency,
+            sources,
+            node.key,
+            (k) => tree.nodes.get(k)?.ascendancyId === ascId,
+          );
+          if (!path) return s;
+          const addCost = path.reduce((n, k) => n + (tree.nodes.get(k)?.mcOption ? 0 : 1), 0);
+          if (ascPoints(s.ascAlloc, tree) + addCost > ASC_BUDGET) return s;
+          nextAscAlloc = new Set(s.ascAlloc);
+          path.forEach((k) => nextAscAlloc.add(k));
+        }
+      } else {
+        if (!s.alloc.has(node.key)) {
+          const sk = s.selectedClass != null ? tree.classStart.get(s.selectedClass)?.key ?? null : null;
+          if (!sk || node.key === sk) return s;
+          const preview = previewAllocation(tree, s, node);
+          if (!preview) return s;
+          nextAlloc = new Map(s.alloc);
+          preview.keys.forEach((k) => nextAlloc.set(k, preview.tag));
+        }
+      }
+
+      const nextChoices = new Map(s.variantChoices);
+      nextChoices.set(node.key, effect);
+      return {
+        ...s,
+        alloc: nextAlloc,
+        ascAlloc: nextAscAlloc,
+        variantChoices: nextChoices,
+      };
+    }
     case "clickNode": {
       const { node, tree } = a;
       const adj = tree.adjacency;
@@ -148,14 +227,26 @@ export function buildReducer(s: BuildState, a: BuildAction): BuildState {
       // Ascendancy node → single-layer allocation within selected ascendancy.
       if (node.ascendancyId) {
         const ascId = node.ascendancyId;
-        if (s.selectedAsc !== ascId) return { ...s, selectedAsc: ascId, ascAlloc: new Set() };
+        if (s.selectedAsc !== ascId) {
+          return {
+            ...s,
+            selectedAsc: ascId,
+            ascAlloc: new Set(),
+            variantChoices: pruneVariantChoices(s.variantChoices, s.alloc, new Set()),
+          };
+        }
         const start = tree.ascStart.get(ascId);
         if (!start || node.key === start.key) return s;
         const cur = s.ascAlloc;
         if (cur.has(node.key)) {
           const next = new Set(cur);
           next.delete(node.key);
-          return { ...s, ascAlloc: prunedSet(adj, next, start.key) };
+          const pruned = prunedSet(adj, next, start.key);
+          return {
+            ...s,
+            ascAlloc: pruned,
+            variantChoices: pruneVariantChoices(s.variantChoices, s.alloc, pruned),
+          };
         }
         const sources = new Set<string>([start.key, ...cur]);
         const path = pathFrom(adj, sources, node.key, (k) => tree.nodes.get(k)?.ascendancyId === ascId);

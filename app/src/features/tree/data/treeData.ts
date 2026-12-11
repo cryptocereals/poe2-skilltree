@@ -126,6 +126,14 @@ export async function loadTree(version: string, onProgress?: ProgressFn): Promis
       grantedPassivePoints: n.grantedPassivePoints,
       mcOption: !!n.isMultipleChoiceOption,
       mcParent: n.multipleChoiceParent != null ? String(n.multipleChoiceParent) : undefined,
+      variantEffects:
+        Array.isArray(n.variantEffects) && n.variantEffects.length > 0
+          ? n.variantEffects.map((ve) => ({
+              effect: ve.effect,
+              label: ve.name || ve.grantedSkill?.baseType || ve.grantedSkill?.typeLine || undefined,
+              stats: ve.stats ?? [],
+            }))
+          : undefined,
       unlockConstraint: n.unlockConstraint?.nodes.map(String),
     };
     nodes.set(key, tn);
