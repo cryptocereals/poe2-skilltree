@@ -14,10 +14,12 @@ const skillTreeDirectory = join(assetsDirectory, "skill-tree");
 const expectedAtlasNames = [
   "background",
   "background-druid",
+  "background-duelist",
   "background-huntress",
   "background-mercenary",
   "background-monk",
   "background-ranger",
+  "background-shadow",
   "background-sorceress",
   "background-warrior",
   "background-witch",

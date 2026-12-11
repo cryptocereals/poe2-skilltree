@@ -109,6 +109,8 @@ export interface AtlasSet {
 const BG_CLASSES = [
   "witch",
   "ranger",
+  "duelist",
+  "shadow",
   "warrior",
   "sorceress",
   "huntress",
