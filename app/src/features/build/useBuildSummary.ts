@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { BuildState } from "../../lib/buildState";
 import type { ParsedTree } from "../../types";
+import { getSmallPassiveEffectBonus } from "../sharedTree/stats/aggregateTreeStats.mjs";
 
 interface Inputs {
   tree: ParsedTree | null;
@@ -112,6 +113,13 @@ export function useBuildSummary({ tree, build, notes }: Inputs) {
     selectedClass != null && tree ? tree.classes[selectedClass]?.name ?? null : null;
   const activeOverrides =
     selectedClass != null && tree ? tree.classOverrides.get(selectedClass) ?? null : null;
+  const smallPassiveBonus = useMemo(
+    () =>
+      tree
+        ? getSmallPassiveEffectBonus(tree.nodes, [...alloc.keys(), ...ascAlloc], activeOverrides)
+        : 0,
+    [tree, alloc, ascAlloc, activeOverrides],
+  );
 
   return {
     allocated,
@@ -126,6 +134,7 @@ export function useBuildSummary({ tree, build, notes }: Inputs) {
     notedKeys,
     ascPrefixForClass: selectedClassName,
     activeOverrides,
+    smallPassiveBonus,
     className: selectedClassName ?? undefined,
   };
 }

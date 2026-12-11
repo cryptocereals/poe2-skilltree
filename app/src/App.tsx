@@ -271,6 +271,7 @@ export default function App() {
     notedKeys,
     ascPrefixForClass,
     activeOverrides,
+    smallPassiveBonus,
     className,
   } = useBuildSummary({ tree, build, notes: doc.notes });
 
@@ -519,6 +520,7 @@ export default function App() {
         diffOn={diffOn}
         overrides={activeOverrides}
         variantChoices={variantChoices}
+        smallPassiveBonus={smallPassiveBonus}
         className={className}
         notes={doc.notes}
       />

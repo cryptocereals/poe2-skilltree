@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { aggregateTreeStats } from "./aggregateTreeStats.mjs";
+import {
+  aggregateTreeStats,
+  getSmallPassiveEffectBonus,
+  scaleStatText,
+} from "./aggregateTreeStats.mjs";
 
 test("aggregates matching numeric stats for allocated nodes", () => {
   const nodes = new Map([
@@ -41,4 +45,29 @@ test("omits a stat group when positive and negative values cancel out", () => {
   ]);
 
   assert.deepEqual(aggregateTreeStats(nodes, ["a", "b"]), []);
+});
+
+test("scales only small passive skills when Hulking Form (+50% Small Passive Effect) is allocated", () => {
+  const nodes = new Map([
+    ["hulking", { kind: "ascNotable", stats: ["50% increased effect of [SmallPassive|Small Passive] Skills"] }],
+    ["smallInt", { kind: "small", stats: ["15% increased Armour", "+5 to Strength"] }],
+    ["smallDec", { kind: "small", stats: ["Regenerate 0.2% of maximum Life per second"] }],
+    ["notable", { kind: "notable", stats: ["20% increased Armour"] }],
+    ["ascSmall", { kind: "ascNormal", stats: ["10% increased Armour"] }],
+  ]);
+
+  assert.equal(getSmallPassiveEffectBonus(nodes, ["hulking", "smallInt"]), 50);
+  assert.equal(scaleStatText("15% increased Armour", 1.5), "22% increased Armour");
+  assert.equal(scaleStatText("+5 to Strength", 1.5), "+7 to Strength");
+  assert.equal(
+    scaleStatText("Regenerate 0.2% of maximum Life per second", 1.5),
+    "Regenerate 0.3% of maximum Life per second",
+  );
+
+  const rows = aggregateTreeStats(nodes, ["hulking", "smallInt", "smallDec", "notable", "ascSmall"]);
+  const byTemplate = new Map(rows.map((r) => [r.template, r.total]));
+  // smallInt 15*1.5=22 + notable 20 + ascSmall 10 = 52
+  assert.equal(byTemplate.get("#% increased Armour"), 52);
+  assert.equal(byTemplate.get("# to Strength"), 7);
+  assert.equal(byTemplate.get("Regenerate #% of maximum Life per second"), 0.3);
 });

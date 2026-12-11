@@ -1,5 +1,6 @@
 import type { TreeNode, DiffEntry, NodeOverride } from "../../../types";
 import { cleanStat, KIND_LABEL } from "../../../lib/text";
+import { scaleStatText } from "../../sharedTree/stats/aggregateTreeStats.mjs";
 import { DIFF_COLORS } from "../diff";
 import MarkupText from "../../../components/MarkupText";
 import TreeTooltipFrame from "../../sharedTree/components/TreeTooltipFrame";
@@ -12,6 +13,7 @@ interface Props {
   diffOn: boolean;
   override?: NodeOverride;
   selectedVariantEffect?: number;
+  smallPassiveBonus?: number;
   className?: string;
   note?: string;
 }
@@ -32,6 +34,7 @@ export default function Tooltip({
   diffOn,
   override,
   selectedVariantEffect,
+  smallPassiveBonus = 0,
   className,
   note,
 }: Props) {
@@ -42,6 +45,7 @@ export default function Tooltip({
   // When a class is selected, some shared start nodes show a class-specific variant.
   const name = override?.name || node.name || "Unnamed";
   const stats = override?.stats ?? node.stats;
+  const smallMultiplier = node.kind === "small" && smallPassiveBonus > 0 ? 1 + smallPassiveBonus / 100 : 1;
 
   return (
     <TreeTooltipFrame x={x} y={y} className={kindClass}>
@@ -50,15 +54,24 @@ export default function Tooltip({
         {KIND_LABEL[node.kind]}
         {override ? ` · ${className} variant` : node.ascendancyId ? ` · ${node.ascendancyId}` : ""}
       </div>
-      {stats.map((s, i) =>
-        cleanStat(s)
-          .split("\n")
-          .map((line, j) => (
-            <div className="tooltip__stat" key={`${i}-${j}`}>
-              {line}
-            </div>
-          ))
+      {smallMultiplier !== 1 && (
+        <div className="tooltip__boost-badge">
+          +{smallPassiveBonus}% Small Passive Effect
+        </div>
       )}
+      {stats.map((s, i) => {
+        const cleaned = cleanStat(s);
+        const scaled = smallMultiplier !== 1 ? scaleStatText(cleaned, smallMultiplier) : cleaned;
+        const boosted = scaled !== cleaned;
+        return scaled.split("\n").map((line, j) => (
+          <div className={`tooltip__stat${boosted ? " tooltip__stat--boosted" : ""}`} key={`${i}-${j}`}>
+            {line}
+            {boosted && j === 0 && (
+              <span className="tooltip__stat-base"> (base: {cleaned.split("\n")[0]})</span>
+            )}
+          </div>
+        ));
+      })}
       {node.stats.length === 0 && node.kind === "mastery" && (
         <div className="tooltip__stat" style={{ color: "var(--ink-faint)" }}>
           Mastery — grants a choice of bonuses.

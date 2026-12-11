@@ -1,4 +1,5 @@
 export interface TreeStatNode {
+  kind?: string;
   stats: readonly string[];
 }
 
@@ -12,6 +13,14 @@ export interface TreeStatRow {
   count: number;
   isPct: boolean;
 }
+
+export function getSmallPassiveEffectBonus(
+  nodes: ReadonlyMap<string, TreeStatNode>,
+  keys: Iterable<string>,
+  overrides?: ReadonlyMap<string, TreeStatOverride> | null,
+): number;
+
+export function scaleStatText(raw: string, multiplier: number): string;
 
 export function aggregateTreeStats(
   nodes: ReadonlyMap<string, TreeStatNode>,
