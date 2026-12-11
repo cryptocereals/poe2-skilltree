@@ -208,13 +208,11 @@ export async function loadTree(version: string, onProgress?: ProgressFn): Promis
     seen.add(sig);
 
     const edge: TreeEdge = { fromKey, toKey, fx: a.x, fy: a.y, tx: b.x, ty: b.y };
-    // Hide ascendancy-start spokes, edges crossing between an ascendancy and
-    // the rest of the tree (e.g. Pathfinder's "Path of the X" connectors), and
-    // edges to mastery nodes (which are not rendered). Kept in adjacency for
-    // pathing; just not drawn.
+    // Hide edges crossing between an ascendancy and the rest of the tree (e.g.
+    // main-tree class-start → ascStart spokes and Pathfinder's "Path of the X"
+    // connectors) and edges to mastery nodes (which are not rendered). Kept in
+    // adjacency for pathing; just not drawn.
     if (
-      a.kind === "ascStart" ||
-      b.kind === "ascStart" ||
       a.kind === "mastery" ||
       b.kind === "mastery" ||
       a.ascendancyId !== b.ascendancyId
